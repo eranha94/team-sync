@@ -1,268 +1,227 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NightmareCamp | כניסה</title>
-<meta name="description" content="הכניסה ללוח הטקטי של NightmareCamp"><meta name="robots" content="noindex"><meta name="theme-color" content="#131119">
+<meta name="description" content="הכניסה ללוח הטקטי של NightmareCamp"><meta name="robots" content="noindex"><meta name="theme-color" content="#07040d">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
 <meta property="og:title" content="NightmareCamp"><meta property="og:image" content="https://nightmare-camp.com/opengraph-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
+<link rel="stylesheet" href="/app/fx.css">
 <style>
-:root {
-  color-scheme: dark;
-  --surface: #131119;
-  --panel: #231934;
-  --ink: #f6f3f9;
-  --muted: #b6adbf;
-  --line: #49424e;
-  --accent: #edbc52;
-  --accent-hover: #f6cc70;
-  font: 16px/1.5 Assistant, Arial, sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; min-width: 0; min-height: 100vh; min-height: 100dvh; background: var(--surface); color: var(--ink); }
-[hidden] { display: none !important; }
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:#07040d;color:#f3effa;font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+#bg{position:fixed;inset:0;overflow:hidden}
+#bg b{position:absolute;inset:-6%;background:radial-gradient(70% 42% at 50% 26%,#6b21c9,#2a0f55 55%,#07040d);animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.12)}}
+main{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 18px max(28px,env(safe-area-inset-bottom));gap:14px}
+.aura{width:min(74vw,320px);animation:up .9s cubic-bezier(.2,1.2,.4,1) both}
+form{width:min(100%,400px);background:#130c20e6;border:1px solid #6d3bb5;border-radius:18px;padding:22px 20px;animation:up .7s .15s ease-out both}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+h1{font:700 46px/1 Karantina,Arial;margin:0 0 4px}p{margin:0}.s{color:#c4b6da}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input{width:100%;min-height:52px;border:1px solid #6f5a94;border-radius:12px;background:#07040d;color:#fff;font:700 20px Assistant,Arial;padding:8px 14px;direction:ltr;text-align:center}
+#w,#v{font-size:22px}.ck{display:flex;gap:10px;align-items:center;min-height:44px;margin:8px 0 0;font-weight:600}.ck input{width:22px;min-height:22px;accent-color:#fbbf24}#alt{background:none;color:#c9a2ff;min-height:44px;margin-top:2px;font-size:16px;text-decoration:underline}[hidden]{display:none!important}
+#c{font-size:28px;letter-spacing:.14em;text-transform:uppercase}
+button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:12px;background:#fbbf24;color:#000;font:700 19px Assistant,Arial;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+#g{width:auto;min-height:46px;margin:0;padding:6px 20px;background:#2a1e44;color:#fff;font-size:16px}
+#m{min-height:26px;margin-top:10px;color:#fda4af;font-weight:600}
+@media(max-height:640px){.aura{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
-.login-layout {
-  direction: ltr;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  grid-template-areas: "brand auth";
-}
-.brand {
-  grid-area: brand;
-  direction: rtl;
+/* Login form only — the original stage, aura, beams and particles are unchanged. */
+#f {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  min-width: 0;
-  background: var(--panel);
-  border-right: 1px solid #3c304e;
-  padding: 52px 24px;
+  width: min(100%, 400px);
+  padding: 25px 24px 16px;
+  background: #160f22f2;
+  border: 1px solid #654d81;
+  border-radius: 5px;
+  box-shadow: 0 16px 40px #06030b52;
 }
-.pitch {
-  position: absolute;
-  z-index: -1;
-  width: min(70%, 430px);
-  aspect-ratio: 68 / 105;
-  border: 1px solid #c1a2e32e;
-  border-radius: 1px;
-  transform: rotate(-16deg) scale(1.3);
-  pointer-events: none;
-}
-.pitch::before, .pitch::after {
-  position: absolute;
+#f::before {
   content: "";
-  left: 0;
-  right: 0;
-  top: 50%;
-  border-top: 1px solid #c1a2e32e;
-}
-.pitch::after {
-  left: 50%;
-  right: auto;
-  top: 50%;
-  width: 29%;
-  aspect-ratio: 1;
-  border: 1px solid #c1a2e32e;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-.pitch-box {
   position: absolute;
-  width: 54%;
-  height: 16%;
-  left: 23%;
-  border: 1px solid #c1a2e32e;
-}
-.pitch-box.top { top: -1px; }
-.pitch-box.bottom { bottom: -1px; }
-.brand-inner { display: grid; justify-items: center; text-align: center; gap: 12px; }
-.brand-logo {
-  display: block;
-  width: min(310px, 67vw);
-  max-width: 100%;
-  height: auto;
-}
-.brand-caption {
-  margin: 0;
-  font-weight: 600;
-  color: #dfd5ec;
-  font-size: 17px;
-  letter-spacing: .015em;
-}
-.auth {
-  grid-area: auth;
-  direction: rtl;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  padding: 64px clamp(24px, 6vw, 104px);
-}
-.auth-inner { width: 100%; max-width: 420px; min-width: 0; }
-.form-header { margin-bottom: 32px; }
-.form-header::before {
-  content: "";
-  display: block;
-  width: 38px;
+  top: -1px;
+  right: -1px;
   height: 3px;
-  background: var(--accent);
-  margin-bottom: 18px;
+  width: 68px;
+  background: #fbbf24;
+  clip-path: polygon(0 100%, 7px 0, 100% 0, 100% 100%);
 }
-h1 { font-size: clamp(34px, 3.6vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; margin: 0 0 9px; }
-p { margin: 0; }
-.s { font-size: 17px; line-height: 1.5; color: var(--muted); }
-.field { margin-top: 20px; }
-.field label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 7px; }
-.field input {
-  width: 100%;
-  min-height: 54px;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #1a1720;
-  color: var(--ink);
-  font: 600 20px/1.35 Assistant, Arial, sans-serif;
-  direction: ltr;
-  text-align: left;
-  outline: none;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+#f .form-head {
+  border-bottom: 1px solid #493657;
+  padding-bottom: 18px;
+  margin-bottom: 19px;
 }
-.field input::placeholder { color: #81798c; opacity: 1; font-weight: 500; font-size: 17px; }
-.field input:focus { border-color: #b79bdf; box-shadow: 0 0 0 2px #a68ac027; }
-.field input:user-invalid { border-color: #d58490; }
-#c { letter-spacing: .14em; text-transform: uppercase; }
-.ck {
-  display: inline-flex;
-  gap: 9px;
-  align-items: center;
-  min-height: 44px;
-  margin: 4px 0 0;
-  color: var(--muted);
+#f h1 {
+  margin: 0 0 5px;
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+#f .s {
+  color: #c0b4d0;
   font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
+  line-height: 1.5;
 }
-.ck input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-button {
-  font: 700 17px/1.3 Assistant, Arial, sans-serif;
-  cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
-}
-button:disabled { opacity: .58; cursor: wait; }
-button:focus-visible, .ck input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-#b {
-  width: 100%;
-  min-height: 54px;
-  margin-top: 12px;
-  padding: 12px 20px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #211a13;
-  font-size: 18px;
-  font-weight: 800;
-}
-#b:active:not(:disabled), #g:active:not(:disabled) { transform: translateY(1px); }
-#alt {
-  display: block;
-  margin: 12px auto 0;
-  min-height: 44px;
-  padding: 8px 10px;
-  background: none;
-  border: 0;
-  color: #d4b9fa;
-  font-size: 16px;
+#f > .field { margin: 0 0 16px; }
+#f .field > label:not(.ck) {
+  margin: 0 0 6px;
+  font-size: 15px;
   font-weight: 700;
-  text-decoration: underline;
+  color: #e4ddeb;
+}
+#f .field > input {
+  display: block;
+  width: 100%;
+  height: 51px;
+  min-height: 51px;
+  padding: 9px 13px;
+  background: #0d0915;
+  border: 1px solid #463755;
+  border-bottom: 2px solid #67517b;
+  border-radius: 3px;
+  text-align: left;
+  direction: ltr;
+  font: 600 19px/1.2 Assistant, Arial, sans-serif;
+  outline: none;
+  transition: border-color 170ms ease, background-color 170ms ease;
+}
+#f .field > input::placeholder { color: #897a9c; font-size: 16px; font-weight: 400; opacity: 1; }
+#f .field > input:focus {
+  border-color: #ad8ede;
+  border-bottom-color: #fbbf24;
+  background-color: #160f23;
+}
+#f #c { text-align: center; letter-spacing: .14em; font-size: 25px; }
+#f #wf { position: relative; }
+#f #w { padding-right: 67px; }
+#f #ef {
+  position: absolute;
+  bottom: 2px;
+  right: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 58px;
+  min-height: 47px;
+  margin: 0;
+  padding: 0 8px;
+  cursor: pointer;
+  color: #cab6ed;
+  font: 700 14px Assistant,Arial,sans-serif;
+}
+#f #ef input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  opacity: 0;
+  padding: 0;
+}
+#f #ef .hide-text, #f #ef input:checked ~ .show-text { display: none; }
+#f #ef input:checked ~ .hide-text { display: inline; }
+#f #ef:focus-within { outline: 2px solid #fbbf24; outline-offset: -2px; }
+#f #b {
+  position: relative;
+  margin: 4px 0 0;
+  min-height: 52px;
+  border-radius: 3px;
+  background: #fbbf24;
+  color: #17101e;
+  font-size: 19px;
+  text-align: center;
+  padding: 10px 36px;
+  transition: background-color 170ms ease, transform 120ms ease;
+}
+#f #b::before {
+  content: "←";
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 23px/1 Arial,sans-serif;
+}
+#f #b:not(:disabled):active { transform: translateY(1px); }
+#f #m {
+  min-height: 0;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+#f #m:empty { display: none; }
+#f #alt {
+  display: block;
+  width: auto;
+  margin: 10px auto 0;
+  min-height: 44px;
+  padding: 5px 12px;
+  border-radius: 2px;
+  color: #d0b8fc;
+  font-size: 15px;
+  text-decoration: none;
   text-underline-offset: 4px;
 }
-#m { margin-top: 12px; color: #ffacb7; font-weight: 600; font-size: 15px; line-height: 1.5; }
-#m:empty { display: none; }
-.manager { border-top: 1px solid #3b3444; margin-top: 22px; padding-top: 21px; }
-.manager:has(#g[hidden]) { display: none; }
-#g {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  width: 100%;
-  padding: 10px 14px;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 700;
-}
 @media (hover: hover) {
-  #b:hover:not(:disabled) { background: var(--accent-hover); }
-  #alt:hover { color: #f0e3ff; }
-  #g:hover:not(:disabled) { background: #201b29; border-color: #8e7b9f; color: var(--ink); }
-}
-@media (max-width: 760px) {
-  .login-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "brand" "auth"; }
-  .brand { border-right: 0; border-bottom: 1px solid #3c304e; padding: 22px 18px 20px; }
-  .brand-inner { gap: 5px; }
-  .brand-logo { width: 132px; }
-  .brand-caption { font-size: 14px; }
-  .pitch { width: min(62%, 360px); transform: rotate(-16deg) scale(1.25); }
-  .auth { align-items: flex-start; padding: 30px 24px max(26px, env(safe-area-inset-bottom)); }
-  .auth-inner { max-width: 420px; }
-  .form-header { margin-bottom: 23px; }
-  .form-header::before { margin-bottom: 13px; width: 30px; }
-  h1 { font-size: 35px; }
-  .field { margin-top: 16px; }
-  .manager { margin-top: 14px; padding-top: 16px; }
+  #f #b:not(:disabled):hover { background: #ffd356; }
+  #f #alt:hover, #f #ef:hover { text-decoration: underline; color: #f3e8ff; }
 }
 @media (max-width: 360px) {
-  .auth { padding-inline: 18px; }
-  .brand-logo { width: 110px; }
-  h1 { font-size: 32px; }
+  #f { padding: 20px 17px 14px; }
+  #f h1 { font-size: 38px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  #f input, #f button { transition: none; }
 }
-</style>
-<script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
+
+/* A short success transition, triggered only after Firebase has authenticated.
+   Preserve the original entrance and background effects; avoid replaying the dashboard intro. */
+#entry-scene {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #3b176e 0%, #180b2e 46%, #07040d 85%);
+}
+#entry-scene::before {
+  position: absolute;
+  content: "";
+  width: min(90vw, 500px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #b066ff55, transparent 66%);
+  opacity: .75;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+#entry-logo { position: relative; display: block; width: min(65vw, 290px); height: auto; }
+#entry-status {
+  position: absolute;
+  top: calc(50% + min(34vw, 155px));
+  margin: 0;
+  color: #ede4fb;
+  font: 600 17px Assistant,Arial,sans-serif;
+  text-align: center;
+}
+#f[aria-busy="true"] #b { cursor: wait; }
+@media (prefers-reduced-motion: reduce) { #entry-scene { display: none !important; } }
+</style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
 </head><body>
-<main class="login-layout">
-  <aside class="brand" aria-label="Nightmare Camp">
-    <div class="pitch" aria-hidden="true"><span class="pitch-box top"></span><span class="pitch-box bottom"></span></div>
-    <div class="brand-inner">
-      <img class="brand-logo" src="/logo.webp" width="300" height="285" alt="Nightmare Camp">
-      <p class="brand-caption">הלוח הטקטי של הקבוצה</p>
-    </div>
-  </aside>
-  <section class="auth" aria-labelledby="h">
-    <div class="auth-inner">
-      <form id="f">
-        <header class="form-header">
-          <h1 id="h"></h1>
-          <p class="s" id="s"></p>
-        </header>
-        <div class="field" id="pf"><label for="p">מספר טלפון</label><input id="p" type="tel" inputmode="tel" autocomplete="username" placeholder="0500000000" required></div>
-        <div class="field" id="cf"><label for="c">קוד חד פעמי</label><input id="c" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="10"></div>
-        <div class="field" id="wf"><label for="w" id="wl"></label><input id="w" type="password" minlength="6" maxlength="64"></div>
-        <div class="field" id="vf"><label for="v">שוב, לאימות</label><input id="v" type="password" autocomplete="new-password" maxlength="64"></div>
-        <label class="ck" id="ef"><input id="e" type="checkbox"> הצגת סיסמה</label>
-        <button type="submit" id="b"></button>
-        <p id="m" role="alert"></p>
-        <button type="button" id="alt"></button>
-      </form>
-      <div class="manager">
-        <button id="g" type="button">כניסת מנהל עם Google</button>
-      </div>
-    </div>
-  </section>
-</main>
+<div id="bg"><b></b><div class="fx" id="fx"></div></div>
+<main><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span>
+<form id="f"><header class="form-head"><h1 id="h"></h1><p class="s" id="s"></p></header>
+<div class="field" id="pf"><label for="p">מספר טלפון</label><input id="p" type="tel" inputmode="tel" autocomplete="username" placeholder="05X-XXXXXXX" required></div>
+<div class="field" id="cf"><label for="c">קוד חד פעמי</label><input id="c" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="10"></div>
+<div class="field" id="wf"><label for="w" id="wl"></label><input id="w" type="password" minlength="6" maxlength="64"><label class="ck" id="ef"><input id="e" type="checkbox" aria-label="הצגת הסיסמה"><span class="show-text" aria-hidden="true">הצג</span><span class="hide-text" aria-hidden="true">הסתר</span></label></div>
+<div class="field" id="vf"><label for="v">שוב, לאימות</label><input id="v" type="password" autocomplete="new-password" maxlength="64"></div>
+<button type="submit" class="shine" id="b"></button><p id="m" role="alert"></p><button type="button" id="alt"></button></form>
+<button id="g" type="button">כניסת מנהל עם Google</button></main>
+<div id="entry-scene" role="status" aria-live="polite" hidden><img id="entry-logo" src="/logo.webp" width="300" height="286" alt=""><p id="entry-status">התחברת בהצלחה</p></div>
 <script>{
 const $=i=>document.getElementById(i);
+$('fx').innerHTML=[12,30,55,72,88].map((x,i)=>`<i class="flash" style="left:${x}%;top:${4+i*5%13}%;animation-delay:-${i*1.3}s"></i>`).join('')+'<i class="beam l"></i><i class="beam r"></i><i class="smoke"></i><i class="smoke b"></i>'+Array.from({length:14},(_,i)=>`<i class="ember" style="left:${(i*37)%100}%;animation-delay:-${(i*1.7)%9}s;animation-duration:${7+i%5}s"></i>`).join('');
 // The WhatsApp link carries the phone after #t, which never reaches the server
 const hash=location.hash,inv=hash.match(/^#t(05\d{8})-([A-Z0-9]{8})$/),back=/^#\d(-\d)+-[a-z]+$/.test(hash)?hash:'';
 // password = returning player, code = first time, choose = pick a password after the code
@@ -275,7 +234,40 @@ function show(m){mode=m;const[t,s,b,a,w]=MODES[m];$('h').textContent=t;$('s').te
   $('alt').hidden=!a;$('pf').hidden=m==='choose';$('p').required=m!=='choose';$('cf').hidden=m!=='code';$('c').required=m==='code';$('wf').hidden=$('ef').hidden=m==='code';$('w').required=m!=='code';$('vf').hidden=m!=='choose';$('v').required=m==='choose';$('g').hidden=m==='choose';
   $('w').value=$('v').value='';$('w').autocomplete=m==='choose'?'new-password':'current-password'}
 const fail=e=>{$('m').textContent=e.shown?e.message:/popup-closed|cancelled/.test(e.code)?'':e.code==='auth/popup-blocked'?'הדפדפן חסם את החלון של Google. אפשר חלונות קופצים ונסה שוב':'לא הצלחנו להתחבר. בדוק את החיבור ונסה שוב'};
-const go=async(b,work)=>{b.disabled=true;$('m').textContent='';try{if(await work(await NCP)!=='stay')location.replace('/'+back)}catch(e){fail(e)}b.disabled=false};
+const enterClub=async()=>{
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // This tab has already played its welcome animation; do not stack the old dashboard intro on top.
+  try{sessionStorage.nc='1'}catch{}
+  if(!reduce && typeof Element.prototype.animate==='function'){
+    try{
+      const from=document.querySelector('main .aura img').getBoundingClientRect();
+      const scene=$('entry-scene'),logo=$('entry-logo');
+      scene.hidden=false;
+      const to=logo.getBoundingClientRect();
+      const hasSource=from.width>0&&from.height>0&&to.width>0;
+      const dx=hasSource?from.left+from.width/2-to.left-to.width/2:0;
+      const dy=hasSource?from.top+from.height/2-to.top-to.height/2:0;
+      const scale=hasSource?from.width/to.width:.94;
+      const ease='cubic-bezier(0.23, 1, 0.32, 1)';
+      const duration=420;
+      document.querySelector('main').animate([{opacity:1},{opacity:0}],{duration:240,easing:ease,fill:'forwards'});
+      scene.animate([{opacity:0},{opacity:1}],{duration:240,easing:ease,fill:'both'});
+      const motion=logo.animate([{transform:`translate(${dx}px,${dy}px) scale(${scale})`},{transform:'translate(0,0) scale(1)'}],{duration,easing:ease,fill:'both'});
+      $('entry-status').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{delay:180,duration:180,easing:ease,fill:'both'});
+      await Promise.race([motion.finished,new Promise(done=>setTimeout(done,duration+80))]);
+    }catch{/* Never let a visual effect block a successful sign-in. */}
+  }
+  location.replace('/'+back);
+};
+let busy=false,leaving=false;
+const go=async(b,work)=>{
+  if(busy)return;
+  busy=true;$('b').disabled=$('g').disabled=$('alt').disabled=true;
+  $('f').setAttribute('aria-busy','true');$('m').textContent='';
+  try{if(await work(await NCP)!=='stay'){leaving=true;await enterClub();return}}
+  catch(e){fail(e)}
+  finally{if(!leaving){busy=false;$('b').disabled=$('g').disabled=$('alt').disabled=false;$('f').removeAttribute('aria-busy')}}
+};
 $('f').onsubmit=e=>{e.preventDefault();go($('b'),async nc=>{
   if(mode==='password')return nc.password($('p').value,$('w').value);
   if(mode==='code'){await nc.enter($('p').value,$('c').value);history.replaceState(null,'','#password');show('choose');$('w').focus();return'stay'}
@@ -288,3 +280,4 @@ show(inv?'code':hash==='#password'?'choose':'password');if(inv){$('p').value=inv
 if(hash==='#password')NCP.then(nc=>nc.load()).then(r=>{if(!r)show('password');else if(!r.needsPassword)location.replace('/')}).catch(()=>{});
 $('g').onclick=e=>go(e.currentTarget,nc=>nc.google());
 }</script></body></html>
+
