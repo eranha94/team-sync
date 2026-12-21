@@ -17,6 +17,9 @@ JSON
 sed "s/__ADMIN_EMAIL__/$EMAIL/" firestore.rules.template > firestore.rules
 sed "s/__ADMIN_EMAIL__/$EMAIL/" firebase.json > firebase.setup.json
 
+echo "== Google services (can take a minute)"
+gcloud services enable firebase.googleapis.com firestore.googleapis.com firebaserules.googleapis.com firebasehosting.googleapis.com identitytoolkit.googleapis.com --project "$PROJECT"
+
 echo "== Web app"
 $FB apps:list WEB $F 2>/dev/null | grep -q "1:" || $FB apps:create WEB nightmarecamp $F
 APP="$($FB apps:list WEB $F --json | node -pe 'JSON.parse(require("fs").readFileSync(0)).result[0].appId')"
@@ -25,7 +28,13 @@ const c=JSON.parse(require("fs").readFileSync(0)).result.sdkConfig;
 require("fs").writeFileSync("public/app/config.js","window.NC_CONFIG="+JSON.stringify(c)+";\n")'
 
 echo "== Database"
-$FB firestore:databases:list $F 2>/dev/null | grep -q "(default)" || $FB firestore:databases:create "(default)" --location europe-west1 $F
+# A service that was just enabled may need a few minutes to answer
+for try in 1 2 3 4 5 6 7 8; do
+  $FB firestore:databases:list $F 2>/dev/null | grep -q "(default)" && break
+  $FB firestore:databases:create "(default)" --location europe-west1 $F && break
+  [ "$try" = 8 ] && { echo "The database is not ready yet. Run the same command again in a few minutes"; exit 1; }
+  echo "Waiting for the database service ($try)"; sleep 30
+done
 echo "== Test site"
 $FB hosting:sites:list $F | grep -q -- "$PROJECT-test" || $FB hosting:sites:create "$PROJECT-test" $F
 echo "== Sign-in and rules"
