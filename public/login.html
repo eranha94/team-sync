@@ -364,7 +364,7 @@ let mode;
 function show(m){mode=m;const[t,s,b,a,w]=MODES[m];$('h').textContent=t;$('s').textContent=s;$('b').textContent=b;$('alt').textContent=a;$('wl').textContent=w;$('m').textContent='';
   $('alt').hidden=!a;$('pf').hidden=m==='choose';$('p').required=m!=='choose';$('cf').hidden=m!=='code';$('c').required=m==='code';$('wf').hidden=$('ef').hidden=m==='code';$('w').required=m!=='code';$('vf').hidden=m!=='choose';$('v').required=m==='choose';$('g').hidden=m==='choose';
   $('w').value=$('v').value='';$('w').autocomplete=m==='choose'?'new-password':'current-password';$('w').enterKeyHint=m==='choose'?'next':'go'}
-const fail=e=>{$('m').textContent=e.shown?e.message:/popup-closed|cancelled/.test(e.code)?'':e.code==='auth/popup-blocked'?'הדפדפן חסם את החלון של Google. אפשר חלונות קופצים ונסה שוב':'לא הצלחנו להתחבר. בדוק את החיבור ונסה שוב'};
+const fail=e=>{$('m').textContent=e.shown?e.message:/popup-closed|cancelled/.test(e.code)?'':e.code==='auth/popup-blocked'?'הדפדפן חסם את החלון של Google. אפשר חלונות קופצים ונסה שוב':/network|unavailable/.test(e.code)?'אין חיבור לאינטרנט. בדוק את החיבור ונסה שוב':'משהו השתבש באתר. שלח למנהל צילום של ההודעה: '+(e.code||e.message)};
 const enterClub=async()=>{
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // This tab has already played its welcome animation; do not stack the old dashboard intro on top.

@@ -41,12 +41,13 @@ echo "== Sign-in and rules"
 $FB deploy --only auth,firestore:rules --config firebase.setup.json $F
 rm -f firebase.setup.json
 
-echo "== Allowed sign-in domains"
+echo "== Sign-in methods and domains"
 TOKEN="$(gcloud auth print-access-token)"
 API="https://identitytoolkit.googleapis.com/admin/v2/projects/$PROJECT/config"
 curl -sSf -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" "$API" \
- | node -pe 'const d=new Set(JSON.parse(require("fs").readFileSync(0)).authorizedDomains||[]);for(const x of process.argv.slice(1))d.add(x);JSON.stringify({authorizedDomains:[...d]})' "$PROJECT-test.web.app" nightmare-camp.com www.nightmare-camp.com \
- | curl -sSf -X PATCH -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" -H "Content-Type: application/json" -d @- "$API?updateMask=authorizedDomains" >/dev/null
+ | node -pe 'const d=new Set(JSON.parse(require("fs").readFileSync(0)).authorizedDomains||[]);for(const x of process.argv.slice(1))d.add(x);JSON.stringify({authorizedDomains:[...d],signIn:{email:{enabled:true,passwordRequired:true},anonymous:{enabled:true}}})' "$PROJECT-test.web.app" nightmare-camp.com www.nightmare-camp.com \
+ | curl -sSf -X PATCH -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" -H "Content-Type: application/json" -d @- "$API?updateMask=authorizedDomains,signIn.email.enabled,signIn.email.passwordRequired,signIn.anonymous.enabled" \
+ | node -pe 'const s=JSON.parse(require("fs").readFileSync(0)).signIn||{};"Password sign-in: "+(s.email&&s.email.enabled?"ON":"OFF")+" | One-time code: "+(s.anonymous&&s.anonymous.enabled?"ON":"OFF")'
 
 echo "== Test site upload"
 $FB deploy --only hosting:test $F

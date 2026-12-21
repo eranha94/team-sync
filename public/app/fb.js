@@ -133,13 +133,19 @@ const NC = {
     if (!me) throw say("צריך להיכנס קודם עם הקוד");
     const phone = (await getDoc(at("members", me.uid))).data()?.phone;
     if (!phone) throw say("צריך להיכנס קודם עם הקוד");
-    if (me.isAnonymous) {
-      const key = newKey();
-      await linkWithCredential(me, EmailAuthProvider.credential(address(key), password));
-    } else {
-      await updatePassword(me, password);
+    // The key is saved first, so a refused write never leaves an account that cannot sign in again
+    const key = me.isAnonymous ? newKey() : me.email.split("@")[0];
+    await setDoc(at("logins", phone), { key });
+    try {
+      if (me.isAnonymous) await linkWithCredential(me, EmailAuthProvider.credential(address(key), password));
+      else await updatePassword(me, password);
+    } catch (error) {
+      if (error.code === "auth/operation-not-allowed") throw say("הכניסה עם סיסמה לא מופעלת באתר. פנה למנהל");
+      if (/password/.test(error.code)) throw say("הסיסמה חלשה מדי. בחר סיסמה אחרת");
+      if (error.code !== "auth/requires-recent-login") throw error;
+      // An earlier attempt already saved this password
+      try { await signInWithEmailAndPassword(auth, me.email, password); } catch { throw say("עבר יותר מדי זמן. בקש קוד חדש מהמנהל"); }
     }
-    await setDoc(at("logins", phone), { key: auth.currentUser.email.split("@")[0] });
   },
 
   async password(rawPhone, password) {
