@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   CalendarDays,
   ClipboardPlus,
+  Shirt,
   UsersRound,
 } from "lucide-react";
 
@@ -18,12 +19,23 @@ type QuickActionItem = {
   descriptionHe: string;
   descriptionEn: string;
   icon: React.ReactNode;
+  // Standalone page outside the app router
+  standalone?: boolean;
 };
 
 export default function QuickActions() {
   const { isHebrew } = useLanguage();
 
   const actions: QuickActionItem[] = [
+    {
+      href: "/tactics",
+      titleHe: "לוח טקטי",
+      titleEn: "Tactics Board",
+      descriptionHe: "מערכים, תפקידים והרכב למשחק הבא",
+      descriptionEn: "Formations, roles and the next lineup",
+      icon: <Shirt size={24} />,
+      standalone: true,
+    },
     {
       href: "/polls/new",
       titleHe: "פתיחת סקר חדש",
@@ -58,9 +70,12 @@ export default function QuickActions() {
           : "Quick Actions"
       }
     >
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {actions.map((action) => (
-          <Link
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {actions.map((action) => {
+          const ActionLink = action.standalone ? "a" : Link;
+
+          return (
+          <ActionLink
             key={action.href}
             href={action.href}
             className="group"
@@ -90,8 +105,9 @@ export default function QuickActions() {
                 </div>
               </div>
             </Card>
-          </Link>
-        ))}
+          </ActionLink>
+          );
+        })}
       </div>
     </Section>
   );

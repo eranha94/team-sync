@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Settings,
+  Shirt,
   UsersRound,
 } from "lucide-react";
 
@@ -44,6 +45,13 @@ export default function Sidebar() {
       label: t.navigation.members,
       href: "/members",
       icon: UsersRound,
+    },
+    {
+      label: t.navigation.tactics,
+      href: "/tactics",
+      icon: Shirt,
+      // Standalone page outside the app router
+      standalone: true,
     },
     {
       label: t.navigation.statistics,
@@ -158,9 +166,10 @@ export default function Sidebar() {
           {navigationItems.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
+            const NavLink = item.standalone ? "a" : Link;
 
             return (
-              <Link
+              <NavLink
                 key={item.href}
                 href={item.href}
                 className={`group relative flex h-12 items-center justify-between overflow-hidden rounded-2xl px-4 text-sm font-bold transition-all duration-200 ${
@@ -190,7 +199,7 @@ export default function Sidebar() {
                       : "text-white/35 group-hover:text-purple-300"
                   }`}
                 />
-              </Link>
+              </NavLink>
             );
           })}
         </nav>

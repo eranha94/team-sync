@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NightmareCamp | לוח טקטי</title>
+<meta name="description" content="הלוח הטקטי של NightmareCamp: מערכים, תפקידים ותנועה על המגרש.">
+<meta name="theme-color" content="#0b0812"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
+<meta property="og:title" content="NightmareCamp | לוח טקטי"><meta property="og:image" content="https://nightmare-camp.com/opengraph-image.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0812;--ink:#f3effa;--soft:#b4a9c8;--line:#33284a;--field:#1a1328;--deep:#0b0812;--grass:#3b1a6b;--hot:#fbbf24;--hotink:#fda4af;--card:#1f1633;--pur:#8b3df0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.k{font-family:Karantina,Assistant,Arial,sans-serif;font-weight:700;line-height:1;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14px;font-weight:700}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{display:grid;grid-template-columns:minmax(0,1fr)}
+#board{background:var(--deep);color:#fff;padding:16px 0 18px}
+.g{padding-inline:14px}
+#hd{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:center}#hd img{display:block}#hd p{color:#c9a2ff;font-weight:700;line-height:1.2}#hd a{color:#fff;font-weight:700;font-size:15px;padding:11px 0}h1{font-size:44px}
+#mstrip{width:100%;margin-top:10px;background:var(--pur);color:#fff;text-align:start;line-height:1.3;padding:9px 14px}
+[hidden]{display:none!important}
+#forms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+#forms button{background:#241a3b;padding:6px 2px 5px;display:grid;justify-items:center;gap:3px;color:#fff}
+#forms svg{width:34px;height:40px}#forms span{font-size:23px;direction:ltr}
+#forms [aria-pressed=true]{background:#fff;color:#160f24}
+#phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#241a3b;border-radius:10px;padding:3px;gap:3px}
+#phases button{background:none;color:#fff;padding:4px;border-radius:8px}#phases [aria-pressed=true]{background:var(--hot);color:#000}
+#pitch{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#pitch text{font-family:Assistant,Arial,sans-serif;font-weight:700;text-anchor:middle;pointer-events:none}
+.pl{cursor:pointer}.pl:focus{outline:none}.pl:focus-visible .ring{opacity:1}
+.ring{opacity:0}.sel .ring{opacity:1}
+.sh{fill:#9b4dff}.sd{fill:#6d22c9}.nn{fill:#fff;font-size:4.2px}
+.gk .sh{fill:#34d3b4}.gk .sd{fill:#1ba38a}.gk .nn{fill:#000}
+.sel .sh{fill:var(--hot)}.sel .sd{fill:#d18f08}.sel .nn{fill:#000}
+.tag{fill:#fff;font-size:3.7px;paint-order:stroke;stroke:#0d3b20;stroke-width:1.1px;stroke-linejoin:round}
+.op .sh{fill:#e9e6ef}.op .sd{fill:#b9b3c6}
+.dim .pl:not(.sel){opacity:.5}
+#ball{cursor:grab;touch-action:none}
+#now{background:#fff;color:#160f24;border-radius:12px;padding:14px 16px;margin-top:10px;min-height:96px}#bar:empty{display:none}
+#now b{font-size:29px;display:block}#now .why{color:#574b6b;margin-top:4px}
+#bar{display:flex;gap:3px;margin-bottom:10px}#bar i{flex:1;height:5px;border-radius:3px;background:#ddd3ec}#bar i.on{background:var(--hot)}
+#tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#tools button{padding-inline:8px;flex:1 1 24%;background:#241a3b;color:#fff}#tools .main{background:var(--hot);color:#000;flex-basis:34%}
+#tools [aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+#hint{font-size:14px;color:#b4a9c8;margin-top:10px}
+</style>
+<main><div id="top"><section id="board"><div class="in">
+<div class="g"><header id="hd"><img src="/tactics/logo.webp" width="74" height="74" alt="NightmareCamp"><div><h1>לוח טקטי</h1><p>NightmareCamp</p></div><a href="/">לאתר הקבוצה</a></header>
+<button id="mstrip" hidden></button>
+<div id="forms" role="group" aria-label="מערך"></div><div id="phases" role="group" aria-label="מצב משחק"></div></div>
+<svg id="pitch" viewBox="0 0 100 134" role="group" aria-label="מגרש, אנחנו תוקפים כלפי מעלה"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0812"/><stop offset="1" stop-color="#3a1a66"/></linearGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a2ff" stop-opacity=".3"/><stop offset=".55" stop-color="#c9a2ff" stop-opacity="0"/><stop offset="1" stop-color="#0b0416" stop-opacity=".35"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a2ff" stop-opacity=".34"/><stop offset="1" stop-color="#c9a2ff" stop-opacity="0"/></linearGradient>
+<radialGradient id="zg"><stop offset="0" stop-color="#fbbf24" stop-opacity=".62"/><stop offset="1" stop-color="#fbbf24" stop-opacity=".26"/></radialGradient>
+<marker id="ah" viewBox="0 0 6 6" refX="4.4" refY="3" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L6 3L0 6L1.4 3z" fill="#fff"/></marker>
+<clipPath id="cp"><path id="cpp"/></clipPath></defs>
+<g id="scene"></g><g font-size="3.6" fill="#fcd34d"><text id="led" x="27" y="16.1"></text><text id="led2" x="73" y="16.1"></text></g>
+<g id="zone" clip-path="url(#cp)"></g><path id="unit" fill="none" stroke="#fff" stroke-width=".6" stroke-dasharray="1.6 1.2" opacity=".85"/>
+<g id="opps" pointer-events="none"></g><g id="players"></g><g id="arrows" pointer-events="none"></g>
+<g id="ball"><circle r="6" fill="transparent"/><ellipse cy="2" rx="2.3" ry=".8" fill="#0006"/><circle r="2.2" fill="#fff" stroke="#111" stroke-width=".35"/><path d="M0-1.05L1-.32L.62.85H-.62L-1-.32zM0-2.1V-1M1-.32L2-.7M.62.85L1.3 1.7M-.62.85L-1.3 1.7M-1-.32L-2-.7" fill="#111" stroke="#111" stroke-width=".3"/></g><g id="mark" pointer-events="none"></g></svg>
+<div class="g"><div id="now" aria-live="polite"><div id="bar"></div><b class="k" id="nt"></b><span id="nh"></span><p class="why" id="nw"></p></div>
+<div id="tools"></div><p id="hint">לחיצה על שחקן פותחת את התפקיד שלו. גרירת הכדור מזיזה את שתי הקבוצות.</p></div>
+</div></section>
+<style>
+#panel{padding:26px 16px 36px}
+.who{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center}
+.who svg{width:86px;display:block}#name{font-size:54px}.job{font-size:19px;line-height:1.4;margin-top:4px}
+#panel h3{font-size:34px;margin:30px 0 8px}
+.zone{background:var(--grass);color:#fff;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:18px}.zone b{display:block;font-size:26px}
+#moves{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#moves li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+#moves i{font:700 28px/40px Karantina,Arial;background:var(--hot);color:#000;border-radius:50%;text-align:center;height:40px}
+#moves b{display:block;font-size:27px}.why{color:var(--soft)}.why strong{color:var(--ink)}
+#moves button{background:var(--field);margin-top:8px;padding:4px 16px}
+#mates{display:grid;gap:8px}
+#mates button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:var(--field);padding:8px 12px;font-weight:400;line-height:1.4;width:100%}
+#mates svg{width:44px}#mates b{display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px}
+#talk{display:flex;flex-wrap:wrap;gap:8px}#talk span{background:var(--ink);color:var(--bg);font-weight:700;padding:6px 14px;border-radius:14px 14px 14px 3px}
+#err{color:var(--hotink);font-weight:600}
+#note{background:var(--pur);color:#fff;border-radius:12px;padding:14px 16px;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.acts button{flex:1 1 200px;min-height:50px;background:var(--field)}#link{background:var(--pur)!important;color:#fff}
+.mini .sh{fill:var(--c,#fff);stroke:#0003;stroke-width:.2}.mini .sd{fill:#0002}.mini text{font:700 4.2px Assistant,Arial;text-anchor:middle;fill:#000}#mates text{fill:#fff}
+@media(min-width:860px){#top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}#board .in{position:sticky;top:12px;margin:auto;max-width:clamp(400px,calc((100vh - 390px)/1.34),620px)}#panel{padding:34px 40px 48px}#panel .in{max-width:640px}#forms svg{height:36px}#pitch{border-radius:14px}}
+</style>
+<section id="panel"><div class="in">
+<div class="who"><svg id="big" class="mini" viewBox="-5.4 -5 10.8 10" aria-hidden="true"></svg><div><h2 id="name"></h2><p class="job" id="job"></p></div></div>
+<div class="zone"><b class="k" id="zt"></b><span id="cover"></span></div>
+<h3 id="mh"></h3><ol id="moves"></ol>
+<h3>עם מי אתה עובד</h3><div id="mates"></div>
+<div class="two"><div><h3>מה לצעוק</h3><div id="talk"></div></div><div><h3>טעות נפוצה</h3><p id="err"></p></div></div>
+<h3>תרגיל לאימון</h3><p id="drill"></p>
+<div id="mine" hidden><h3>הוראות אישיות מהמאמן</h3><p id="note"></p></div>
+<div class="acts"><button id="link">העתקת קישור לתפקיד</button><button id="copy">העתקת ההוראות כטקסט</button></div>
+</div></section></div>
+<style>
+.band{padding:40px max(16px,4vw)}.band>div{max-width:1160px;margin:auto}
+#sys{background:var(--grass);color:#fff}.band h2{font-size:48px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 36px}
+.cols h3{font-size:30px;margin-bottom:4px}#sys .cols+.cols{margin-top:26px;padding-top:24px;border-top:1px solid #ffffff55}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px 36px}dt{font:700 27px/1 Karantina,Arial}dd{margin:3px 0 0;color:var(--soft)}
+</style>
+<section class="band" id="match" hidden><div><h2 id="mt"></h2><p id="mw"></p><div id="lineup"></div><p id="mbench"></p><p id="mnote"></p></div></section>
+<section class="band" id="sys"><div><h2 id="fh"></h2><p id="stxt"></p><div class="cols" id="shape"></div><div class="cols" id="finfo"></div></div></section>
+<section class="band"><div><h2>מילון קצר לשחקן</h2><dl id="gloss"></dl></div></section>
+<footer class="band" id="ft"><div><p>NightmareCamp</p><button id="edit">כניסת מנהל לעריכה</button></div></footer>
+</main>
+<style>
+#mt{margin-bottom:4px}#mw{font-size:19px;color:var(--soft)}#lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 28px;margin-top:14px}
+#lineup div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}#lineup svg{width:40px}#lineup text{fill:#fff}#lineup b,#lineup span{display:block;line-height:1.25}#lineup span span{color:var(--soft);font-size:15px}
+#mbench,#mnote{margin-top:14px;white-space:pre-line}#stxt{font-size:20px;white-space:pre-line;max-width:65ch}#stxt:not(:empty){margin-bottom:26px}
+#ft{padding-block:22px;border-top:1px solid var(--line)}#ft>div{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--soft)}#ft button{background:var(--field)}
+#ed{width:min(760px,100vw);max-width:none;height:min(900px,100dvh);max-height:none;margin:auto;padding:0;border:0;border-radius:16px;background:#130d20;color:var(--ink)}#ed::backdrop{background:#000b}
+#ed[open]{display:flex;flex-direction:column}#ed header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px}#ed h2{font-size:38px}#ed button{background:#2a1e44;color:#fff}#ed button:disabled{opacity:.5}#ed .main,#eds{background:var(--hot)!important;color:#000!important}
+#edt,.seg{display:flex;gap:4px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}.seg{padding:18px 0 4px}#edt button,.seg button{flex:1 0 auto;padding:6px 12px}#ed [aria-pressed=true]{background:var(--pur)}
+#edb{flex:1;overflow-y:auto;padding:4px 16px 24px}#ed footer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}#edm{font-size:15px;color:var(--soft);line-height:1.3}#edm.bad{color:var(--hotink)}#eds{flex:none;min-width:110px}
+#ed label{display:block;font-weight:700;margin:14px 0 4px}#ed input,#ed textarea,#ed select{width:100%;border:1px solid #5a4a7a;border-radius:10px;background:#0b0812;color:inherit;padding:10px 12px;font:16px Assistant,Arial,sans-serif;min-height:46px}#ed textarea{min-height:76px;resize:vertical;field-sizing:content}
+#ed .ck{display:flex;gap:10px;align-items:center;min-height:44px}#ed .ck input{width:24px;min-height:24px;accent-color:var(--hot)}#ed h3{font-size:30px;margin:26px 0 8px}#ed fieldset{border:0;border-top:1px solid var(--line);padding:12px 0 0;margin:20px 0 0}#ed legend{font:700 26px/1 Karantina,Arial;padding-inline-end:10px}#ed .hint{color:var(--soft);font-size:15px;margin-top:12px}#elf button,#rst{margin-top:18px}#elf button{width:100%}
+@media(max-width:760px){#ed{height:100dvh;border-radius:0}}
+</style>
+<dialog id="ed" aria-labelledby="edh"><header><h2 id="edh">עריכת הלוח</h2><button id="edx">סגירה</button></header><div id="edt" hidden></div><div id="edb"></div><footer><p id="edm" role="status"></p><button id="eds" hidden>שמירה</button></footer></dialog>
+<script src="/tactics/data.js"></script>
+<script src="/tactics/board.js"></script>
+<script src="/tactics/editor.js"></script>
+</body></html>

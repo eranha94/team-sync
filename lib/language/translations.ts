@@ -22,6 +22,7 @@ export const translations = {
       members: "שחקנים",
       statistics: "סטטיסטיקות",
       settings: "הגדרות",
+      tactics: "לוח טקטי",
     },
 
     login: {
@@ -109,6 +110,7 @@ export const translations = {
       members: "Players",
       statistics: "Statistics",
       settings: "Settings",
+      tactics: "Tactics Board",
     },
 
     login: {
