@@ -170,5 +170,5 @@ $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(s);flash('copy','הועתק. אפשר להדביק בוואטסאפ')}catch{flash('copy','ההעתקה נחסמה בדפדפן הזה')}};
 addEventListener('hashchange',()=>{if(route()){reset();build()}});
 route();build();
-fetch('/api/tactics',{cache:'no-store'}).then(async r=>{if(r.status===401)return location.replace('/login');const j=await r.json();if(j.success){applyConfig(j.data);$('edit').hidden=!j.admin}}).catch(()=>{});
-$('out').onclick=async()=>{await fetch('/api/tactics/login',{method:'DELETE'}).catch(()=>{});location.replace('/login')};
+gate().then(j=>{applyConfig(j.data);$('edit').hidden=!j.admin});
+$('out').onclick=async()=>{await(await NCP).logout();location.replace('/login')};

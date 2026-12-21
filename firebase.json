@@ -1,0 +1,40 @@
+{
+  "hosting": [
+    {
+      "target": "live",
+      "public": "public",
+      "ignore": ["**/.*"],
+      "cleanUrls": true,
+      "headers": [
+        { "source": "**", "headers": [
+          { "key": "Cache-Control", "value": "no-cache" },
+          { "key": "X-Robots-Tag", "value": "noindex" }
+        ] }
+      ],
+      "redirects": [{ "source": "/tactics", "destination": "/", "type": 302 }]
+    },
+    {
+      "target": "test",
+      "public": "public",
+      "ignore": ["**/.*"],
+      "cleanUrls": true,
+      "headers": [
+        { "source": "**", "headers": [
+          { "key": "Cache-Control", "value": "no-cache" },
+          { "key": "X-Robots-Tag", "value": "noindex" }
+        ] }
+      ],
+      "redirects": [{ "source": "/tactics", "destination": "/", "type": 302 }]
+    }
+  ],
+  "firestore": { "rules": "firestore.rules" },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "NightmareCamp",
+        "supportEmail": "__ADMIN_EMAIL__"
+      }
+    }
+  }
+}

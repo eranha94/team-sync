@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NightmareCamp | מדריך FC 27</title><meta name="description" content="מקשים וטיפים ל-FC 27 של NightmareCamp"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0812">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
-<link rel="stylesheet" href="/entry/fx.css"><link rel="stylesheet" href="/tactics/keys.css">
+<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px;scroll-behavior:smooth}
 body{margin:0;background:#0b0812;color:#f3effa;font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
@@ -25,16 +25,17 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;bo
 footer{border-top:1px solid #33284a;margin-top:34px;padding:22px 0 34px;color:#b4a9c8;font-size:15px}footer a{display:inline-block;padding:5px 0;margin-inline-end:16px}
 @media(min-width:860px){.g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
+</style><style>.wait body>*:not(#intro){visibility:hidden}</style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
+</head><body>
 <section id="hero"><div class="fx"><i class="beam l"></i><i class="beam r"></i><i class="smoke"></i></div><div class="w">
-<header id="hd"><span class="aura"><img src="/entry/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>מדריך FC 27</h1><p>NightmareCamp</p></div></header>
+<header id="hd"><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>מדריך FC 27</h1><p>NightmareCamp</p></div></header>
 <nav class="nav" aria-label="עמודים"><a href="/">לוח טקטי</a><a href="/guide" aria-current="page">מקשים וטיפים</a></nav>
 <h2>מה חשוב לדעת השנה</h2><ul id="new"></ul><p>נכון לגרסה 1.3.1 של המשחק, דצמבר 2026.</p></div></section>
 <div id="bar"><nav class="w" id="tabs" aria-label="נושאים"></nav></div>
 <main class="w"><div id="ctl"><input id="q" type="search" placeholder="חיפוש: תיקול, עומק, גלגול" aria-label="חיפוש במדריך"><div id="pads" role="group" aria-label="סוג שלט"><button data-k="ps">PS</button><button data-k="xb">Xbox</button></div></div>
 <div id="secs"></div><p id="none" hidden>לא נמצא מקש או טיפ כזה. נסה מילה קצרה יותר.</p></main>
 <footer><div class="w"><p>המקשים הם לפי סידור Classic. אם שינית הגדרות, בדוק במשחק תחת Button Help.</p><p id="src"></p></div></footer>
-<script src="/tactics/keys.js"></script>
+<script src="/app/keys.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');let ours={};
 $('new').innerHTML=FC_NEW.map(t=>`<li>${t}</li>`).join('');
@@ -49,5 +50,5 @@ function spy(){let c=null;for(const s of document.querySelectorAll('.sec'))if(s.
 addEventListener('scroll',spy,{passive:true});$('q').oninput=draw;
 $('pads').onclick=e=>{const k=e.target.dataset.k;if(k){pad=k;try{localStorage.setItem('nc-pad',k)}catch{}draw()}};
 draw();if(location.hash)document.querySelector(CSS.escape?'#'+CSS.escape(location.hash.slice(1)):location.hash)?.scrollIntoView();
-fetch('/api/tactics',{cache:'no-store'}).then(async r=>{if(r.status===401)return location.replace('/login');const j=await r.json();if(j.success&&j.data.tips){ours=j.data.tips;draw()}}).catch(()=>{});
+gate().then(j=>{if(j.data.tips){ours=j.data.tips;draw()}});
 }</script></body></html>

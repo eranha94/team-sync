@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NightmareCamp | לוח טקטי</title>
 <meta name="description" content="הלוח הטקטי של NightmareCamp: מערכים, תפקידים ותנועה על המגרש.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0b0812"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
 <meta property="og:title" content="NightmareCamp | לוח טקטי"><meta property="og:image" content="https://nightmare-camp.com/opengraph-image.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
-<link rel="stylesheet" href="/entry/fx.css"><link rel="stylesheet" href="/tactics/keys.css">
+<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css">
 <style>
 :root{color-scheme:dark;--bg:#0b0812;--ink:#f3effa;--soft:#b4a9c8;--line:#33284a;--field:#1a1328;--deep:#0b0812;--grass:#3b1a6b;--hot:#fbbf24;--hotink:#fda4af;--card:#1f1633;--pur:#8b3df0}
 *{box-sizing:border-box;min-width:0}
@@ -16,7 +16,8 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14px;font-weight:700}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style>.wait body>*:not(#intro){visibility:hidden}</style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
+</head><body>
 <style>
 #top{display:grid;grid-template-columns:minmax(0,1fr)}
 #board{background:var(--deep);color:#fff;padding:16px 0 18px}
@@ -54,7 +55,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 #hint{font-size:14px;color:#b4a9c8;margin-top:10px}
 </style>
 <main><div id="top"><section id="board"><div class="in">
-<div class="g"><header id="hd"><span class="aura"><img src="/entry/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>לוח טקטי</h1><p>NightmareCamp</p></div><button id="edit" hidden>ניהול</button></header>
+<div class="g"><header id="hd"><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>לוח טקטי</h1><p>NightmareCamp</p></div><button id="edit" hidden>ניהול</button></header>
 <nav class="nav" aria-label="עמודים"><a href="/" aria-current="page">לוח טקטי</a><a href="/guide">מקשים וטיפים</a></nav>
 <button id="mstrip" hidden></button>
 <div id="forms" role="group" aria-label="מערך"></div><div id="phases" role="group" aria-label="מצב משחק"></div></div>
@@ -133,9 +134,9 @@ dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,2
 @media(max-width:480px){.per{grid-template-columns:1fr 1fr}.per>div{grid-column:1/-1}}
 </style>
 <dialog id="ed" aria-labelledby="edh"><header><h2 id="edh">עריכת הלוח</h2><button id="edx">סגירה</button></header><div id="edt" hidden></div><div id="edb"></div><footer><p id="edm" role="status"></p><button id="eds" hidden>שמירה</button></footer></dialog>
-<script>try{if(!sessionStorage.nc){sessionStorage.nc=1;document.body.insertAdjacentHTML("beforeend",'<div id="intro"><span class="aura"><img src="/entry/logo.webp" width="300" height="286" alt=""></span></div>');setTimeout(()=>document.getElementById("intro").remove(),2200)}}catch{}</script>
-<script src="/tactics/keys.js"></script>
-<script src="/tactics/data.js"></script>
-<script src="/tactics/board.js"></script>
-<script src="/tactics/editor.js"></script>
+<script>try{if(!sessionStorage.nc){sessionStorage.nc=1;document.body.insertAdjacentHTML("beforeend",'<div id="intro"><span class="aura"><img src="/logo.webp" width="300" height="286" alt=""></span></div>');setTimeout(()=>document.getElementById("intro").remove(),2200)}}catch{}</script>
+<script src="/app/keys.js"></script>
+<script src="/app/data.js"></script>
+<script src="/app/board.js"></script>
+<script src="/app/editor.js"></script>
 </body></html>

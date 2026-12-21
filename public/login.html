@@ -5,7 +5,7 @@
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
 <meta property="og:title" content="NightmareCamp"><meta property="og:image" content="https://nightmare-camp.com/opengraph-image.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
-<link rel="stylesheet" href="/entry/fx.css">
+<link rel="stylesheet" href="/app/fx.css">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100dvh;background:#07040d;color:#f3effa;font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
@@ -19,26 +19,30 @@ form{width:min(100%,400px);background:#130c20e6;border:1px solid #6d3bb5;border-
 h1{font:700 46px/1 Karantina,Arial;margin:0 0 4px}p{margin:0}.s{color:#c4b6da}
 label{display:block;font-weight:700;margin:14px 0 4px}
 input{width:100%;min-height:52px;border:1px solid #6f5a94;border-radius:12px;background:#07040d;color:#fff;font:700 20px Assistant,Arial;padding:8px 14px;direction:ltr;text-align:center}
-#c{font-size:28px;letter-spacing:.32em;padding-inline-start:calc(14px + .32em)}
+#c{font-size:28px;letter-spacing:.14em;text-transform:uppercase}
 button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:12px;background:#fbbf24;color:#000;font:700 19px Assistant,Arial;cursor:pointer}button:disabled{opacity:.6}
 :focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+#g{width:auto;min-height:46px;margin:0;padding:6px 20px;background:#2a1e44;color:#fff;font-size:16px}
 #m{min-height:26px;margin-top:10px;color:#fda4af;font-weight:600}
 @media(max-height:640px){.aura{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body>
+</style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
+</head><body>
 <div id="bg"><b></b><div class="fx" id="fx"></div></div>
-<main><span class="aura"><img src="/entry/logo.webp" width="300" height="286" alt="NightmareCamp"></span>
+<main><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span>
 <form id="f"><h1>כניסה לקבוצה</h1><p class="s">הקוד החד פעמי מגיע אליך בוואטסאפ מהמנהל.</p>
 <label for="p">מספר טלפון</label><input id="p" type="tel" autocomplete="username" required>
-<label for="c">קוד</label><input id="c" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{4,6}" required>
-<button class="shine">כניסה</button><p id="m" role="alert"></p></form></main>
+<label for="c">קוד</label><input id="c" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="10" required>
+<button class="shine">כניסה</button><p id="m" role="alert"></p></form>
+<button id="g" type="button">כניסת מנהל עם Google</button></main>
 <script>{
 const $=i=>document.getElementById(i);
 $('fx').innerHTML=[12,30,55,72,88].map((x,i)=>`<i class="flash" style="left:${x}%;top:${4+i*5%13}%;animation-delay:-${i*1.3}s"></i>`).join('')+'<i class="beam l"></i><i class="beam r"></i><i class="smoke"></i><i class="smoke b"></i>'+Array.from({length:14},(_,i)=>`<i class="ember" style="left:${(i*37)%100}%;animation-delay:-${(i*1.7)%9}s;animation-duration:${7+i%5}s"></i>`).join('');
 // The WhatsApp link carries the phone after #t, which never reaches the server
-const h=location.hash,phone=h.match(/^#t(05\d{8})$/);if(phone){$('p').value=phone[1];$('c').focus()}
-$('f').onsubmit=async e=>{e.preventDefault();const b=e.submitter||document.querySelector('button');b.disabled=true;$('m').textContent='';
-  try{const r=await fetch('/api/tactics/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:$('p').value,code:$('c').value})}),j=await r.json();
-    if(j.success){location.replace('/'+(phone?'':h));return}$('m').textContent=j.message}catch{$('m').textContent='אין חיבור כרגע. נסה שוב'}
-  b.disabled=false};
+const h=location.hash,inv=h.match(/^#t(05\d{8})-([A-Z0-9]{8})$/);if(inv){$('p').value=inv[1];$('c').value=inv[2]}
+const go=async(b,work)=>{b.disabled=true;$('m').textContent='';
+  try{await work(await NCP);location.replace('/'+(inv?'':h))}
+  catch(e){b.disabled=false;$('m').textContent=e.shown?e.message:/popup-closed|cancelled/.test(e.code)?'':e.code==='auth/popup-blocked'?'הדפדפן חסם את החלון של Google. אפשר חלונות קופצים ונסה שוב':'לא הצלחנו להתחבר. נסה שוב'}};
+$('f').onsubmit=e=>{e.preventDefault();go(document.querySelector('#f button'),nc=>nc.enter($('p').value,$('c').value))};
+$('g').onclick=e=>go(e.currentTarget,nc=>nc.google());
 }</script></body></html>
