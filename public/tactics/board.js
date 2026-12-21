@@ -95,7 +95,7 @@ function paint(){
   if(busy)raf=requestAnimationFrame(paint);
 }
 const kick=()=>{raf||=requestAnimationFrame(paint)};
-function unit(){const l=r=>/^(lib|ocb|cb|fb)$/.test(r)||r==='wb'&&ph==='d'?1:/^(st|s2)$/.test(r)||r==='wg'&&ph!=='d'?3:r==='gk'?0:2,m=l(me()[1]);return F[f].p.filter(p=>l(p[1])===m).map(p=>p[0])}
+function unit(){const l=r=>/^(lib|ocb|cb|fb)$/.test(r)||r==='wb'&&ph==='d'?1:/^(st|s2|am)$/.test(r)||r==='wg'&&ph!=='d'?3:r==='gk'?0:2,m=l(me()[1]);return F[f].p.filter(p=>l(p[1])===m).map(p=>p[0])}
 function arrows(){
   const p=me(),m=p[2]<0?-1:1,q=us[sel];
   $('arrows').innerHTML=quiz?'':R[p[1]][ph].m.map((v,i)=>{if(les&&les.s[les.i].m!==i)return '';
