@@ -25,7 +25,7 @@ const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getD
 function match(){const m=cfg.match;return m?.on&&F[m.f]&&(!m.date||m.date>=today())?m:null}
 const nameOf=(k,id)=>(match()?.f===k&&match().p?.[id])||cfg.names?.[k+':'+id]?.n||'';
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-let f='3-5-2',ph='a',sel='cb',ball=[...BALL.a],us={},them={},rank=[],cur={},goal={},quiz=null,les=null,score=[0,0],opp=true,oppF='4-4-2',tm=0,raf=0;
+let f='3-5-2',ph='a',sel='cb',ball=[...BALL.a],us={},them={},rank=[],cur={},goal={},quiz=null,les=null,score=[0,0],opp=true,oppF='4-4-2',tm=0,raf=0,shown='';var drag=false;
 const me=()=>F[f].p.find(p=>p[0]===sel),info=()=>({n:nameOf(f,sel),t:cfg.names?.[f+':'+sel]?.t||''});
 const tx=(s,side)=>s.replaceAll('{s}',side<0?'שמאלי':'ימני').replaceAll('{o}',side<0?'ימני':'שמאלי').replace(/ ימני באגף/,' אגף ימני').replace(/ שמאלי באגף/,' אגף שמאלי').replace('מצד ימני','מצד ימין').replace('מצד שמאלי','מצד שמאל');
 const title=p=>p[1]==='dm'&&p[2]?'קשר אחורי '+(p[2]<0?'שמאלי':'ימני'):tx(R[p[1]].n,p[2]);
@@ -67,9 +67,9 @@ const L=[[[0,0],[68,0],[68,105],[0,105],[0,0]],[[0,52.5],[68,52.5]],arc(34,52.5,
 for(const m of[y=>y,y=>105-y])L.push([[13.8,m(0)],[13.8,m(16.5)],[54.2,m(16.5)],[54.2,m(0)]],[[24.8,m(0)],[24.8,m(5.5)],[43.2,m(5.5)],[43.2,m(0)]],arc(34,11,9.15,9.15,37,143).map(p=>[p[0],m(p[1])]));
 s+=`<path d="${L.map(poly).join('')}" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width=".42" stroke-linejoin="round"/>`;
 for(const[y,h]of[[105,4],[0,4.4]]){const[a,c]=pr(30.3,y),[d]=pr(37.7,y);let n='';for(let i=1;i<8;i++)n+=`M${F1(a+(d-a)*i/8)} ${c}V${c-h}`;for(let i=1;i<4;i++)n+=`M${F1(a)} ${c-h*i/4}H${F1(d)}`;s+=`<path d="${n}" stroke="#fff" stroke-opacity=".45" stroke-width=".15"/><path d="M${F1(a)} ${c}V${c-h}H${F1(d)}V${c}" fill="none" stroke="#fff" stroke-width=".7"/>`}
-s+='<path d="M7 1L-6 80L46 60z" fill="url(#beam)" opacity=".5"/><path d="M93 1L106 80L54 60z" fill="url(#beam)" opacity=".5"/>';
 for(const x of[7,93])s+=`<path d="M${x} 2V13" stroke="#4a2c78" stroke-width=".8"/><rect x="${x-4}" y=".4" width="8" height="3" rx=".5" fill="#4a2c78"/>`+[0,1,2,3].map(i=>`<circle cx="${x-2.8+i*1.87}" cy="1.9" r=".75" fill="#fffbe6"/>`).join('');
-$('scene').innerHTML=s;$('cpp').setAttribute('d',poly([[0,0],[68,0],[68,105],[0,105]])+'z')}
+$('bg').innerHTML=s;
+$('fx').innerHTML='<i class="beam l"></i><i class="beam r"></i><i class="smoke"></i>'+[8,21,37,52,66,79,91].map((x,i)=>`<i class="flash" style="left:${x}%;top:${3+i*3%6}%;animation-delay:-${(i*2.3)%5}s;animation-duration:${4+i%3}s"></i>`).join('');$('cpp').setAttribute('d',poly([[0,0],[68,0],[68,105],[0,105]])+'z')}
 $('forms').innerHTML=Object.keys(F).map(k=>`<button data-k="${k}"><svg viewBox="0 0 34 40" aria-hidden="true"><rect x=".5" y=".5" width="33" height="39" rx="2" fill="#5b21b6"/><path d="M.5 20H33.5" stroke="#fff6" stroke-width=".7"/>${F[k].p.map(p=>`<circle cx="${p[5]/2}" cy="${37.5-p[6]*.385}" r="2.1" fill="${p[0]==='gk'?'#34d3b4':'#fff'}"/>`).join('')}</svg><span class="k">${k}</span></button>`).join('');
 $('phases').innerHTML=Object.entries(PH).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
 $('gloss').innerHTML=G.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
@@ -88,7 +88,7 @@ function build(){
 // One loop eases every shirt towards its goal
 function paint(){
   raf=0;let busy=false;
-  for(const g of qa('#players .pl,#opps .op')){const id=g.dataset.id,t=goal[id];if(!t)continue;const c=cur[id]||(cur[id]=[...t]),e=still.matches?1:drag?.45:.13;
+  for(const g of qa('#players .pl,#opps .op')){const id=g.dataset.id,t=goal[id];if(!t)continue;const c=cur[id]||(cur[id]=still.matches?[...t]:[34,id[1]==='-'?58:47]),e=still.matches?1:drag?.45:.13;
     c[0]+=(t[0]-c[0])*e;c[1]+=(t[1]-c[1])*e;if(Math.hypot(t[0]-c[0],t[1]-c[1])>.05)busy=true;else cur[id]=[...t];
     const q=pr(...c),z=(id[1]==='-'?.74:1)*(.62+.38*q[2]);g.setAttribute('transform',`translate(${F1(q[0])} ${F1(q[1])}) scale(${z.toFixed(3)})`)}
   const u=unit().map(i=>cur[i]).filter(Boolean).sort((a,b)=>a[0]-b[0]);$('unit').setAttribute('d',!quiz&&u.length>1?poly(u.map(p=>[p[0],p[1]-2])):'');
@@ -110,18 +110,18 @@ function draw(){
   const b=pr(...ball);$('ball').setAttribute('transform',`translate(${F1(b[0])} ${F1(b[1])}) scale(${F1(.6+.4*b[2])})`);
   $('zone').innerHTML=hide?'':`<path d="${poly(arc(q[0]+z[0]*m,q[1]+z[1],z[2],z[3],0,360))}z" fill="url(#zg)" stroke="#ffe9b0" stroke-width=".5"/>`;
   $('led').textContent=PH[ph];$('led2').textContent='\u2066'+f+'\u2069';
-  arrows();kick();
+  const fresh=f+sel+ph+(les?.i??'');$('arrows').classList.toggle('fresh',fresh!==shown&&!drag);if(fresh!==shown||!$('arrows').innerHTML||!les)arrows();shown=fresh;kick();
   if(!quiz&&!les){const t=tip();say(t[0],t[1],'');tools([['lesson','שיעור מודרך',1],['quiz','בחן אותי'],['opp',opp?'הסתר יריב':'הצג יריב']])}
   panel(p,r,P);
 }
 function panel(p,r,P){
-  $('big').innerHTML=shirt(p[3]);$('big').style.setProperty('--c',p[0]==='gk'?'#34d3b4':'#fbbf24');
+  if($('big').dataset.k!==f+sel){$('big').dataset.k=f+sel;$('big').innerHTML=`<g class="pop">${shirt(p[3])}</g>`}$('big').style.setProperty('--c',p[0]==='gk'?'#34d3b4':'#fbbf24');
   $('name').textContent=title(p)+(nameOf(f,sel)?', '+nameOf(f,sel):'');$('job').textContent=r.job.replace(/ה\{s\}/g,p[2]<0?'השמאלי':'הימני');
   $('zt').textContent='השטח שלך כש'+PH[ph];$('cover').textContent=tx(P.c,p[2]);
   $('mh').textContent='איך לזוז כש'+PH[ph];
   $('moves').innerHTML=P.m.map((v,i)=>{const[t,y]=W[p[1]][ph][i].split('|');return `<li><i>${i+1}</i><div><b class="k">${esc(t)}</b>${esc(tx(v[2],p[2]))}<p class="why"><strong>למה: </strong>${esc(y)}</p><button data-k="${i}">הצג על המגרש</button></div></li>`}).join('');
   $('mates').innerHTML=M[p[1]].map(([k,t])=>{const c=F[f].p.filter(o=>o[1]===k&&o[0]!==sel),o=c.find(o=>o[2]===p[2])||c[0];return o?`<button data-k="${o[0]}"><svg class="mini" viewBox="-4.8 -4.2 9.6 8.4" style="--c:${o[0]==='gk'?'#34d3b4':'#9b4dff'}" aria-hidden="true">${shirt(o[3])}</svg><span><b>${esc(title(o)+(nameOf(f,o[0])?', '+nameOf(f,o[0]):''))}</b>${t}</span></button>`:''}).join('');
-  $('talk').innerHTML=r.talk.split('", "').map(t=>`<span>${esc(t.replaceAll('"',''))}</span>`).join('');$('err').textContent=r.err;$('drill').textContent=D[p[1]];
+  $('talk').innerHTML=r.talk.split('", "').map(t=>`<span>${esc(t.replaceAll('"',''))}</span>`).join('');$('err').textContent=r.err;$('drill').textContent=D[p[1]];$('arch').innerHTML=`<b>${ARCH[p[1]][0]}</b>חלופה טובה: ${ARCH[p[1]][1]}`;$('rkeys').innerHTML=RKEYS[p[1]].map(([g,n])=>`<div><b>${n}</b>${keysHtml(GUIDE.find(x=>x.id===g).k.find(k=>k[0]===n)[1])}</div>`).join('');
   const n=info();$('mine').hidden=!n.t;$('note').textContent=n.t;$('stxt').textContent=cfg.sys?.[f]?.txt||'';matchCard();
   $('fh').textContent='איך עובד \u2066'+f+'\u2069';
   $('shape').innerHTML=Object.values(PH).map((h,i)=>`<div><h3>${h}</h3>${esc(SH[f][i])}</div>`).join('');
@@ -158,17 +158,17 @@ function guess(x,y){
   const t=tip();say(d<=5?'מדויק!':d<=9?'קרוב מאוד':'כ-'+Math.round(d)+' מטרים מהמקום',t[0]+': '+t[1],'ניקוד: '+score[0]+' מתוך '+score[1]);tools([['again','שאלה נוספת',1],['stop','סיום המבחן']]);
 }
 const svg=$('pitch'),pt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return inv(q.x,q.y)};
-var drag=false;
 $('ball').onpointerdown=e=>{if(quiz)return;reset();drag=true;$('ball').setPointerCapture(e.pointerId);e.preventDefault()};
 $('ball').onpointermove=e=>{if(drag){ball=pt(e);draw()}};
 $('ball').onpointerup=$('ball').onpointercancel=()=>{drag=false};
 svg.addEventListener('click',e=>{if(quiz){if(!quiz.done)guess(...pt(e));return}if(e.target.closest('.pl,#ball'))return;reset();ball=pt(e);draw()});
 $('mstrip').onclick=()=>{const m=match();if(m){reset();f=m.f;if(!me())sel=F[f].p[1][0];hash();build();$('match').scrollIntoView({behavior:still.matches?'auto':'smooth'})}};
 const flash=(id,t)=>{const b=$(id),o=b.dataset.t||=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2500)};
-$('link').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+'/tactics#'+f+'-'+sel);flash('link','הקישור הועתק')}catch{flash('link','ההעתקה נחסמה בדפדפן הזה')}};
+$('link').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+'/#'+f+'-'+sel);flash('link','הקישור הועתק')}catch{flash('link','ההעתקה נחסמה בדפדפן הזה')}};
 $('copy').onclick=async()=>{
   const p=me(),r=R[p[1]],n=info(),s=[(n.n?n.n+', ':'')+title(p)+' במערך '+f,$('job').textContent,...Object.keys(PH).flatMap(k=>['','*'+PH[k]+'*','השטח שלך: '+tx(r[k].c,p[2]),...r[k].m.map((v,i)=>(i+1)+'. '+tx(v[2],p[2])+' למה: '+W[p[1]][k][i].split('|')[1])]),'','טעות נפוצה: '+r.err,'תרגיל: '+D[p[1]],...(n.t?['','*הוראות אישיות*',n.t]:[])].join('\n');
   try{await navigator.clipboard.writeText(s);flash('copy','הועתק. אפשר להדביק בוואטסאפ')}catch{flash('copy','ההעתקה נחסמה בדפדפן הזה')}};
 addEventListener('hashchange',()=>{if(route()){reset();build()}});
 route();build();
-fetch('/api/tactics',{cache:'no-store'}).then(r=>r.json()).then(j=>j.success&&applyConfig(j.data)).catch(()=>{});
+fetch('/api/tactics',{cache:'no-store'}).then(async r=>{if(r.status===401)return location.replace('/login');const j=await r.json();if(j.success){applyConfig(j.data);$('edit').hidden=!j.admin}}).catch(()=>{});
+$('out').onclick=async()=>{await fetch('/api/tactics/login',{method:'DELETE'}).catch(()=>{});location.replace('/login')};
