@@ -21,7 +21,7 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;min-height:44px;bo
 #how{font-size:19px;margin-top:6px}#why{color:#574b6b;margin-top:2px}#card.bad h2{color:#b4232c}
 #nav{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}#nav button{min-height:52px}#next{background:#fbbf24;color:#000}#prev{background:#e9e1f5;color:#160f24}#prev:disabled{opacity:.45}
 #pick{position:fixed;inset:0;z-index:10;overflow-y:auto;background:#0b0812;padding:0 16px 30px}#pick>div{max-width:1000px;margin:auto;position:relative}#pick header{display:flex;align-items:center;gap:12px;padding:14px 0 8px}#pick .aura{width:58px;flex:none}#pick h1{font-size:42px;flex:1}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#241a3b;border-radius:10px;padding:3px}.nav a{display:grid;place-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none;border-radius:8px}.nav [aria-current]{background:#8b3df0}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#241a3b;border-radius:10px;padding:3px}.nav a{display:grid;place-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none;border-radius:8px}.nav [aria-current]{background:#8b3df0}
 #pick h2{font-size:34px;margin:24px 0 8px;color:#fcd34d}#pick .lead{color:#c4b6da;margin-top:14px;font-size:18px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}.list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;min-height:58px;font-size:19px;background:#3b1a6b;padding:8px 16px}.list button.done{background:#241a3b}.list small{color:#c9a2ff;font-size:15px;font-weight:600;white-space:nowrap}
 #pads{display:inline-flex;background:#241a3b;border-radius:10px;padding:3px;margin-top:14px}#pads button{background:none;min-height:40px}#pads [aria-pressed=true]{background:#8b3df0}
@@ -46,7 +46,7 @@ body:has(#pick[hidden]) #tabs2{display:none}}
 <div id="bub"></div></div>
 <section id="card" aria-live="polite"><div id="bar"></div><div id="row"><h2 id="h"></h2><div id="ky"></div></div><p id="how"></p><p id="why"></p><div id="nav"><button id="prev">הקודם</button><button id="next">הבא</button></div></section></div>
 <div id="pick"><div><header><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><h1>מה קורה לך במשחק?</h1></header>
-<nav class="nav" aria-label="עמודים"><a href="/">לוח</a><a href="/play" aria-current="page">מצבי משחק</a><a href="/guide">מקשים</a></nav>
+<nav class="nav" aria-label="עמודים"><a href="/">לוח</a><a href="/play" aria-current="page">מצבי משחק</a><a href="/builds">בילדים</a><a href="/guide">מקשים</a></nav>
 <p class="lead">בחר מצב. תראה על המגרש מה ללחוץ, לאן לזוז ולמה. אתה תמיד החולצה הזהובה.</p>
 <div id="pads" role="group" aria-label="סוג שלט"><button data-k="ps">PS</button><button data-k="xb">Xbox</button></div><div id="cats"></div></div></div>
 <script src="/app/app.js"></script>

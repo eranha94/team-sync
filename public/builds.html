@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NightmareCamp | בילדים FC 27</title><meta name="description" content="בילדים מומלצים ל-Pro Clubs של NightmareCamp"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0812">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
+<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/app.css">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b0812;color:#f3effa;font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Arial,sans-serif;font-weight:700;line-height:1;margin:0}p,dl,dd,ul{margin:0;padding:0}a{color:#c9a2ff}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:10px;font-weight:700;background:#241a3b;padding:6px 14px}:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:16px;position:relative}
+#hero{position:relative;overflow:hidden;background:#1a0b33;padding:16px 0}
+#hd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}#hd h1{font-size:44px}#hd p{color:#c9a2ff;font-weight:700;line-height:1.2}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#241a3b;border-radius:10px;padding:3px;margin-top:12px}.nav a{display:grid;place-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none;border-radius:8px}.nav [aria-current]{background:#8b3df0}
+#bar{position:sticky;top:0;z-index:5;background:#0b0812;border-bottom:1px solid #33284a;padding-block:9px}
+#bar .w{display:flex;gap:16px;align-items:center;justify-content:space-between}
+#pos{display:flex;gap:5px}#pos button[aria-pressed=true]{background:#fbbf24;color:#000}
+.seg{display:flex;background:#241a3b;border-radius:10px;padding:3px;flex:none}.seg button{background:none;min-height:40px;padding:4px 14px}.seg [aria-pressed=true]{background:#8b3df0}
+#pick{display:none}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:22px;align-items:start}
+.b{background:#160f25;border-radius:16px;overflow:hidden}
+.top{background:#3b1a6b;padding:16px 18px}.top h2{font-size:42px}.top .ar{color:#fcd34d;font-weight:700;direction:ltr;text-align:right}.top .ar+p{margin-top:6px;line-height:1.4}
+.body{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 12px;padding:14px 18px;background:#241242}
+.body dt{color:#c4b6da;font-size:15px;line-height:1.2}.body dd{font:700 32px/1.1 Karantina,Arial}.body dd small{font:600 15px/1.2 Assistant,Arial;color:#c4b6da;display:block}
+.sec{padding:16px 18px 0}.sec h3{font-size:27px;margin-bottom:8px}.sec:last-child{padding-bottom:18px}
+.ps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;direction:ltr;justify-content:flex-end}.ps li{background:#2a1e44;border-radius:8px;padding:5px 10px;font-weight:600;font-size:16px;line-height:1.3}.ps .p{background:#fbbf24;color:#000;font-weight:700}
+.sp{margin-top:10px;font-size:16px;line-height:1.45}.sp b{color:#fcd34d}bdi{unicode-bidi:isolate}.sp bdi{white-space:nowrap}
+.at{direction:ltr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.gr{direction:rtl;grid-column:1/-1;color:#c9a2ff;font-weight:700;font-size:16px;padding-top:10px}
+.a{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px solid #2b2140;line-height:1.25}
+.a span{font-weight:600}.a i{font-style:normal;color:#a99cc0;font-size:15px;font-variant-numeric:tabular-nums}.a b{font-size:20px;text-align:right;font-variant-numeric:tabular-nums}.a.k b,.a.k span{color:#fcd34d}
+.fine{color:#b4a9c8;font-size:15px;line-height:1.45}.fine+.fine{margin-top:6px}
+#how{margin-top:28px;border-top:1px solid #33284a;padding:20px 0 30px}#how h2{font-size:34px;margin-bottom:8px}#how ul{padding-inline-start:20px;max-width:75ch}#how li{padding:3px 0}#how .fine{margin-top:12px}#how .fine a{display:inline-block;padding:5px 0;margin-inline-end:16px}
+@media(max-width:1000px){#list{grid-template-columns:minmax(0,1fr);max-width:680px;margin:auto}#bar .w{flex-wrap:wrap;gap:8px}#pos{flex-wrap:wrap}}
+@media(max-width:700px),(max-height:500px){
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#hero{padding:max(8px,env(safe-area-inset-top,0px)) 0 8px}#hd{grid-template-columns:42px minmax(0,1fr) auto;gap:10px}#hd h1{font-size:34px}#hd p{display:none}
+#bar{padding-block:8px}#pos{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}#pos button{padding:4px 2px;font-size:15px;line-height:1.1}
+#lv{width:100%}#lv button{flex:1;min-height:42px}
+#pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;padding-top:12px}#pick button{padding:5px 4px;font-size:15px;line-height:1.15}#pick [aria-pressed=true]{background:#8b3df0}
+#list{padding-top:12px;gap:12px}.b{display:none}.b.on{display:block}.top{padding:12px 14px}.top h2{font-size:36px}.body{padding:12px 14px}.body dd{font-size:28px}.sec{padding:14px 14px 0}.at{gap:0 16px}.a{gap:5px;grid-template-columns:minmax(0,1fr) auto 26px;padding:6px 0}.a span{font-size:15px}.a i{font-size:14px}.a b{font-size:19px}
+}
+@media(max-width:379px){.at{grid-template-columns:1fr}}
+@media(max-height:500px) and (orientation:landscape){#bar{position:static}#pos{grid-template-columns:repeat(8,1fr)}body{padding-bottom:50px}}
+</style><style>.wait body>*:not(#intro){visibility:hidden}</style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
+</head><body>
+<section id="hero"><div class="fx"><i class="beam l"></i><i class="beam r"></i><i class="smoke"></i></div><div class="w">
+<header id="hd"><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>בילדים מומלצים</h1><p>NightmareCamp</p></div></header>
+<nav class="nav" aria-label="עמודים"><a href="/">לוח</a><a href="/play">מצבי משחק</a><a href="/builds" aria-current="page">בילדים</a><a href="/guide">מקשים</a></nav></div></section>
+<div id="bar"><div class="w"><div id="pos" role="group" aria-label="עמדה"></div><div id="lv" class="seg" role="group" aria-label="רמה"><button data-l="55">רמה 55</button><button data-l="70">רמה 70</button></div></div></div>
+<main class="w"><div id="pick" role="group" aria-label="בילד"></div><div id="list"></div>
+<section id="how"><h2>איך בונים</h2><ul><li>בחר ארכיטייפ, ואז גובה ומשקל. אלה לא עולים נקודות.</li><li>אם יש תכונות בצהוב, העלה אותן קודם. הן פותחות את ההתמחות.</li><li>מרמה 55 לרמה 70 רק מוסיפים. לא צריך לאפס.</li><li>המספרים הם מה שקונים בנקודות. הגוף ובונוס הארכיטייפ יכולים להזיז תכונה בכמה נקודות במשחק.</li></ul>
+<p class="fine">מחירי הנקודות נכונים לדצמבר 2026. חלוקת הנקודות חושבה עבורנו לפי הגובה המותר בקבוצה, והבסיס לכל בילד כתוב בתחתית שלו.</p>
+<p class="fine"><a href="https://proclubshq.com/blog/pro-clubs-attribute-upgrade-costs/" target="_blank" rel="noopener">Pro Clubs HQ</a><a href="https://www.pro11.net/pro-clubs-playstyles/" target="_blank" rel="noopener">pro11</a><a href="https://x.com/OfficialVPG/status/2119859453247852730" target="_blank" rel="noopener">VPG</a></p></section></main>
+<script src="/app/app.js"></script><script src="/app/builds.js"></script>
+<script>{
+const $=i=>document.getElementById(i),POS=[['gk','שוער'],['cb','בלם'],['wb','מגן'],['dm','קשר אחורי'],['cm','קשר מרכזי'],['am','קשר התקפי'],['wm','LM / RM'],['st','חלוץ']];
+const G=[['שוער',{GPo:'Positioning',Ref:'Reflexes',Div:'Diving',Han:'Handling',Kic:'Kicking'}],['מהירות',{Acc:'Acceleration',Spr:'Sprint Speed'}],['סיומת',{Fin:'Finishing',Pow:'Shot Power',Lon:'Long Shots',Pos:'Att. Position',Vol:'Volleys',Pen:'Penalties'}],['מסירה',{Sho:'Short Pass',Lpa:'Long Pass',Vis:'Vision',Cro:'Crossing',Cur:'Curve',FK:'FK Accuracy'}],['שליטה בכדור',{Agi:'Agility',Bal:'Balance',Rea:'Reactions',Con:'Ball Control',Dri:'Dribbling',Com:'Composure'}],['הגנה',{DA:'Def. Awareness',Sta:'Stand Tackle',Int:'Interceptions',Sli:'Slide Tackle',Hea:'Heading'}],['פיזיות',{Stm:'Stamina',Str:'Strength',Jum:'Jumping',Agg:'Aggression'}]];
+const ALL=Object.assign({},...G.map(g=>g[1])),ST={sm5:'Skill Moves 5★',sm4:'Skill Moves 4★',wf5:'Weak Foot 5★'};
+const ft=c=>{const i=Math.round(c/2.54);return Math.floor(i/12)+"'"+i%12+'"'},b=s=>`<bdi dir="ltr">${s}</bdi>`,en=s=>s.replace(/[A-Za-z][A-Za-z0-9 '-]*[A-Za-z0-9]\+?|\d'\d+"/g,b);
+let pos='st',lv=55,one=0;try{lv=+localStorage.getItem('nc-lvl')===70?70:55}catch{}
+const read=()=>{const h=location.hash.slice(1);if(POS.some(p=>p[0]===h)){pos=h;one=0}};read();
+function card(x,i){const c=lv===70?2:1,rows=G.map(([t,a])=>{const r=Object.keys(a).filter(k=>x.v[k]&&x.v[k][c]>x.v[k][0]);return r.length?`<div class="gr">${t}</div>`+r.map(k=>{const v=x.v[k],from=lv===70?v[1]:v[0];return `<div class="a${x.first[k]?' k':''}"><span>${a[k]}</span><i>${from<v[c]?from+' →':''}</i><b>${v[c]}</b></div>`}).join(''):''}).join('');
+  const T={Explosive:'זינוק מהיר',Lengthy:x.cm===183?'מהירות לאורך, על הגבול':'מהירות לאורך',Controlled:'מאוזן'};
+  return `<article class="b${i===one?' on':''}"><div class="top"><h2>${x.n}</h2><p class="ar">${x.arch}</p><p>${en(x.who)}</p></div>
+<dl class="body"><div><dt>גובה</dt><dd>${b(ft(x.cm))}<small>${x.cm} ס״מ</small></dd></div><div><dt>משקל</dt><dd>${x.kg} ק״ג<small>${b(Math.round(x.kg*2.2046)+' lb')}</small></dd></div><div><dt>ריצה</dt><dd>${b(x.type)}<small>${T[x.type]}</small></dd></div></dl>
+<div class="sec"><h3>PlayStyles</h3><ul class="ps">${x.plus.map(p=>`<li class="p">${p}+</li>`).join('')}${x.ps.map(p=>`<li>${p}</li>`).join('')}</ul>
+${x.spec?`<p class="sp"><b>התמחות ${b(x.spec)}:</b> קודם ${Object.entries(x.first).map(([k,v])=>b(ALL[k]+' '+v)).join(', ')}.</p>`:''}${x.stars[lv].length?`<p class="sp"><b>כוכבים:</b> ${x.stars[lv].map(s=>b(ST[s])).join(', ')}.</p>`:''}${x.note?`<p class="sp">${en(x.note)}</p>`:''}</div>
+<div class="sec"><h3>${lv===70?'מה להעלות מרמה 55 לרמה 70':'מה להעלות עד רמה 55'}</h3><div class="at">${rows}</div></div>
+<div class="sec"><p class="fine">${x.ap[lv].toLocaleString('en')} מתוך ${lv===70?'1,869':'1,419'} נקודות. בסיס: ${en(x.src)}.</p></div></article>`}
+function draw(){const L=BUILDS.filter(x=>x.id.startsWith(pos));if(one>=L.length)one=0;
+  $('pos').innerHTML=POS.map(([k,t])=>`<button data-p="${k}" aria-pressed="${k===pos}">${t}</button>`).join('');
+  for(const q of $('lv').children)q.setAttribute('aria-pressed',+q.dataset.l===lv);
+  $('pick').innerHTML=L.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===one}">${pos==='wm'?x.arch:x.n}</button>`).join('');
+  $('list').innerHTML=L.map(card).join('')}
+const keep=(id,sel)=>{draw();$(id).querySelector(sel)?.focus({preventScroll:true})};
+$('pos').onclick=e=>{const p=e.target.dataset.p;if(!p)return;pos=p;one=0;history.replaceState(null,'','#'+p);keep('pos','[aria-pressed=true]');scrollTo({top:Math.min(scrollY,$('hero').offsetHeight)})};
+$('lv').onclick=e=>{const l=+e.target.dataset.l;if(!l)return;lv=l;try{localStorage.setItem('nc-lvl',l)}catch{}draw()};
+$('pick').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;one=+i;keep('pick','[aria-pressed=true]')};
+addEventListener('hashchange',()=>{read();draw()});draw();gate();
+}</script></body></html>
