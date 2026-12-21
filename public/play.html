@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NightmareCamp | מצבי משחק</title><meta name="description" content="מצבי משחק ב-FC 27, צעד אחר צעד"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0812">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
-<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css">
+<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css"><link rel="stylesheet" href="/app/app.css">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:#0b0812;color:#f3effa;font:17px/1.45 Assistant,Arial,sans-serif;overflow:hidden}
@@ -30,6 +30,12 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;min-height:44px;bo
 @media(max-height:700px){#card h2{font-size:32px}#how{font-size:17px}#why{font-size:15px}#nav button{min-height:46px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .wait body>*{visibility:hidden}
+@media(max-width:700px),(max-height:500px){
+#pick{padding:0 14px calc(76px + env(safe-area-inset-bottom,0px));z-index:10}#pick header{padding:max(8px,env(safe-area-inset-top,0px)) 0 4px;gap:10px}#pick .aura{width:42px}#pick h1{font-size:34px}#pick .lead{margin-top:4px;font-size:16px}#pads{margin-top:10px}
+#pick h2{font-size:29px;margin:16px 0 6px}.list{grid-template-columns:1fr 1fr}.list button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:74px;font-size:18px;line-height:1.2;padding:8px 14px}
+#top{padding:max(6px,env(safe-area-inset-top,0px)) 10px 6px}#top button{min-height:42px}#max{display:none}#card{padding:12px 14px max(12px,env(safe-area-inset-bottom,0px))}#nav button{min-height:54px;font-size:18px}.kb{height:38px;min-width:38px}.kb.f,.kb.st{width:38px;height:38px}
+body:has(#pick[hidden]) #tabs2{display:none}}
+@media(max-height:500px) and (orientation:landscape){.list{grid-template-columns:repeat(4,1fr)}#card{padding:10px 14px}#card h2{font-size:28px}#how{font-size:16px}#nav{margin-top:8px}#nav button{min-height:44px}}
 </style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script></head><body>
 <div id="app"><div id="top"><button id="list">כל המצבים</button><h1 id="t"></h1><button id="max">מסך מלא</button></div>
 <div id="stage"><svg id="bg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
@@ -43,6 +49,7 @@ button{font:inherit;font-weight:700;color:#fff;cursor:pointer;min-height:44px;bo
 <nav class="nav" aria-label="עמודים"><a href="/">לוח</a><a href="/play" aria-current="page">מצבי משחק</a><a href="/guide">מקשים</a></nav>
 <p class="lead">בחר מצב. תראה על המגרש מה ללחוץ, לאן לזוז ולמה. אתה תמיד החולצה הזהובה.</p>
 <div id="pads" role="group" aria-label="סוג שלט"><button data-k="ps">PS</button><button data-k="xb">Xbox</button></div><div id="cats"></div></div></div>
+<script src="/app/app.js"></script>
 <script src="/app/keys.js"></script><script src="/app/pitch.js"></script><script src="/app/plays.js"></script>
 <script>{
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],ease=t=>t<.5?2*t*t:1-(2-2*t)**2/2;
@@ -55,9 +62,9 @@ function picker(){
 // Everyone's place and the ball holder after step n (0 = start)
 function state(n){const s={p:{...P.m,...P.o},b:P.b};for(let k=0;k<n;k++){Object.assign(s.p,P.s[k][4]);if(P.s[k][5])s.b=P.s[k][5]}return s}
 const foot=(s,b)=>Array.isArray(b)?b:[s[b][0]+1.2,s[b][1]+(b in P.o?-3.4:3.6)];
-function open(id){P=PLAYS.find(p=>p.id===id);if(!P)return picker();i=0;$('pick').hidden=true;$('app').inert=false;$('t').textContent=P.t;
+function open(id){P=PLAYS.find(p=>p.id===id);if(!P)return picker();i=0;$('pick').hidden=true;$('app').inert=false;$('t').textContent=P.t;if(NCApp.matches&&!history.state?.play)history.pushState({play:1},'','#'+id);
   $('ps').innerHTML=Object.keys({...P.o,...P.m}).map(k=>`<g data-id="${k}" class="${k==='me'?'me':k in P.o?'op':k==='g'?'gk':''}">${k==='me'?'<ellipse class="ring" cy="3.8" rx="6" ry="2.4" fill="#fbbf2455" stroke="#fff" stroke-width=".5"/>':''}<ellipse cy="4" rx="3.6" ry="1.1" fill="#0005"/>${shirt('')}${k==='me'?'<text y="1.4" font-size="2.9" fill="#000">אתה</text>':''}</g>`).join('');
-  try{history.replaceState(null,'','#'+id)}catch{}camera();step(0)}
+  try{history.replaceState(history.state,'','#'+id)}catch{}camera();step(0)}
 function camera(){
   if(!P)return;const r=$('stage').getBoundingClientRect();if(!r.height)return;const pts=[];for(let n=0;n<=P.s.length;n++){const s=state(n);for(const k in s.p)pts.push(pr(...s.p[k]));if(Array.isArray(s.b))pts.push(pr(...s.b))}
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-9,x1=Math.max(...xs)+9,y0=Math.min(...ys)-13,y1=Math.max(...ys)+10,a=r.height/r.width;
@@ -82,12 +89,14 @@ function paint(t){
   for(const g of $('ps').children){const q=S[g.dataset.id];g.setAttribute('transform',`translate(${F1(q[0])} ${F1(q[1])}) scale(${F1(1.05*(.6+.4*q[2]))})`)}
   const hold=b=>Array.isArray(b)?pr(...b):[S[b][0]+1.6,S[b][1]+(b in P.o?4.2:-3.6)],same=String(A.b)===String(B.b),b=same?hold(B.b):lerp(hold(A.b),hold(B.b),Math.min(1,t*1.5));$('ball').setAttribute('transform',`translate(${F1(b[0])} ${F1(b[1])})`);
   const r=$('stage'),k=r.clientWidth/vb[2],m=pr(...s.me),u=$('bub'),x=cl((m[0]-vb[0])*k-u.offsetWidth/2,6,r.clientWidth-u.offsetWidth-6),y=cl((m[1]-vb[1]+8)*k,6,r.clientHeight-u.offsetHeight-24);u.style.transform=`translate(${x}px,${y}px)`}
-$('next').onclick=()=>i<P.s.length?step(i+1):open(PLAYS[(PLAYS.indexOf(P)+1)%PLAYS.length].id);$('prev').onclick=()=>i&&step(i-1);$('list').onclick=picker;
+$('next').onclick=()=>i<P.s.length?step(i+1):open(PLAYS[(PLAYS.indexOf(P)+1)%PLAYS.length].id);$('prev').onclick=()=>i&&step(i-1);$('list').onclick=()=>history.state?.play?history.back():picker();
+// The phone's Back button returns to the list
+addEventListener('popstate',()=>{if(!history.state?.play)picker()});
 $('cats').onclick=e=>{const b=e.target.closest('[data-id]');b&&open(b.dataset.id)};
 $('pads').onclick=e=>{const k=e.target.dataset.k;if(k){pad=k;try{localStorage.setItem('nc-pad',k)}catch{}picker()}};
 $('max').hidden=!document.documentElement.requestFullscreen;$('max').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 document.addEventListener('fullscreenchange',()=>{$('max').textContent=document.fullscreenElement?'יציאה ממסך מלא':'מסך מלא'});
-addEventListener('keydown',e=>{if(!$('pick').hidden)return;if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click();if(e.key==='Escape')picker()});
+addEventListener('keydown',e=>{if(!$('pick').hidden)return;if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click();if(e.key==='Escape')$('list').click()});
 const ro=new ResizeObserver(camera);ro.observe($('stage'));
 gate().then(()=>location.hash.length>1?open(location.hash.slice(1)):picker());
 }</script></body></html>

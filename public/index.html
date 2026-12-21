@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NightmareCamp | לוח טקטי</title>
 <meta name="description" content="הלוח הטקטי של NightmareCamp: מערכים, תפקידים ותנועה על המגרש.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0b0812"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
 <meta property="og:title" content="NightmareCamp | לוח טקטי"><meta property="og:image" content="https://nightmare-camp.com/opengraph-image.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
-<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css">
+<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css"><link rel="stylesheet" href="/app/app.css">
 <style>
 :root{color-scheme:dark;--bg:#0b0812;--ink:#f3effa;--soft:#b4a9c8;--line:#33284a;--field:#1a1328;--deep:#0b0812;--grass:#3b1a6b;--hot:#fbbf24;--hotink:#fda4af;--card:#1f1633;--pur:#8b3df0}
 *{box-sizing:border-box;min-width:0}
@@ -60,10 +60,10 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 #hint{font-size:14px;color:#b4a9c8;margin-top:10px}
 </style>
 <main><div id="top"><section id="board"><div class="in">
-<div class="g"><header id="hd"><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>לוח טקטי</h1><p>NightmareCamp</p></div><button id="edit" hidden>ניהול</button></header>
+<div class="g"><header id="hd"><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>לוח טקטי</h1><p>NightmareCamp</p></div><button id="fbtn" class="only-app" aria-haspopup="dialog"></button><button id="mbtn" class="only-app" hidden>המשחק הבא</button><button id="edit" hidden>ניהול</button></header>
 <nav class="nav" aria-label="עמודים"><a href="/" aria-current="page">לוח</a><a href="/play">מצבי משחק</a><a href="/guide">מקשים</a></nav>
 <button id="mstrip" hidden></button>
-<div id="forms" role="group" aria-label="מערך"></div><div id="phases" role="group" aria-label="מצב משחק"></div></div>
+<div id="fsheet" class="sheet"><div class="xs"><b>בחירת מערך</b><button type="button">סגירה</button></div><div id="forms" role="group" aria-label="מערך"></div></div><div id="phases" role="group" aria-label="מצב משחק"></div></div>
 <div id="stage"><button id="max">מסך מלא</button><button id="min">יציאה ממסך מלא</button><svg id="bg" viewBox="0 0 100 134" aria-hidden="true"></svg><div class="fx" id="fx"></div><svg id="pitch" viewBox="0 0 100 134" role="group" aria-label="מגרש, אנחנו תוקפים כלפי מעלה"><defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0812"/><stop offset="1" stop-color="#3a1a66"/></linearGradient>
 <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a2ff" stop-opacity=".3"/><stop offset=".55" stop-color="#c9a2ff" stop-opacity="0"/><stop offset="1" stop-color="#0b0416" stop-opacity=".35"/></linearGradient>
@@ -75,7 +75,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 <g id="zone" clip-path="url(#cp)"></g><path id="unit" fill="none" stroke="#fff" stroke-width=".6" stroke-dasharray="1.6 1.2" opacity=".85"/>
 <g id="opps" pointer-events="none"></g><g id="players"></g><g id="arrows" pointer-events="none"></g>
 <g id="ball"><circle r="6" fill="transparent"/><ellipse cy="2" rx="2.3" ry=".8" fill="#0006"/><circle r="2.2" fill="#fff" stroke="#111" stroke-width=".35"/><path d="M0-1.05L1-.32L.62.85H-.62L-1-.32zM0-2.1V-1M1-.32L2-.7M.62.85L1.3 1.7M-.62.85L-1.3 1.7M-1-.32L-2-.7" fill="#111" stroke="#111" stroke-width=".3"/></g><g id="mark" pointer-events="none"></g></svg></div>
-<div class="g"><div id="now" aria-live="polite"><div id="bar"></div><b class="k" id="nt"></b><span id="nh"></span><p class="why" id="nw"></p><div id="nk"></div></div>
+<div class="g"><div id="now" aria-live="polite"><div id="bar"></div><div id="who2" class="only-app"><strong id="n2"></strong><button id="open2">הסבר מלא</button></div><b class="k" id="nt"></b><span id="nh"></span><p class="why" id="nw"></p><div id="nk"></div></div>
 <div id="tools"></div><a id="how" href="/play">איך עושים את זה? מצבי משחק צעד אחר צעד</a><p id="hint">לחיצה על שחקן פותחת את התפקיד שלו. גרירת הכדור מזיזה את שתי הקבוצות.</p></div>
 </div></section>
 <style>
@@ -100,16 +100,17 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 .mini .sh{fill:var(--c,#fff);stroke:#0003;stroke-width:.2}.mini .sd{fill:#0002}.mini text{font:700 4.2px Assistant,Arial;text-anchor:middle;fill:#000}#mates text{fill:#fff}
 @media(min-width:860px){#top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}#board .in{position:sticky;top:12px;margin:auto;max-width:clamp(400px,calc((100vh - 390px)/1.34),620px)}#panel{padding:34px 40px 48px}#panel .in{max-width:640px}#forms svg{height:36px}#stage{border-radius:14px;overflow:hidden}}
 </style>
-<section id="panel"><div class="in">
+<section id="panel" class="sheet"><div class="in"><div class="xs"><b>התפקיד שלך</b><button type="button">סגירה</button></div>
 <div class="who"><svg id="big" class="mini" viewBox="-5.4 -5 10.8 10" aria-hidden="true"></svg><div><h2 id="name"></h2><p class="job" id="job"></p></div></div>
-<div class="zone"><b class="k" id="zt"></b><span id="cover"></span></div>
-<h3 id="mh"></h3><ol id="moves"></ol>
-<h3>עם מי אתה עובד</h3><div id="mates"></div>
-<div class="two"><div><h3>מה לצעוק</h3><div id="talk"></div></div><div><h3>טעות נפוצה</h3><p id="err"></p></div></div>
-<h3>המקשים של התפקיד</h3><div id="rkeys"></div><a class="more" href="/guide">לכל המקשים והטיפים</a>
-<div class="two"><div><h3>ארכיטייפ ב-Clubs</h3><p id="arch"></p></div><div><h3>תרגיל ב-FC 27</h3><p id="drill"></p></div></div>
 <div id="mine" hidden><h3>הוראות אישיות מהמאמן</h3><p id="note"></p></div>
-<div class="acts"><button id="link">העתקת קישור לתפקיד</button><button id="copy">העתקת ההוראות כטקסט</button></div>
+<div id="ptabs" class="only-app" role="group" aria-label="נושא"><button data-k="1">איך לזוז</button><button data-k="2">מקשים</button><button data-k="3">חברים וטעויות</button></div>
+<div data-s="1"><div class="zone"><b class="k" id="zt"></b><span id="cover"></span></div>
+<h3 id="mh"></h3><ol id="moves"></ol>
+</div><div data-s="3"><h3>עם מי אתה עובד</h3><div id="mates"></div>
+<div class="two"><div><h3>מה לצעוק</h3><div id="talk"></div></div><div><h3>טעות נפוצה</h3><p id="err"></p></div></div>
+</div><div data-s="2"><h3>המקשים של התפקיד</h3><div id="rkeys"></div><a class="more" href="/guide">לכל המקשים והטיפים</a>
+<div class="two"><div><h3>ארכיטייפ ב-Clubs</h3><p id="arch"></p></div><div><h3>תרגיל ב-FC 27</h3><p id="drill"></p></div></div>
+</div><div class="acts"><button id="link">העתקת קישור לתפקיד</button><button id="copy">העתקת ההוראות כטקסט</button></div>
 </div></section></div>
 <style>
 .band{padding:40px max(16px,4vw)}.band>div{max-width:1160px;margin:auto}
@@ -118,10 +119,10 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 .cols h3{font-size:30px;margin-bottom:4px}#sys .cols+.cols{margin-top:26px;padding-top:24px;border-top:1px solid #ffffff55}
 dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px 36px}dt{font:700 27px/1 Karantina,Arial}dd{margin:3px 0 0;color:var(--soft)}
 </style>
-<section class="band" id="match" hidden><div><h2 id="mt"></h2><p id="mw"></p><div id="lineup"></div><p id="mbench"></p><p id="mnote"></p></div></section>
+<div id="more" class="sheet"><div class="xs"><b>עוד</b><button type="button">סגירה</button></div><section class="band" id="match" hidden><div><h2 id="mt"></h2><p id="mw"></p><div id="lineup"></div><p id="mbench"></p><p id="mnote"></p></div></section>
 <section class="band" id="sys"><div><h2 id="fh"></h2><p id="stxt"></p><div class="cols" id="shape"></div><div class="cols" id="finfo"></div></div></section>
-<section class="band"><div><h2>מילון קצר לשחקן</h2><dl id="gloss"></dl></div></section>
-<footer class="band" id="ft"><div><p>NightmareCamp</p><button id="out">יציאה מהחשבון</button></div></footer>
+<section class="band" id="gl"><div><details open><summary><h2>מילון קצר לשחקן</h2></summary><dl id="gloss"></dl></details></div></section>
+<footer class="band" id="ft"><div><p>NightmareCamp</p><button id="out">יציאה מהחשבון</button></div></footer></div>
 </main>
 <style>
 #mt{margin-bottom:4px}#mw{font-size:19px;color:var(--soft)}#lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 28px;margin-top:14px}
@@ -138,8 +139,42 @@ dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,2
 .per{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.per b,.per span{display:block;line-height:1.3}.per span{color:var(--soft);font-size:15px}#sent{background:var(--grass);border-radius:14px;padding:16px;margin:16px 0}#sent strong{display:block;font:700 54px/1.1 Karantina,Arial;letter-spacing:.12em;direction:ltr;text-align:right}#sent a{display:grid;place-items:center;min-height:52px;border-radius:10px;background:#1faa59;color:#000;font-weight:700;text-decoration:none;margin-top:10px}#ed [data-a=code]{background:#1faa59;color:#000}
 @media(max-width:480px){.per{grid-template-columns:1fr 1fr}.per>div{grid-column:1/-1}}
 </style>
+<style>
+#gl summary{list-style:none;cursor:pointer}#gl summary::-webkit-details-marker{display:none}
+@media(max-width:700px),(max-height:500px){
+html,body{height:100%;overflow:hidden}
+#top{display:block}#board{position:fixed;inset:0 0 calc(56px + env(safe-area-inset-bottom,0px));padding:max(6px,env(safe-area-inset-top,0px)) 0 8px}
+#board .in{position:relative;top:0;height:100%;max-width:none;min-width:0;display:grid;gap:6px 0;grid-template:"hd" auto "ph" auto "st" minmax(0,1fr) "nw" auto "tl" auto/minmax(0,1fr)}
+#board .g{display:contents}#mstrip,#hint,#how,#max,#hd>div,#led,#led2{display:none!important}
+#hd{grid-area:hd;display:flex;gap:8px;margin-inline:12px}#hd .aura{width:42px;margin-inline-end:auto}#hd button{min-height:42px;padding:4px 14px;font-size:16px;white-space:nowrap}
+#fbtn{background:#fff!important;color:#160f24!important;font:700 25px/1 Karantina,Arial!important;direction:ltr}#fbtn::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 4px 9px;border:solid #8b3df0;border-width:0 3px 3px 0;transform:rotate(45deg)}#mbtn{background:var(--pur)!important;color:#fff!important}
+#phases{grid-area:ph;margin-inline:12px}#phases button{min-height:42px;font-size:16px}
+#stage{grid-area:st;border-radius:0;overflow:hidden}#pitch,#bg{position:absolute;inset:0;width:100%;height:100%}.tag{font-size:4.3px;stroke-width:1.3px}
+#tools{grid-area:st;align-self:start;z-index:2;margin:6px 12px 0;gap:6px;flex-wrap:nowrap}#tools button{min-height:40px;padding:2px 8px;font-size:15px;background:#0b0812e0;box-shadow:inset 0 0 0 1px #6d4aa3}#tools .main{background:var(--hot);box-shadow:none;font-size:16px}
+#now{grid-area:nw;margin:0 10px;padding:8px 14px 10px;min-height:0;border-radius:14px;line-height:1.35}#now b{font-size:26px}#now #nh{font-size:16px}
+#who2{display:flex;justify-content:space-between;align-items:center;gap:10px}#who2 strong{font:700 28px/1 Karantina,Arial}#open2{background:var(--pur);color:#fff;min-height:40px;padding:4px 16px;font-size:16px;flex:none}
+body:not(.les) #now b{display:inline;font:700 16px/1.35 Assistant,Arial}body:not(.les) #now b::after{content:": "}body:not(.les) #nw{display:none}
+#nk{margin-top:7px;padding-top:7px;gap:6px 14px;font-size:15px}#nk .kb{height:28px;min-width:28px}#nk .kb.f,#nk .kb.st{width:28px;height:28px}
+.les #tabs2,.les #hd,.les #phases,.les #who2{display:none!important}.les #board{bottom:0;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}.les #tools{grid-area:tl;margin:4px 10px 0}.les #tools button{min-height:50px;font-size:17px;background:#241a3b;box-shadow:none}.les #tools .main{background:var(--hot)}.les #now b{font-size:30px}
+#fsheet #forms{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 0}#fsheet #forms button{padding:12px 4px 10px;gap:6px}#fsheet #forms svg{width:62px;height:73px}#fsheet #forms span{font-size:28px}
+#panel .in{max-width:none}.who{grid-template-columns:62px minmax(0,1fr);gap:12px}.who svg{width:62px}#name{font-size:40px}.job{font-size:17px}
+#ptabs{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:4px;background:#241a3b;border-radius:12px;padding:3px;margin-top:14px;position:sticky;top:60px;z-index:2}#ptabs button{background:none;min-height:42px;padding:4px;font-size:16px}#ptabs [aria-pressed=true]{background:var(--pur)}
+#panel [data-s]{display:none}#panel[data-t="1"] [data-s="1"],#panel[data-t="2"] [data-s="2"],#panel[data-t="3"] [data-s="3"]{display:block}
+#panel h3{font-size:30px;margin:20px 0 6px}.zone{margin-top:12px;font-size:17px}#mine h3{margin-top:14px}#moves b{font-size:25px}.acts{margin-top:22px}.acts button{flex-basis:100%}
+#more .band{padding:20px 0;background:none}#more .band h2{font-size:36px;margin-bottom:8px}#more #sys{border-top:1px solid var(--line)}#more #sys .cols+.cols{border-color:var(--line)}#more .cols{gap:16px}#more #lineup div{padding:6px 0}#gl{border-top:1px solid var(--line)}#gl summary{display:flex;justify-content:space-between;align-items:center;min-height:44px}#gl summary::after{content:"+";font:700 30px/1 Arial;color:var(--hot)}#gl [open] summary::after{content:"\2212"}#more .band#ft{padding-bottom:4px}
+#ed{height:100dvh}#edt{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}#edt[hidden]{display:none!important}#edt button{padding:4px;min-height:42px;font-size:16px}
+#edb .duo{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#edb .line{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:8px;margin-top:6px}#edb .line label{margin:0;font-size:15px;line-height:1.2}
+}
+@media(max-width:350px){#hd .aura{width:34px}#hd{gap:5px;margin-inline:8px}#hd button{padding:4px 9px;font-size:15px}#phases button{font-size:15px}}
+@media(max-width:700px) and (max-height:600px){body:not(.les) #nk{display:none}#open2{min-height:36px}#board .in{gap:4px 0}}
+@media(max-height:500px) and (orientation:landscape){
+#board{bottom:calc(44px + env(safe-area-inset-bottom,0px))}#board .in{grid-template:"st hd" auto "st ph" auto "st nw" 1fr "st tl" auto/minmax(0,1fr) minmax(290px,42%)}#now{align-self:start;overflow:auto;max-height:100%}#hd .aura{width:36px}
+.les #board .in{grid-template:"st nw" 1fr "st tl" auto/minmax(0,1fr) minmax(290px,42%)}#fsheet #forms{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<style>.pl2{border-bottom:1px solid var(--line);padding:8px 0}.pl2 summary{cursor:pointer;color:#c9a2ff;font-weight:600;padding:10px 0;min-height:44px}.pl2 details label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
 <dialog id="ed" aria-labelledby="edh"><header><h2 id="edh">עריכת הלוח</h2><button id="edx">סגירה</button></header><div id="edt" hidden></div><div id="edb"></div><footer><p id="edm" role="status"></p><button id="eds" hidden>שמירה</button></footer></dialog>
 <script>try{if(!sessionStorage.nc){sessionStorage.nc=1;document.body.insertAdjacentHTML("beforeend",'<div id="intro"><span class="aura"><img src="/logo.webp" width="300" height="286" alt=""></span></div>');setTimeout(()=>document.getElementById("intro").remove(),2200)}}catch{}</script>
+<script src="/app/app.js"></script>
 <script src="/app/keys.js"></script>
 <script src="/app/pitch.js"></script>
 <script src="/app/data.js"></script>

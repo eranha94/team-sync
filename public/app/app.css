@@ -1,0 +1,24 @@
+/* Phone layout shared by all pages: bottom tabs and sheets that slide up.
+   The same condition is used in app.js (NCApp). */
+#tabs2,#shade,.xs,.only-app{display:none}
+@media(max-width:700px),(max-height:500px){
+  html{-webkit-text-size-adjust:100%}
+  button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .only-app{display:revert}
+  .nav{display:none!important}
+  #tabs2{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#130c20;border-top:1px solid #3a2a58;padding-bottom:env(safe-area-inset-bottom,0px)}
+  #tabs2 a{display:grid;justify-items:center;align-content:center;gap:2px;height:56px;color:#b9abd1;font:600 14px/1 Assistant,Arial,sans-serif;text-decoration:none}
+  #tabs2 svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #tabs2 a[aria-current]{color:#fbbf24}
+  #shade{position:fixed;inset:0;z-index:34;background:#050309b8}
+  [data-sheet] #shade{display:block;animation:shade .2s ease-out}
+  @keyframes shade{from{opacity:0}}
+  .sheet{position:fixed!important;inset:auto 0 0!important;z-index:35;display:none!important;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:#130c20;border-radius:20px 20px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom,0px))!important;will-change:transform}
+  [data-sheet=role] #panel,[data-sheet=forms] #fsheet,[data-sheet=more] #more{display:block!important;animation:up2 .28s cubic-bezier(.2,.9,.3,1)}
+  @keyframes up2{from{transform:translateY(100%)}}
+  .xs{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;margin-inline:-16px;padding:14px 16px 8px;background:#130c20}
+  .xs::before{content:"";position:absolute;top:6px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:#5a4a7a}
+  .xs b{font:700 30px/1 Karantina,Arial}.xs button{min-height:40px;background:#2a1e44;color:#fff;padding:4px 16px}
+}
+@media(max-height:500px) and (orientation:landscape){#tabs2 a{display:flex;justify-content:center;align-items:center;gap:8px;height:44px}.sheet{max-height:96dvh}}
+@media(prefers-reduced-motion:reduce){.sheet,#shade{animation:none!important}}

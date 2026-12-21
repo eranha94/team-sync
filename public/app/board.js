@@ -49,16 +49,19 @@ function tip(){
   if(ph==='t')return r<2?['לחץ מיידי','חמש שניות של לחץ חזק. חסום את המסירה קדימה.']:r<4?['סגירת מסירות','הצטרף ללחץ מאחור וחסום את המסירה הקרובה.']:df?['נסיגה','רד עם הקו והאט אותם. לא תיקול.']:['חזרה למקום','רוץ חזרה לצורת ההגנה, דרך המרכז.'];
   return r===0?['אתה הלוחץ','צא מהר, האט לפני היריב, וסגור לו את הדרך פנימה.']:r===1?['אתה החיפוי','עמוד כמה מטרים באלכסון מאחורי הלוחץ, למקרה שיעברו אותו.']:far?['הצד הרחוק','היכנס פנימה והצטופף. עזוב את האגף הרחוק.']:['שמירה על הצורה','זוז יחד עם הקו, במרחק של בערך 10 מטרים מהשחקן שלידך.'];
 }
-$('bg').innerHTML=stadium();$('fx').innerHTML=lights();
-$('cpp').setAttribute('d',poly([[0,0],[68,0],[68,105],[0,105]])+'z');
+$('fx').innerHTML=lights();
+// Phones: flatter pitch, and the formation sheet has to live above the board
+function fit(){const m=NCApp.matches;depth(m);$('bg').innerHTML=stadium();$('cpp').setAttribute('d',poly([[0,0],[68,0],[68,105],[0,105]])+'z');for(const i of['bg','pitch'])$(i).setAttribute('viewBox',m?'0 3 100 111':'0 0 100 134');m?document.body.append($('fsheet')):$('phases').before($('fsheet'))}
+fit();NCApp.addEventListener('change',()=>{fit();build()});
 $('forms').innerHTML=Object.keys(F).map(k=>`<button data-k="${k}"><svg viewBox="0 0 34 40" aria-hidden="true"><rect x=".5" y=".5" width="33" height="39" rx="2" fill="#5b21b6"/><path d="M.5 20H33.5" stroke="#fff6" stroke-width=".7"/>${F[k].p.map(p=>`<circle cx="${p[5]/2}" cy="${37.5-p[6]*.385}" r="2.1" fill="${p[0]==='gk'?'#34d3b4':'#fff'}"/>`).join('')}</svg><span class="k">${k}</span></button>`).join('');
 $('phases').innerHTML=Object.entries(PH).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
 $('gloss').innerHTML=G.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
 const on=(id,cb)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)cb(b.dataset.k)});
-on('forms',k=>{reset();f=k;if(!me())sel=F[f].p[1][0];hash();build()});
+on('forms',k=>{Sheet.close();reset();f=k;if(!me())sel=F[f].p[1][0];hash();build()});
 on('phases',k=>{reset();setPh(k);draw()});
 function setPh(k){ph=k;ball=[...BALL[k]]}
-function hash(){try{location.replace('#'+f+'-'+sel)}catch{}}
+function hash(){try{history.replaceState(history.state,'','#'+f+'-'+sel)}catch{}}
+window.onSheetClosed=hash;
 function route(){const m=location.hash.match(/^#(\d(?:-\d)+)-([a-z]+)$/);if(m&&F[m[1]]?.p.some(p=>p[0]===m[2])){if(f===m[1]&&sel===m[2])return false;f=m[1];sel=m[2];return true}return false}
 function reset(){quiz=les=null;clearInterval(tm);$('mark').innerHTML=''}
 function build(){
@@ -80,10 +83,13 @@ function unit(){const l=r=>/^(lib|ocb|cb|fb)$/.test(r)||r==='wb'&&ph==='d'?1:/^(
 function arrows(){
   const p=me(),m=p[2]<0?-1:1,q=us[sel];
   $('arrows').innerHTML=quiz?'':R[p[1]][ph].m.map((v,i)=>{if(les&&les.s[les.i].m!==i)return '';
-    const a=pr(...q),b=pr(cl(q[0]+v[0]*m,3,65),cl(q[1]+v[1],4,102)),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,u=dx/L,w=dy/L,S=w>.5?9:5,E=Math.max(L,S+4.5),x1=a[0]+u*S,y1=a[1]+w*S,x2=a[0]+u*E,y2=a[1]+w*E,c=(E-S)*.18*(u<0?-1:1),nx=cl(x2+u*3.2,3,97),ny=cl(y2+w*3.2,20,131);
+    const a=pr(...q),b=pr(cl(q[0]+v[0]*m,3,65),cl(q[1]+v[1],4,102)),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,u=dx/L,w=dy/L,S=w>.5?9:5,E=Math.max(L,S+4.5),x1=a[0]+u*S,y1=a[1]+w*S,x2=a[0]+u*E,y2=a[1]+w*E,c=(E-S)*.18*(u<0?-1:1),ny=cl(y2+w*3.2,20,131);let nx=cl(x2+u*3.2,3,97);
+    // Keep the number off a teammate's shirt
+    for(const k in us)if(k!==sel){const t=pr(...us[k]);if(Math.hypot(t[0]-nx,t[1]-ny)<6)nx=cl(t[0]+(nx>=t[0]?7:-7),3,97)}
     return `<path d="M${F1(x1)} ${F1(y1)}Q${F1((x1+x2)/2+w*c)} ${F1((y1+y2)/2-u*c)} ${F1(x2)} ${F1(y2)}" fill="none" stroke="#fff" stroke-width="1.1" marker-end="url(#ah)"/><circle cx="${F1(nx)}" cy="${F1(ny)}" r="2.6" fill="#fbbf24" stroke="#fff" stroke-width=".4"/><text x="${F1(nx)}" y="${F1(ny+1.25)}" font-size="3.8" fill="#000">${i+1}</text>`}).join('');
 }
 function draw(){
+  document.body.classList.toggle('les',!!(les||quiz));$('fbtn').textContent=f;$('fbtn').setAttribute('aria-label','מערך '+f+', לחץ להחלפה');
   solveAll();const p=me(),r=R[p[1]],P=r[ph],m=p[2]<0?-1:1,q=us[sel],hide=quiz&&!quiz.done,z=P.z;
   qa('#forms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===f));qa('#phases button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ph));
   for(const o of F[f].p){const g=$('players').querySelector(`[data-id=${o[0]}]`);g.classList.toggle('sel',o[0]===sel);g.style.display=hide&&o[0]===sel?'none':'';g.querySelector('.tag').textContent=nameOf(f,o[0]).split(' ')[0]||o[4];g.setAttribute('aria-label',title(o))}
@@ -97,7 +103,7 @@ function draw(){
 }
 function panel(p,r,P){
   if($('big').dataset.k!==f+sel){$('big').dataset.k=f+sel;$('big').innerHTML=`<g class="pop">${shirt(p[3])}</g>`}$('big').style.setProperty('--c',p[0]==='gk'?'#34d3b4':'#fbbf24');
-  $('name').textContent=title(p)+(nameOf(f,sel)?', '+nameOf(f,sel):'');$('job').textContent=r.job.replace(/ה\{s\}/g,p[2]<0?'השמאלי':'הימני');
+  $('name').textContent=$('n2').textContent=title(p)+(nameOf(f,sel)?', '+nameOf(f,sel):'');$('job').textContent=r.job.replace(/ה\{s\}/g,p[2]<0?'השמאלי':'הימני');
   $('zt').textContent='השטח שלך כש'+PH[ph];$('cover').textContent=tx(P.c,p[2]);
   $('mh').textContent='איך לזוז כש'+PH[ph];
   $('moves').innerHTML=P.m.map((v,i)=>{const[t,y]=W[p[1]][ph][i].split('|');return `<li><i>${i+1}</i><div><b class="k">${esc(t)}</b>${esc(tx(v[2],p[2]))}<p class="why"><strong>למה: </strong>${esc(y)}</p><button data-k="${i}">הצג על המגרש</button></div></li>`}).join('');
@@ -109,7 +115,7 @@ function panel(p,r,P){
   $('finfo').innerHTML=['החוזק','הסיכון','למי מתאים'].map((h,i)=>`<div><h3>${h}</h3>${esc(F[f].i[i])}</div>`).join('');
 }
 function matchCard(){
-  const m=match();$('match').hidden=$('mstrip').hidden=!m;if(!m)return;
+  const m=match();$('match').hidden=$('mstrip').hidden=$('mbtn').hidden=!m;if(!m)return;
   const when=[m.date&&new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'numeric'}).format(new Date(m.date+'T12:00:00')),m.time].filter(Boolean).join(', ');
   $('mt').textContent='המשחק הבא'+(m.opp?': נגד '+m.opp:'');$('mw').textContent=[when,'מערך \u2066'+m.f+'\u2069'].filter(Boolean).join(' | ');
   $('mstrip').textContent=$('mt').textContent+(when?' | '+when:'');
@@ -124,8 +130,14 @@ function nowKeys(){
 function say(a,b,c,bar=''){$('nk').innerHTML=quiz?'':nowKeys();$('nt').textContent=a;$('nh').textContent=b;$('nw').textContent=c;$('bar').innerHTML=bar}
 function tools(a){const h=a.map(([k,t,m])=>`<button data-k="${k}"${m?' class="main"':''}>${t}</button>`).join('');if($('tools').dataset.h!==h){$('tools').innerHTML=h;$('tools').dataset.h=h}}
 on('tools',k=>({lesson:()=>lesson(0),quiz:()=>{score=[0,0];ask()},opp:()=>{opp=!opp;draw()},next:()=>les.i<les.s.length-1?step(les.i+1):(reset(),draw()),prev:()=>step(Math.max(0,les.i-1)),stop:()=>{reset();draw()},again:ask})[k]());
-on('moves',k=>{const i=['a','d','t'].slice(0,'adt'.indexOf(ph)).reduce((n,x)=>n+1+R[me()[1]][x].m.length,1+ +k);lesson(i);$('pitch').scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'})});
-on('mates',k=>{pick(k);$('panel').scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'})});
+on('moves',k=>{const i=['a','d','t'].slice(0,'adt'.indexOf(ph)).reduce((n,x)=>n+1+R[me()[1]][x].m.length,1+ +k);Sheet.close();lesson(i);if(!NCApp.matches)$('pitch').scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'})});
+on('mates',k=>{pick(k);if(NCApp.matches){$('panel').scrollTop=0;ptab('1')}else $('panel').scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'})});
+function ptab(k){$('panel').dataset.t=k;qa('#ptabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+on('ptabs',ptab);ptab('1');
+$('open2').onclick=()=>{ptab('1');Sheet.open('role')};$('fbtn').onclick=()=>Sheet.open('forms');
+const more=()=>{$('gl').querySelector('details').open=!NCApp.matches;Sheet.open('more')};$('mbtn').onclick=()=>{const m=match();if(m&&f!==m.f){reset();f=m.f;if(!me())sel=F[f].p[1][0];hash();build()}more()};
+document.querySelector('#tabs2 [data-i=more]').onclick=e=>{e.preventDefault();more()};
+
 function lesson(i){reset();les={s:['a','d','t'].flatMap(k=>[{ph:k,m:-1},...R[me()[1]][k].m.map((_,m)=>({ph:k,m}))]),i:0};step(i)}
 function step(i){
   clearInterval(tm);les.i=i;const s=les.s[i],p=me(),r=R[p[1]],m=p[2]<0?-1:1;if(ph!==s.ph||i===0)setPh(s.ph);draw();
@@ -135,7 +147,7 @@ function step(i){
     const h=us[sel],d=[cl(h[0]+v[0]*m,3,65),cl(h[1]+v[1],4,102)];let o=false;const go=()=>{o=!o;goal[sel]=o?d:h;kick()};if(!still.matches){setTimeout(()=>les?.i===i&&les.s[i]===s&&!o&&go(),500);tm=setInterval(go,2000)}}
   tools([['next',i<les.s.length-1?'הבא':'סיום השיעור',1],['prev','הקודם'],...(i<les.s.length-1?[['stop','יציאה']]:[])]);
 }
-function pick(id){if(quiz)return;reset();sel=id;hash();draw()}
+function pick(id){if(quiz)return;if(NCApp.matches&&id===sel&&!les&&!document.body.dataset.sheet)return $('open2').click();reset();sel=id;hash();draw()}
 $('players').addEventListener('click',e=>{const g=e.target.closest('.pl');g&&pick(g.dataset.id)});
 $('players').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('.pl').dataset.id)}};
 function ask(){reset();const k='adt'[Math.random()*3|0];ph=k;ball=[8+Math.random()*52,k==='a'?35+Math.random()*50:22+Math.random()*56];quiz={};draw();say('איפה אתה צריך לעמוד?',PH[k]+'. התפקיד שלך: '+title(me())+'.','לחץ על המגרש במקום הנכון.');tools([['stop','סיום המבחן']])}
@@ -157,7 +169,7 @@ $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(s);flash('copy','הועתק. אפשר להדביק בוואטסאפ')}catch{flash('copy','ההעתקה נחסמה בדפדפן הזה')}};
 addEventListener('hashchange',()=>{if(route()){reset();build()}});
 route();build();
-gate().then(j=>{applyConfig(j.data);$('edit').hidden=!j.admin});
+gate().then(j=>{applyConfig(j.data);$('edit').hidden=!j.admin;if(location.hash==='#more'){hash();more()}});
 const full=on=>{document.body.classList.toggle('full',on);if(on)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen();scrollTo(0,0)};
 $('max').onclick=()=>full(true);$('min').onclick=()=>full(false);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('full')});

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NightmareCamp | מדריך FC 27</title><meta name="description" content="מקשים וטיפים ל-FC 27 של NightmareCamp"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0812">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
-<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css">
+<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css"><link rel="stylesheet" href="/app/app.css">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px;scroll-behavior:smooth}
 body{margin:0;background:#0b0812;color:#f3effa;font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
@@ -24,17 +24,28 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;bo
 #none{padding:40px 0;font-size:19px}[hidden]{display:none!important}
 footer{border-top:1px solid #33284a;margin-top:34px;padding:22px 0 34px;color:#b4a9c8;font-size:15px}footer a{display:inline-block;padding:5px 0;margin-inline-end:16px}
 @media(min-width:860px){.g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+#nw summary{list-style:none}#nw summary::-webkit-details-marker{display:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px),(max-height:500px){
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}html{scroll-padding-top:0}
+#hero{padding:max(8px,env(safe-area-inset-top,0px)) 0 8px}#hd{grid-template-columns:42px minmax(0,1fr);gap:10px}#hd h1{font-size:34px}#hd p{display:none}
+#nw{margin-top:8px;background:#3b1a6b;border-radius:12px;padding:0 14px}#nw summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;cursor:pointer}#nw summary::after{content:"+";font:700 28px/1 Arial;color:#fbbf24}#nw[open] summary::after{content:"\2212"}#hero h2{font-size:27px;margin:0}#new{margin-top:4px}#nw p{padding-bottom:12px}
+#bar{padding-block:8px;top:0}#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding-block:0;overflow:visible}#tabs a{display:grid;place-items:center;text-align:center;min-height:44px;padding:4px 2px;font-size:15px;line-height:1.1}
+#ctl{margin-top:12px}.sec{display:none;padding:18px 0 0}.sec.on,.find .sec{display:block}.sec h2{font-size:42px}.sec>p{font-size:16px}.row{flex-wrap:nowrap;min-height:56px}.row b{flex:1 1 46%;line-height:1.25}.row .ks{flex:0 1 auto;justify-content:flex-end;max-width:58%}.tips{padding:14px 16px}
+footer{margin-top:24px;padding-bottom:16px}
+}
+@media(max-height:500px) and (orientation:landscape){#tabs{grid-template-columns:repeat(8,1fr)}body{padding-bottom:50px}}
 </style><style>.wait body>*:not(#intro){visibility:hidden}</style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
 </head><body>
 <section id="hero"><div class="fx"><i class="beam l"></i><i class="beam r"></i><i class="smoke"></i></div><div class="w">
 <header id="hd"><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>מדריך FC 27</h1><p>NightmareCamp</p></div></header>
 <nav class="nav" aria-label="עמודים"><a href="/">לוח</a><a href="/play">מצבי משחק</a><a href="/guide" aria-current="page">מקשים</a></nav>
-<h2>מה חשוב לדעת השנה</h2><ul id="new"></ul><p>נכון לגרסה 1.3.1 של המשחק, דצמבר 2026.</p></div></section>
+<details id="nw" open><summary><h2>מה חשוב לדעת השנה</h2></summary><ul id="new"></ul><p>נכון לגרסה 1.3.1 של המשחק, דצמבר 2026.</p></details></div></section>
 <div id="bar"><nav class="w" id="tabs" aria-label="נושאים"></nav></div>
 <main class="w"><div id="ctl"><input id="q" type="search" placeholder="חיפוש: תיקול, עומק, גלגול" aria-label="חיפוש במדריך"><div id="pads" role="group" aria-label="סוג שלט"><button data-k="ps">PS</button><button data-k="xb">Xbox</button></div></div>
 <div id="secs"></div><p id="none" hidden>לא נמצא מקש או טיפ כזה. נסה מילה קצרה יותר.</p></main>
 <footer><div class="w"><p>המקשים הם לפי סידור Classic. אם שינית הגדרות, בדוק במשחק תחת Button Help.</p><p id="src"></p></div></footer>
+<script src="/app/app.js"></script>
 <script src="/app/keys.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');let ours={};
@@ -46,9 +57,14 @@ function draw(){
   $('secs').innerHTML=GUIDE.map(g=>{const all=q&&(g.t+' '+g.s).includes(q),k=g.k.filter(r=>all||hit(r[0]+' '+r[1])),t=g.tips.filter(x=>all||hit(x)),o=ours[g.id]&&(all||hit(ours[g.id]))?ours[g.id]:'';if(!k.length&&!t.length&&!o)return '';n++;
     return `<section class="sec" id="${g.id}"><h2>${g.t}</h2><p>${g.s}</p><div class="g">${k.length?`<div>${k.map(r=>`<div class="row"><b>${r[0]}${r[2]?`<span>${r[2]}</span>`:''}</b>${keysHtml(r[1])}</div>`).join('')}</div>`:''}<div>${o?`<div class="tips ours"><h3>הטיפים של הקבוצה</h3>${esc(o)}</div>`:''}${t.length?`<div class="tips"><h3>טיפים</h3><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div></div></section>`}).join('');
   $('none').hidden=n>0;document.querySelectorAll('#pads button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===pad));spy()}
-function spy(){let c=null;for(const s of document.querySelectorAll('.sec'))if(s.getBoundingClientRect().top<140)c=s.id;for(const a of $('tabs').children){const on=a.hash==='#'+c;if(on&&!a.classList.contains('on'))$('tabs').scrollTo({left:a.offsetLeft-$('tabs').clientWidth/2+a.offsetWidth/2});a.classList.toggle('on',on)}}
+let cur=GUIDE.some(g=>'#'+g.id===location.hash)?location.hash.slice(1):GUIDE[0].id;
+// Phones show one subject at a time instead of one very long page
+function one(){document.body.classList.toggle('find',!!$('q').value.trim());for(const s of document.querySelectorAll('.sec'))s.classList.toggle('on',s.id===cur);for(const a of $('tabs').children)a.classList.toggle('on',a.hash==='#'+cur&&!$('q').value.trim())}
+$('tabs').onclick=e=>{const a=e.target.closest('a');if(!a||!NCApp.matches)return;e.preventDefault();cur=a.hash.slice(1);$('q').value='';history.replaceState(null,'',a.hash);draw();scrollTo({top:Math.min(scrollY,$('hero').offsetHeight)})};
+NCApp.addEventListener('change',()=>draw());$('nw').open=!NCApp.matches;
+function spy(){if(NCApp.matches)return one();let c=null;for(const s of document.querySelectorAll('.sec'))if(s.getBoundingClientRect().top<140)c=s.id;for(const a of $('tabs').children){const on=a.hash==='#'+c;if(on&&!a.classList.contains('on'))$('tabs').scrollTo({left:a.offsetLeft-$('tabs').clientWidth/2+a.offsetWidth/2});a.classList.toggle('on',on)}}
 addEventListener('scroll',spy,{passive:true});$('q').oninput=draw;
 $('pads').onclick=e=>{const k=e.target.dataset.k;if(k){pad=k;try{localStorage.setItem('nc-pad',k)}catch{}draw()}};
-draw();if(location.hash)document.querySelector(CSS.escape?'#'+CSS.escape(location.hash.slice(1)):location.hash)?.scrollIntoView();
+draw();if(location.hash&&!NCApp.matches)document.querySelector(CSS.escape?'#'+CSS.escape(location.hash.slice(1)):location.hash)?.scrollIntoView();
 gate().then(j=>{if(j.data.tips){ours=j.data.tips;draw()}});
 }</script></body></html>
