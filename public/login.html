@@ -26,6 +26,8 @@ button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:12px;ba
 #g{width:auto;min-height:46px;margin:0;padding:6px 20px;background:#2a1e44;color:#fff;font-size:16px}
 #m{min-height:26px;margin-top:10px;color:#fda4af;font-weight:600}
 @media(max-height:640px){.aura{display:none}}
+/* Laptop screens: keep the manager button in view */
+@media(min-width:800px) and (max-height:900px){main{padding-block:12px;gap:8px}.aura{width:190px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
 /* Login form only — the original stage, aura, beams and particles are unchanged. */

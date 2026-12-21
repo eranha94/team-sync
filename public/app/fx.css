@@ -24,3 +24,6 @@
 @keyframes introIn{from{transform:scale(.3);opacity:0}45%{opacity:1}to{transform:scale(1)}}
 @keyframes introOut{to{opacity:0;transform:scale(1.25);visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.fx i,.aura::before,.shine::after,#intro,#intro .aura{animation:none!important}#intro,.flash,.ember{display:none}}
+/* While the account is checked: the same scene the login ends with, so there is no blank gap */
+.wait{background:#07040d}
+.wait::before{content:"";position:fixed;inset:0;z-index:40;background:url(/logo.webp) 50% 50%/min(65vw,290px) no-repeat,radial-gradient(ellipse at center,#3b176e 0%,#180b2e 46%,#07040d 85%)}
