@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>NightmareCamp | כניסה</title>
 <meta name="description" content="הכניסה ללוח הטקטי של NightmareCamp"><meta name="robots" content="noindex"><meta name="theme-color" content="#07040d">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
@@ -162,7 +162,7 @@ button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:12px;ba
   text-decoration: none;
   text-underline-offset: 4px;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   #f #b:not(:disabled):hover { background: #ffd356; }
   #f #alt:hover, #f #ef:hover { text-decoration: underline; color: #f3e8ff; }
 }
@@ -207,15 +207,144 @@ button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:12px;ba
 }
 #f[aria-busy="true"] #b { cursor: wait; }
 @media (prefers-reduced-motion: reduce) { #entry-scene { display: none !important; } }
+
+/* Phone-first layout. Keep the animated stage and the crest, not just the form. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+#f button, #f #ef, #g {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#f #alt:active, #f #ef:active { color: #fff; }
+#g:active { opacity: .76; }
+#f input { scroll-margin-block: 20px; }
+
+/* The success overlay is safe in landscape and on very short viewports. */
+@media (max-width: 600px), (max-height: 520px) {
+  #entry-logo { width: min(65vw, 290px, 53dvh); }
+  #entry-status {
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    inset-inline: max(12px, env(safe-area-inset-left, 0px));
+    text-align: center;
+  }
+}
+/* Use the stable, smallest browser viewport as the baseline. The document
+   remains scrollable when the software keyboard, an error, or an invite
+   expands the content. Never trap focus in a fixed-height panel. */
+@media (max-width: 600px) {
+  body { min-height: 100vh; min-height: 100svh; }
+  main {
+    min-height: 100vh;
+    min-height: 100svh;
+    justify-content: flex-start;
+    justify-content: safe center;
+    gap: 10px;
+    padding-block-start: max(14px, env(safe-area-inset-top, 0px));
+    padding-block-end: max(16px, env(safe-area-inset-bottom, 0px));
+    padding-inline-start: max(14px, env(safe-area-inset-right, 0px));
+    padding-inline-end: max(14px, env(safe-area-inset-left, 0px));
+  }
+  main > .aura {
+    display: block;
+    flex: 0 0 auto;
+    width: clamp(136px, 48vw, 210px);
+  }
+  #f {
+    width: min(100%, 420px);
+    flex: 0 0 auto;
+    padding: 20px clamp(16px, 5vw, 23px) 12px;
+    border-radius: 5px;
+  }
+  #f .form-head {
+    padding-bottom: 13px;
+    margin-bottom: 15px;
+  }
+  #f h1 {
+    font-size: clamp(36px, 10vw, 43px);
+    line-height: 1.08;
+    margin-bottom: 5px;
+  }
+  #f .s { font-size: 16px; line-height: 1.4; }
+  #f > .field { margin-bottom: 12px; }
+  #f .field > label:not(.ck) { margin-bottom: 5px; font-size: 16px; }
+  #f .field > input {
+    height: 53px;
+    min-height: 53px;
+    font-size: 19px; /* Safari must not zoom when a field receives focus. */
+  }
+  #f #c { font-size: 23px; }
+  #f #ef { min-width: 64px; min-height: 49px; font-size: 15px; }
+  #f #w { padding-right: 74px; }
+  #f #b { min-height: 54px; margin-top: 3px; }
+  #f #alt { min-height: 44px; margin-top: 5px; }
+  #g {
+    flex: 0 0 auto;
+    width: min(100%, 420px);
+    min-height: 48px;
+    margin: 0;
+    border: 1px solid #604981;
+    border-radius: 5px;
+    background: #1a112b;
+  }
+}
+@media (max-width: 360px) {
+  main { gap: 8px; padding-inline-start: max(10px, env(safe-area-inset-right, 0px)); padding-inline-end: max(10px, env(safe-area-inset-left, 0px)); }
+  main > .aura { width: clamp(116px, 40vw, 145px); }
+  #f { padding: 16px 15px 9px; }
+  #f .form-head { padding-bottom: 10px; margin-bottom: 12px; }
+  #f > .field { margin-bottom: 10px; }
+  #f .field > input { min-height: 49px; height: 49px; }
+  #f #ef { min-height: 45px; }
+  #f #b { min-height: 50px; }
+}
+/* Landscape touch screens: logo beside the form instead of consuming its
+   limited vertical space. Scrolling still works with the keyboard open. */
+@media (orientation: landscape) and (min-width: 550px) and (max-height: 520px) and (pointer: coarse) {
+  main {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    grid-template-columns: minmax(96px, 1fr) minmax(0, 400px);
+    grid-template-rows: auto auto;
+    align-content: start;
+    align-content: safe center;
+    align-items: start;
+    gap: 10px 16px;
+    padding-block-start: max(12px, env(safe-area-inset-top, 0px));
+    padding-block-end: max(12px, env(safe-area-inset-bottom, 0px));
+    padding-inline-start: max(14px, env(safe-area-inset-right, 0px));
+    padding-inline-end: max(14px, env(safe-area-inset-left, 0px));
+  }
+  main > .aura {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 184px);
+  }
+  #f { grid-column: 2; grid-row: 1; width: 100%; padding: 16px 18px 10px; }
+  #f .form-head { padding-bottom: 10px; margin-bottom: 10px; }
+  #f h1 { font-size: 36px; }
+  #f > .field { margin-bottom: 10px; }
+  #f .field > input { height: 49px; min-height: 49px; }
+  #f #ef { min-height: 45px; }
+  #f #alt { margin-top: 4px; }
+  #g { grid-column: 2; grid-row: 2; width: 100%; min-height: 48px; }
+}
 </style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
 </head><body>
 <div id="bg"><b></b><div class="fx" id="fx"></div></div>
 <main><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span>
 <form id="f"><header class="form-head"><h1 id="h"></h1><p class="s" id="s"></p></header>
-<div class="field" id="pf"><label for="p">מספר טלפון</label><input id="p" type="tel" inputmode="tel" autocomplete="username" placeholder="05X-XXXXXXX" required></div>
-<div class="field" id="cf"><label for="c">קוד חד פעמי</label><input id="c" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="10"></div>
-<div class="field" id="wf"><label for="w" id="wl"></label><input id="w" type="password" minlength="6" maxlength="64"><label class="ck" id="ef"><input id="e" type="checkbox" aria-label="הצגת הסיסמה"><span class="show-text" aria-hidden="true">הצג</span><span class="hide-text" aria-hidden="true">הסתר</span></label></div>
-<div class="field" id="vf"><label for="v">שוב, לאימות</label><input id="v" type="password" autocomplete="new-password" maxlength="64"></div>
+<div class="field" id="pf"><label for="p">מספר טלפון</label><input id="p" type="tel" inputmode="tel" enterkeyhint="next" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="05X-XXXXXXX" required></div>
+<div class="field" id="cf"><label for="c">קוד חד פעמי</label><input id="c" type="text" autocomplete="one-time-code" enterkeyhint="go" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="10"></div>
+<div class="field" id="wf"><label for="w" id="wl"></label><input id="w" type="password" minlength="6" maxlength="64" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false"><label class="ck" id="ef"><input id="e" type="checkbox" aria-label="הצגת הסיסמה"><span class="show-text" aria-hidden="true">הצג</span><span class="hide-text" aria-hidden="true">הסתר</span></label></div>
+<div class="field" id="vf"><label for="v">שוב, לאימות</label><input id="v" type="password" autocomplete="new-password" maxlength="64" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
 <button type="submit" class="shine" id="b"></button><p id="m" role="alert"></p><button type="button" id="alt"></button></form>
 <button id="g" type="button">כניסת מנהל עם Google</button></main>
 <div id="entry-scene" role="status" aria-live="polite" hidden><img id="entry-logo" src="/logo.webp" width="300" height="286" alt=""><p id="entry-status">התחברת בהצלחה</p></div>
@@ -232,7 +361,7 @@ choose:['בחר סיסמה','מעכשיו תיכנס עם הטלפון והסי�
 let mode;
 function show(m){mode=m;const[t,s,b,a,w]=MODES[m];$('h').textContent=t;$('s').textContent=s;$('b').textContent=b;$('alt').textContent=a;$('wl').textContent=w;$('m').textContent='';
   $('alt').hidden=!a;$('pf').hidden=m==='choose';$('p').required=m!=='choose';$('cf').hidden=m!=='code';$('c').required=m==='code';$('wf').hidden=$('ef').hidden=m==='code';$('w').required=m!=='code';$('vf').hidden=m!=='choose';$('v').required=m==='choose';$('g').hidden=m==='choose';
-  $('w').value=$('v').value='';$('w').autocomplete=m==='choose'?'new-password':'current-password'}
+  $('w').value=$('v').value='';$('w').autocomplete=m==='choose'?'new-password':'current-password';$('w').enterKeyHint=m==='choose'?'next':'go'}
 const fail=e=>{$('m').textContent=e.shown?e.message:/popup-closed|cancelled/.test(e.code)?'':e.code==='auth/popup-blocked'?'הדפדפן חסם את החלון של Google. אפשר חלונות קופצים ונסה שוב':'לא הצלחנו להתחבר. בדוק את החיבור ונסה שוב'};
 const enterClub=async()=>{
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -280,4 +409,5 @@ show(inv?'code':hash==='#password'?'choose':'password');if(inv){$('p').value=inv
 if(hash==='#password')NCP.then(nc=>nc.load()).then(r=>{if(!r)show('password');else if(!r.needsPassword)location.replace('/')}).catch(()=>{});
 $('g').onclick=e=>go(e.currentTarget,nc=>nc.google());
 }</script></body></html>
+
 
