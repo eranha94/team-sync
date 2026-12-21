@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NightmareCamp | מצבי משחק</title><meta name="description" content="מצבי משחק ב-FC 27, צעד אחר צעד"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0812">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
+<link rel="stylesheet" href="/app/fx.css"><link rel="stylesheet" href="/app/keys.css">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#0b0812;color:#f3effa;font:17px/1.45 Assistant,Arial,sans-serif;overflow:hidden}
+h1,h2,h3,.k{font-family:Karantina,Arial,sans-serif;font-weight:700;line-height:1;margin:0}p{margin:0}
+button{font:inherit;font-weight:700;color:#fff;cursor:pointer;min-height:44px;border:0;border-radius:10px;background:#2a1e44;padding:6px 14px}:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}[hidden]{display:none!important}
+#app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+#top{display:flex;align-items:center;gap:8px;padding:8px 12px}#top h1{flex:1;font-size:clamp(22px,6.6vw,34px)}#top button{padding-inline:10px;font-size:15px}#top button{flex:none}
+#stage{position:relative;overflow:hidden;background:#0f3d24}#stage svg{position:absolute;inset:0;width:100%;height:100%}#stage text{font-family:Assistant,Arial;font-weight:700;text-anchor:middle}
+.sh{fill:#9b4dff}.sd{fill:#6d22c9}.me .sh{fill:#fbbf24}.me .sd{fill:#d18f08}.op .sh{fill:#e9e6ef}.op .sd{fill:#b9b3c6}.gk .sh{fill:#34d3b4}.gk .sd{fill:#1ba38a}
+.ring{animation:ring 1.4s ease-out infinite}@keyframes ring{from{stroke-width:.5}to{stroke-width:2.2;stroke-opacity:.2}}
+#bub{position:absolute;left:0;top:0;padding:7px 10px;border-radius:14px;background:#0b0812eb;border:2px solid #fbbf24;will-change:transform;pointer-events:none;white-space:nowrap}#bub small{display:none}
+#card{background:#fff;color:#160f24;padding:14px 16px max(12px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;margin-top:-16px;position:relative;z-index:2}
+#bar{display:flex;gap:4px;margin-bottom:10px}#bar i{flex:1;height:6px;border-radius:3px;background:#ddd3ec}#bar i.on{background:#8b3df0}
+#card h2{font-size:38px}#row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}#row em,#row small{color:#574b6b}
+#how{font-size:19px;margin-top:6px}#why{color:#574b6b;margin-top:2px}#card.bad h2{color:#b4232c}
+#nav{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}#nav button{min-height:52px}#next{background:#fbbf24;color:#000}#prev{background:#e9e1f5;color:#160f24}#prev:disabled{opacity:.45}
+#pick{position:fixed;inset:0;z-index:10;overflow-y:auto;background:#0b0812;padding:0 16px 30px}#pick>div{max-width:1000px;margin:auto;position:relative}#pick header{display:flex;align-items:center;gap:12px;padding:14px 0 8px}#pick .aura{width:58px;flex:none}#pick h1{font-size:42px;flex:1}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#241a3b;border-radius:10px;padding:3px}.nav a{display:grid;place-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none;border-radius:8px}.nav [aria-current]{background:#8b3df0}
+#pick h2{font-size:34px;margin:24px 0 8px;color:#fcd34d}#pick .lead{color:#c4b6da;margin-top:14px;font-size:18px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}.list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;min-height:58px;font-size:19px;background:#3b1a6b;padding:8px 16px}.list button.done{background:#241a3b}.list small{color:#c9a2ff;font-size:15px;font-weight:600;white-space:nowrap}
+#pads{display:inline-flex;background:#241a3b;border-radius:10px;padding:3px;margin-top:14px}#pads button{background:none;min-height:40px}#pads [aria-pressed=true]{background:#8b3df0}
+@media(min-width:860px),(orientation:landscape) and (max-height:560px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(300px,400px)}#top{grid-column:1/-1}#card{margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;overflow:auto}}
+@media(min-width:860px) and (min-height:600px){#card{padding:28px}#card h2{font-size:52px}#how{font-size:23px;margin-top:12px}#why{font-size:19px;margin-top:8px}#nav{margin-top:24px}}
+@media(max-height:700px){#card h2{font-size:32px}#how{font-size:17px}#why{font-size:15px}#nav button{min-height:46px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.wait body>*{visibility:hidden}
+</style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script></head><body>
+<div id="app"><div id="top"><button id="list">כל המצבים</button><h1 id="t"></h1><button id="max">מסך מלא</button></div>
+<div id="stage"><svg id="bg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0812"/><stop offset="1" stop-color="#3a1a66"/></linearGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a2ff" stop-opacity=".3"/><stop offset=".55" stop-color="#c9a2ff" stop-opacity="0"/><stop offset="1" stop-color="#0b0416" stop-opacity=".35"/></linearGradient></defs><g id="sc"></g></svg>
+<div class="fx" id="fx"></div>
+<svg id="pl" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t"><defs><marker id="ag" viewBox="0 0 6 6" refX="4.4" refY="3" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L6 3L0 6L1.4 3z" fill="#fbbf24"/></marker><marker id="aw" viewBox="0 0 6 6" refX="4.4" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6L1.4 3z" fill="#fff"/></marker></defs><g id="tr"></g><g id="ps"></g><g id="ball"><ellipse cy="1.7" rx="1.9" ry=".7" fill="#0006"/><circle r="1.8" fill="#fff" stroke="#111" stroke-width=".35"/><path d="M0-.95L.9-.3L.56.77H-.56L-.9-.3z" fill="#111"/></g></svg>
+<div id="bub"></div></div>
+<section id="card" aria-live="polite"><div id="bar"></div><div id="row"><h2 id="h"></h2><div id="ky"></div></div><p id="how"></p><p id="why"></p><div id="nav"><button id="prev">הקודם</button><button id="next">הבא</button></div></section></div>
+<div id="pick"><div><header><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><h1>מה קורה לך במשחק?</h1></header>
+<nav class="nav" aria-label="עמודים"><a href="/">לוח</a><a href="/play" aria-current="page">מצבי משחק</a><a href="/guide">מקשים</a></nav>
+<p class="lead">בחר מצב. תראה על המגרש מה ללחוץ, לאן לזוז ולמה. אתה תמיד החולצה הזהובה.</p>
+<div id="pads" role="group" aria-label="סוג שלט"><button data-k="ps">PS</button><button data-k="xb">Xbox</button></div><div id="cats"></div></div></div>
+<script src="/app/keys.js"></script><script src="/app/pitch.js"></script><script src="/app/plays.js"></script>
+<script>{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],ease=t=>t<.5?2*t*t:1-(2-2*t)**2/2;
+let P=null,i=0,A,B,t0=0,raf=0,vb=[0,0,100,134],done={};try{done=JSON.parse(localStorage.getItem('nc-plays'))||{}}catch{}
+$('sc').innerHTML=stadium();$('fx').innerHTML=lights();
+function picker(){
+  document.querySelectorAll('#pads button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===pad));
+  $('cats').innerHTML=Object.entries(CATS).map(([c,t])=>`<h2>${t}</h2><div class="list">${PLAYS.filter(p=>p.c===c).map(p=>`<button data-id="${p.id}" class="${done[p.id]?'done':''}">${p.t}<small>${done[p.id]?'ראית':p.s.length+' צעדים'}</small></button>`).join('')}</div>`).join('');
+  $('pick').hidden=false;$('app').inert=true;cancelAnimationFrame(raf)}
+// Everyone's place and the ball holder after step n (0 = start)
+function state(n){const s={p:{...P.m,...P.o},b:P.b};for(let k=0;k<n;k++){Object.assign(s.p,P.s[k][4]);if(P.s[k][5])s.b=P.s[k][5]}return s}
+const foot=(s,b)=>Array.isArray(b)?b:[s[b][0]+1.2,s[b][1]+(b in P.o?-3.4:3.6)];
+function open(id){P=PLAYS.find(p=>p.id===id);if(!P)return picker();i=0;$('pick').hidden=true;$('app').inert=false;$('t').textContent=P.t;
+  $('ps').innerHTML=Object.keys({...P.o,...P.m}).map(k=>`<g data-id="${k}" class="${k==='me'?'me':k in P.o?'op':k==='g'?'gk':''}">${k==='me'?'<ellipse class="ring" cy="3.8" rx="6" ry="2.4" fill="#fbbf2455" stroke="#fff" stroke-width=".5"/>':''}<ellipse cy="4" rx="3.6" ry="1.1" fill="#0005"/>${shirt('')}${k==='me'?'<text y="1.4" font-size="2.9" fill="#000">אתה</text>':''}</g>`).join('');
+  try{history.replaceState(null,'','#'+id)}catch{}camera();step(0)}
+function camera(){
+  if(!P)return;const r=$('stage').getBoundingClientRect();if(!r.height)return;const pts=[];for(let n=0;n<=P.s.length;n++){const s=state(n);for(const k in s.p)pts.push(pr(...s.p[k]));if(Array.isArray(s.b))pts.push(pr(...s.b))}
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-9,x1=Math.max(...xs)+9,y0=Math.min(...ys)-13,y1=Math.max(...ys)+10,a=r.height/r.width;
+  let w=Math.max(P.z,P.z*.95/a,x1-x0,(y1-y0)/a);w=Math.min(w,Math.max(100,134/a));const h=w*a;
+  vb=[w>100?50-w/2:cl((x0+x1)/2-w/2,0,100-w),h>134?67-h/2:cl((y0+y1)/2-h/2,0,134-h),w,h];
+  for(const s of['bg','pl'])$(s).setAttribute('viewBox',vb.map(F1).join(' '))}
+function step(n){
+  i=n;const end=n===P.s.length,s=P.s[Math.min(n,P.s.length-1)];A=state(end?n:n);B=state(end?n:n+1);
+  $('bar').innerHTML=[...P.s,0].map((_,k)=>`<i class="${k<=n?'on':''}"></i>`).join('');$('card').classList.toggle('bad',end);
+  $('h').textContent=end?'מה לא לעשות':(n+1)+'. '+s[0];$('ky').innerHTML=end?'':keysHtml(s[1]);$('how').textContent=end?P.no:s[2];$('why').textContent=end?'':'למה: '+s[3];
+  $('bub').innerHTML=end?'':keysHtml(s[1]);$('bub').hidden=end;$('prev').disabled=!n;$('next').textContent=end?'למצב הבא':n===P.s.length-1?'סיום':'הבא';
+  if(end){done[P.id]=1;try{localStorage.setItem('nc-plays',JSON.stringify(done))}catch{}}
+  let h='';if(!end)for(const k in s[4]){const a=pr(...A.p[k]),b=pr(...B.p[k]);if(Math.hypot(a[0]-b[0],a[1]-b[1])<4)continue;const me=k==='me';h+=`<path d="M${F1(a[0])} ${F1(a[1]+2)}L${F1(b[0])} ${F1(b[1]+2)}" stroke="${me?'#fbbf24':'#fff'}" stroke-opacity="${me?1:.6}" stroke-width="${me?1.3:.6}" marker-end="url(#${me?'ag':'aw'})"/>`}
+  if(!end&&String(A.b)!==String(B.b)){const a=pr(...foot(A.p,A.b)),b=pr(...foot(B.p,B.b));h+=`<path d="M${F1(a[0])} ${F1(a[1])}L${F1(b[0])} ${F1(b[1])}" stroke="#fff" stroke-width=".8" stroke-dasharray="1.6 1.3"/>`}
+  $('tr').innerHTML=h;cancelAnimationFrame(raf);t0=performance.now();requestAnimationFrame(camera);still?paint(1):loop(t0)}
+function loop(now){const t=(now-t0)%4200;paint(t<500?0:t<2300?ease((t-500)/1800):1);raf=requestAnimationFrame(loop)}
+function paint(t){
+  const s={};for(const k in A.p)s[k]=lerp(A.p[k],B.p[k],t);
+  // Shirts are wider than real players, so keep neighbours from covering each other
+  const S={};for(const k in s)S[k]=pr(...s[k]);const ids=Object.keys(S);
+  for(let n=0;n<5;n++)for(const a of ids)for(const b of ids)if(a!==b&&b!=='me'){const dx=S[b][0]-S[a][0]||.1,dy=S[b][1]-S[a][1],d=Math.hypot(dx,dy);if(d<8){const m=(8-d)/d*(a==='me'?1:.5);S[b]=[S[b][0]+dx*m,S[b][1]+dy*m,S[b][2]]}}
+  for(const g of $('ps').children){const q=S[g.dataset.id];g.setAttribute('transform',`translate(${F1(q[0])} ${F1(q[1])}) scale(${F1(1.05*(.6+.4*q[2]))})`)}
+  const hold=b=>Array.isArray(b)?pr(...b):[S[b][0]+1.6,S[b][1]+(b in P.o?4.2:-3.6)],same=String(A.b)===String(B.b),b=same?hold(B.b):lerp(hold(A.b),hold(B.b),Math.min(1,t*1.5));$('ball').setAttribute('transform',`translate(${F1(b[0])} ${F1(b[1])})`);
+  const r=$('stage'),k=r.clientWidth/vb[2],m=pr(...s.me),u=$('bub'),x=cl((m[0]-vb[0])*k-u.offsetWidth/2,6,r.clientWidth-u.offsetWidth-6),y=cl((m[1]-vb[1]+8)*k,6,r.clientHeight-u.offsetHeight-24);u.style.transform=`translate(${x}px,${y}px)`}
+$('next').onclick=()=>i<P.s.length?step(i+1):open(PLAYS[(PLAYS.indexOf(P)+1)%PLAYS.length].id);$('prev').onclick=()=>i&&step(i-1);$('list').onclick=picker;
+$('cats').onclick=e=>{const b=e.target.closest('[data-id]');b&&open(b.dataset.id)};
+$('pads').onclick=e=>{const k=e.target.dataset.k;if(k){pad=k;try{localStorage.setItem('nc-pad',k)}catch{}picker()}};
+$('max').hidden=!document.documentElement.requestFullscreen;$('max').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+document.addEventListener('fullscreenchange',()=>{$('max').textContent=document.fullscreenElement?'יציאה ממסך מלא':'מסך מלא'});
+addEventListener('keydown',e=>{if(!$('pick').hidden)return;if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click();if(e.key==='Escape')picker()});
+const ro=new ResizeObserver(camera);ro.observe($('stage'));
+gate().then(()=>location.hash.length>1?open(location.hash.slice(1)):picker());
+}</script></body></html>

@@ -22,7 +22,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 #top{display:grid;grid-template-columns:minmax(0,1fr)}
 #board{background:var(--deep);color:#fff;padding:16px 0 18px}
 .g{padding-inline:14px}
-#hd{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:center}#hd p{color:#c9a2ff;font-weight:700;line-height:1.2}#hd button{background:var(--hot);color:#000}.nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#241a3b;border-radius:10px;padding:3px;margin-top:12px}.nav a{display:grid;place-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none;border-radius:8px}.nav [aria-current]{background:var(--pur)}h1{font-size:44px}
+#hd{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:center}#hd p{color:#c9a2ff;font-weight:700;line-height:1.2}#hd button{background:var(--hot);color:#000}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#241a3b;border-radius:10px;padding:3px;margin-top:12px}.nav a{display:grid;place-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:none;border-radius:8px}.nav [aria-current]{background:var(--pur)}h1{font-size:44px}
 #mstrip{width:100%;margin-top:10px;background:var(--pur);color:#fff;text-align:start;line-height:1.3;padding:9px 14px}
 [hidden]{display:none!important}
 #forms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px 0 8px}
@@ -31,7 +31,12 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 #forms [aria-pressed=true]{background:#fff;color:#160f24}
 #phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#241a3b;border-radius:10px;padding:3px;gap:3px}
 #phases button{background:none;color:#fff;padding:4px;border-radius:8px}#phases [aria-pressed=true]{background:var(--hot);color:#000}
-#stage{position:relative}#bg{position:absolute;inset:0;width:100%;height:100%}#stage .beam{height:80%}#pitch{position:relative;display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#stage{position:relative}#max,#min{position:absolute;z-index:3;bottom:8px;left:10px;min-height:40px;background:#0b0812d9;color:#fff;font-size:15px;padding:4px 14px}#min,.full #max{display:none}.full #min{display:block}
+#nk{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;padding-top:10px;border-top:1px solid #ddd3ec;font-weight:700}#nk span{display:inline-flex;align-items:center;gap:8px}#nk:empty{display:none}#nk em,#nk small{color:#574b6b}
+#how{display:grid;place-items:center;min-height:50px;margin-top:10px;border-radius:10px;background:var(--pur);color:#fff;font-weight:700;text-decoration:none}
+.full{overflow:hidden}.full #hd,.full .nav,.full #mstrip,.full #forms,.full #hint,.full #how,.full #panel,.full .band{display:none!important}
+.full #board{position:fixed;inset:0;z-index:20;overflow:auto;padding:8px 0 max(10px,env(safe-area-inset-bottom))}.full #board .in{position:static;max-width:none;min-height:100%;display:flex;flex-direction:column}.full #stage{flex:1 1 auto;min-height:300px;height:0;border-radius:0}.full #pitch{position:absolute;inset:0;height:100%}
+@media(min-width:860px){.full #board .in{display:grid;grid-template:auto 1fr/minmax(0,1fr) 400px;gap:0 20px;padding-inline:20px;height:100%}.full #stage{grid-area:1/1/3/2;height:100%}}#bg{position:absolute;inset:0;width:100%;height:100%}#stage .beam{height:80%}#pitch{position:relative;display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 #pitch text{font-family:Assistant,Arial,sans-serif;font-weight:700;text-anchor:middle;pointer-events:none}
 .pl{cursor:pointer}.pl:focus{outline:none}.pl:focus-visible .ring{opacity:1}
 .ring{opacity:0}.sel .ring{opacity:1}
@@ -56,10 +61,10 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 </style>
 <main><div id="top"><section id="board"><div class="in">
 <div class="g"><header id="hd"><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span><div><h1>לוח טקטי</h1><p>NightmareCamp</p></div><button id="edit" hidden>ניהול</button></header>
-<nav class="nav" aria-label="עמודים"><a href="/" aria-current="page">לוח טקטי</a><a href="/guide">מקשים וטיפים</a></nav>
+<nav class="nav" aria-label="עמודים"><a href="/" aria-current="page">לוח</a><a href="/play">מצבי משחק</a><a href="/guide">מקשים</a></nav>
 <button id="mstrip" hidden></button>
 <div id="forms" role="group" aria-label="מערך"></div><div id="phases" role="group" aria-label="מצב משחק"></div></div>
-<div id="stage"><svg id="bg" viewBox="0 0 100 134" aria-hidden="true"></svg><div class="fx" id="fx"></div><svg id="pitch" viewBox="0 0 100 134" role="group" aria-label="מגרש, אנחנו תוקפים כלפי מעלה"><defs>
+<div id="stage"><button id="max">מסך מלא</button><button id="min">יציאה ממסך מלא</button><svg id="bg" viewBox="0 0 100 134" aria-hidden="true"></svg><div class="fx" id="fx"></div><svg id="pitch" viewBox="0 0 100 134" role="group" aria-label="מגרש, אנחנו תוקפים כלפי מעלה"><defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0812"/><stop offset="1" stop-color="#3a1a66"/></linearGradient>
 <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a2ff" stop-opacity=".3"/><stop offset=".55" stop-color="#c9a2ff" stop-opacity="0"/><stop offset="1" stop-color="#0b0416" stop-opacity=".35"/></linearGradient>
 <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a2ff" stop-opacity=".34"/><stop offset="1" stop-color="#c9a2ff" stop-opacity="0"/></linearGradient>
@@ -70,8 +75,8 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:6px 14
 <g id="zone" clip-path="url(#cp)"></g><path id="unit" fill="none" stroke="#fff" stroke-width=".6" stroke-dasharray="1.6 1.2" opacity=".85"/>
 <g id="opps" pointer-events="none"></g><g id="players"></g><g id="arrows" pointer-events="none"></g>
 <g id="ball"><circle r="6" fill="transparent"/><ellipse cy="2" rx="2.3" ry=".8" fill="#0006"/><circle r="2.2" fill="#fff" stroke="#111" stroke-width=".35"/><path d="M0-1.05L1-.32L.62.85H-.62L-1-.32zM0-2.1V-1M1-.32L2-.7M.62.85L1.3 1.7M-.62.85L-1.3 1.7M-1-.32L-2-.7" fill="#111" stroke="#111" stroke-width=".3"/></g><g id="mark" pointer-events="none"></g></svg></div>
-<div class="g"><div id="now" aria-live="polite"><div id="bar"></div><b class="k" id="nt"></b><span id="nh"></span><p class="why" id="nw"></p></div>
-<div id="tools"></div><p id="hint">לחיצה על שחקן פותחת את התפקיד שלו. גרירת הכדור מזיזה את שתי הקבוצות.</p></div>
+<div class="g"><div id="now" aria-live="polite"><div id="bar"></div><b class="k" id="nt"></b><span id="nh"></span><p class="why" id="nw"></p><div id="nk"></div></div>
+<div id="tools"></div><a id="how" href="/play">איך עושים את זה? מצבי משחק צעד אחר צעד</a><p id="hint">לחיצה על שחקן פותחת את התפקיד שלו. גרירת הכדור מזיזה את שתי הקבוצות.</p></div>
 </div></section>
 <style>
 #panel{padding:26px 16px 36px}
@@ -136,6 +141,7 @@ dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,2
 <dialog id="ed" aria-labelledby="edh"><header><h2 id="edh">עריכת הלוח</h2><button id="edx">סגירה</button></header><div id="edt" hidden></div><div id="edb"></div><footer><p id="edm" role="status"></p><button id="eds" hidden>שמירה</button></footer></dialog>
 <script>try{if(!sessionStorage.nc){sessionStorage.nc=1;document.body.insertAdjacentHTML("beforeend",'<div id="intro"><span class="aura"><img src="/logo.webp" width="300" height="286" alt=""></span></div>');setTimeout(()=>document.getElementById("intro").remove(),2200)}}catch{}</script>
 <script src="/app/keys.js"></script>
+<script src="/app/pitch.js"></script>
 <script src="/app/data.js"></script>
 <script src="/app/board.js"></script>
 <script src="/app/editor.js"></script>
