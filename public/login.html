@@ -19,6 +19,7 @@ form{width:min(100%,400px);background:#130c20e6;border:1px solid #6d3bb5;border-
 h1{font:700 46px/1 Karantina,Arial;margin:0 0 4px}p{margin:0}.s{color:#c4b6da}
 label{display:block;font-weight:700;margin:14px 0 4px}
 input{width:100%;min-height:52px;border:1px solid #6f5a94;border-radius:12px;background:#07040d;color:#fff;font:700 20px Assistant,Arial;padding:8px 14px;direction:ltr;text-align:center}
+#w,#v{font-size:22px}.ck{display:flex;gap:10px;align-items:center;min-height:44px;margin:8px 0 0;font-weight:600}.ck input{width:22px;min-height:22px;accent-color:#fbbf24}#alt{background:none;color:#c9a2ff;min-height:44px;margin-top:2px;font-size:16px;text-decoration:underline}[hidden]{display:none!important}
 #c{font-size:28px;letter-spacing:.14em;text-transform:uppercase}
 button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:12px;background:#fbbf24;color:#000;font:700 19px Assistant,Arial;cursor:pointer}button:disabled{opacity:.6}
 :focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
@@ -30,19 +31,39 @@ button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:12px;ba
 </head><body>
 <div id="bg"><b></b><div class="fx" id="fx"></div></div>
 <main><span class="aura"><img src="/logo.webp" width="300" height="286" alt="NightmareCamp"></span>
-<form id="f"><h1>כניסה לקבוצה</h1><p class="s">הקוד החד פעמי מגיע אליך בוואטסאפ מהמנהל.</p>
-<label for="p">מספר טלפון</label><input id="p" type="tel" autocomplete="username" required>
-<label for="c">קוד</label><input id="c" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="10" required>
-<button class="shine">כניסה</button><p id="m" role="alert"></p></form>
+<form id="f"><h1 id="h"></h1><p class="s" id="s"></p>
+<div id="pf"><label for="p">מספר טלפון</label><input id="p" type="tel" autocomplete="username" required></div>
+<div id="cf"><label for="c">קוד חד פעמי</label><input id="c" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="10"></div>
+<div id="wf"><label for="w" id="wl"></label><input id="w" type="password" minlength="6" maxlength="64"></div>
+<div id="vf"><label for="v">שוב, לאימות</label><input id="v" type="password" autocomplete="new-password" maxlength="64"></div>
+<label class="ck" id="ef"><input id="e" type="checkbox"> להציג את הסיסמה</label>
+<button class="shine" id="b"></button><p id="m" role="alert"></p><button type="button" id="alt"></button></form>
 <button id="g" type="button">כניסת מנהל עם Google</button></main>
 <script>{
 const $=i=>document.getElementById(i);
 $('fx').innerHTML=[12,30,55,72,88].map((x,i)=>`<i class="flash" style="left:${x}%;top:${4+i*5%13}%;animation-delay:-${i*1.3}s"></i>`).join('')+'<i class="beam l"></i><i class="beam r"></i><i class="smoke"></i><i class="smoke b"></i>'+Array.from({length:14},(_,i)=>`<i class="ember" style="left:${(i*37)%100}%;animation-delay:-${(i*1.7)%9}s;animation-duration:${7+i%5}s"></i>`).join('');
 // The WhatsApp link carries the phone after #t, which never reaches the server
-const h=location.hash,inv=h.match(/^#t(05\d{8})-([A-Z0-9]{8})$/);if(inv){$('p').value=inv[1];$('c').value=inv[2]}
-const go=async(b,work)=>{b.disabled=true;$('m').textContent='';
-  try{await work(await NCP);location.replace('/'+(inv?'':h))}
-  catch(e){b.disabled=false;$('m').textContent=e.shown?e.message:/popup-closed|cancelled/.test(e.code)?'':e.code==='auth/popup-blocked'?'הדפדפן חסם את החלון של Google. אפשר חלונות קופצים ונסה שוב':'לא הצלחנו להתחבר. נסה שוב'}};
-$('f').onsubmit=e=>{e.preventDefault();go(document.querySelector('#f button'),nc=>nc.enter($('p').value,$('c').value))};
+const hash=location.hash,inv=hash.match(/^#t(05\d{8})-([A-Z0-9]{8})$/),back=/^#\d(-\d)+-[a-z]+$/.test(hash)?hash:'';
+// password = returning player, code = first time, choose = pick a password after the code
+const MODES={
+password:['כניסה לקבוצה','הזן את הטלפון והסיסמה שלך.','כניסה','קיבלתי קוד חד פעמי','סיסמה'],
+code:['כניסה ראשונה','הזן את הקוד שקיבלת מהמנהל בוואטסאפ.','המשך','יש לי כבר סיסמה',''],
+choose:['בחר סיסמה','מעכשיו תיכנס עם הטלפון והסיסמה, מכל מכשיר.','שמירה וכניסה','','סיסמה חדשה, לפחות 6 תווים']};
+let mode;
+function show(m){mode=m;const[t,s,b,a,w]=MODES[m];$('h').textContent=t;$('s').textContent=s;$('b').textContent=b;$('alt').textContent=a;$('wl').textContent=w;$('m').textContent='';
+  $('alt').hidden=!a;$('pf').hidden=m==='choose';$('p').required=m!=='choose';$('cf').hidden=m!=='code';$('c').required=m==='code';$('wf').hidden=$('ef').hidden=m==='code';$('w').required=m!=='code';$('vf').hidden=m!=='choose';$('v').required=m==='choose';$('g').hidden=m==='choose';
+  $('w').value=$('v').value='';$('w').autocomplete=m==='choose'?'new-password':'current-password'}
+const fail=e=>{$('m').textContent=e.shown?e.message:/popup-closed|cancelled/.test(e.code)?'':e.code==='auth/popup-blocked'?'הדפדפן חסם את החלון של Google. אפשר חלונות קופצים ונסה שוב':'לא הצלחנו להתחבר. בדוק את החיבור ונסה שוב'};
+const go=async(b,work)=>{b.disabled=true;$('m').textContent='';try{if(await work(await NCP)!=='stay')location.replace('/'+back)}catch(e){fail(e)}b.disabled=false};
+$('f').onsubmit=e=>{e.preventDefault();go($('b'),async nc=>{
+  if(mode==='password')return nc.password($('p').value,$('w').value);
+  if(mode==='code'){await nc.enter($('p').value,$('c').value);history.replaceState(null,'','#password');show('choose');$('w').focus();return'stay'}
+  if($('w').value!==$('v').value)throw Object.assign(Error('שתי הסיסמאות לא זהות'),{shown:true});
+  return nc.setPassword($('w').value)})};
+$('alt').onclick=()=>show(mode==='code'?'password':'code');
+$('e').onchange=e=>{$('w').type=$('v').type=e.target.checked?'text':'password'};
+show(inv?'code':hash==='#password'?'choose':'password');if(inv){$('p').value=inv[1];$('c').value=inv[2]}
+// Someone who already used the code but has not chosen a password yet
+if(hash==='#password')NCP.then(nc=>nc.load()).then(r=>{if(!r)show('password');else if(!r.needsPassword)location.replace('/')}).catch(()=>{});
 $('g').onclick=e=>go(e.currentTarget,nc=>nc.google());
 }</script></body></html>

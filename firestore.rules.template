@@ -48,6 +48,16 @@ service cloud.firestore {
           && getAfter(/databases/$(database)/documents/env/$(env)/members/$(request.auth.uid)).data.code == code;
       }
 
+      // Phone -> account key for signing in with a password. Only the key is readable, one phone at a time
+      match /logins/{phone} {
+        allow get: if true;
+        allow list, delete: if isAdmin();
+        allow create, update: if isMember()
+          && get(/databases/$(database)/documents/env/$(env)/members/$(request.auth.uid)).data.phone == phone
+          && request.resource.data.keys().hasOnly(['key'])
+          && request.resource.data.key.matches('[a-z0-9]{20}');
+      }
+
       match /members/{uid} {
         allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
         allow delete: if isAdmin();

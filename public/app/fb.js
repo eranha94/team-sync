@@ -1,7 +1,7 @@
 // All access to Firebase. The security rules decide what each person may do.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, signInAnonymously, signInWithCredential, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, Timestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js";
+import { connectAuthEmulator, EmailAuthProvider, getAuth, GoogleAuthProvider, linkWithCredential, onAuthStateChanged, signInAnonymously, signInWithCredential, signInWithEmailAndPassword, signInWithPopup, signOut, updatePassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, setDoc, Timestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js";
 
 const local = location.hostname === "localhost";
 const app = initializeApp(window.NC_CONFIG);
@@ -35,6 +35,11 @@ export function normalizePhone(value) {
   const digits = String(value ?? "").replace(/\D/g, "");
   return digits.startsWith("9725") && digits.length === 12 ? "0" + digits.slice(3) : digits;
 }
+// Accounts use a random address, so the phone number is not part of it
+const address = (key) => `${key}@player.nightmare-camp.com`;
+const newKey = () => [...crypto.getRandomValues(new Uint8Array(20))].map((n) => (n % 36).toString(36)).join("");
+const byGoogle = (me) => me.providerData.some((p) => p.providerId === "google.com");
+
 const isPhone = (phone) => /^05\d{8}$/.test(phone);
 
 const NC = {
@@ -44,7 +49,7 @@ const NC = {
     if (!me) return null;
     try {
       const board = await getDoc(at("board", "current"));
-      return { admin: !me.isAnonymous, rev: board.data()?.rev ?? "", data: JSON.parse(board.data()?.json ?? "{}") };
+      return { admin: byGoogle(me), needsPassword: me.isAnonymous, rev: board.data()?.rev ?? "", data: JSON.parse(board.data()?.json ?? "{}") };
     } catch (error) {
       if (denied(error)) return null;
       throw error;
@@ -119,6 +124,40 @@ const NC = {
       if (denied(error) || error?.code === "not-found") throw say("הטלפון או הקוד שגויים, או שהקוד כבר נוצל. בקש קוד חדש מהמנהל");
       throw error;
     }
+  },
+
+  // After the one-time code. Keeps the same account and adds a password to it
+  async setPassword(password) {
+    if (password.length < 6) throw say("הסיסמה צריכה לכלול לפחות 6 תווים");
+    const me = await user();
+    if (!me) throw say("צריך להיכנס קודם עם הקוד");
+    const phone = (await getDoc(at("members", me.uid))).data()?.phone;
+    if (!phone) throw say("צריך להיכנס קודם עם הקוד");
+    if (me.isAnonymous) {
+      const key = newKey();
+      await linkWithCredential(me, EmailAuthProvider.credential(address(key), password));
+    } else {
+      await updatePassword(me, password);
+    }
+    await setDoc(at("logins", phone), { key: auth.currentUser.email.split("@")[0] });
+  },
+
+  async password(rawPhone, password) {
+    const phone = normalizePhone(rawPhone);
+    if (!isPhone(phone)) throw say("יש להזין מספר טלפון ישראלי תקין");
+    const wrong = say("הטלפון או הסיסמה שגויים");
+    const login = (await getDoc(at("logins", phone))).data();
+    if (!login) throw wrong;
+    try {
+      await signInWithEmailAndPassword(auth, address(login.key), password);
+    } catch (error) {
+      if (error.code === "auth/too-many-requests") throw say("יותר מדי ניסיונות. חכה כמה דקות ונסה שוב");
+      if (/credential|password|user/.test(error.code)) throw wrong;
+      throw error;
+    }
+    if (await NC.load()) return;
+    await signOut(auth);
+    throw say("הגישה שלך הוסרה. פנה למנהל");
   },
 
   async google() {

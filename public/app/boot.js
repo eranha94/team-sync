@@ -5,6 +5,7 @@ window.gate = async () => {
   try {
     const result = await (await NCP).load();
     if (!result) { location.replace("/login" + location.hash); return new Promise(() => {}); }
+    if (result.needsPassword) { location.replace("/login#password"); return new Promise(() => {}); }
     document.documentElement.classList.remove("wait");
     return result;
   } catch {
