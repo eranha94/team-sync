@@ -196,6 +196,10 @@ const NC = {
       await setDoc(at("studio_images", id), { data, w, h, at: serverTimestamp() });
     },
     image: async (id) => (await getDoc(at("studio_images", id))).data() ?? null,
+    // Players and logos saved once and reused; the thumbnail is small so the list loads fast
+    assets: async () => (await all("studio_assets")).sort((a, b) => (b.at?.toMillis() ?? 0) - (a.at?.toMillis() ?? 0)),
+    saveAsset: (id, a) => setDoc(at("studio_assets", id), { kind: a.kind, name: String(a.name).slice(0, 40), img: a.img, thumb: a.thumb, at: serverTimestamp() }),
+    deleteAsset: (id) => deleteDoc(at("studio_assets", id)),
   },
 };
 

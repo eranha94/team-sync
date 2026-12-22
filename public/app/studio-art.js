@@ -129,7 +129,69 @@ function gradient(g, W, H, c1, c2) {
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
 }
 
+// Light paper with fibres, like a printed poster
+function paper(g, W, H, c1, c2, r) {
+  g.fillStyle = c1; g.fillRect(0, 0, W, H);
+  const u = Math.min(W, H) / 1080;
+  for (let i = 0; i < 2600; i++) { g.fillStyle = hexA(r() < .5 ? '#000000' : '#ffffff', r() * .05); g.fillRect(r() * W, r() * H, (1 + r() * 3) * u, (1 + r() * 3) * u); }
+  g.lineWidth = 1 * u;
+  for (let i = 0; i < 260; i++) { const x = r() * W, y = r() * H, l = (20 + r() * 70) * u, a = r() * TAU; g.strokeStyle = hexA(c2, .05 + r() * .06); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .6 + (r() - .5) * 20 * u, y + Math.sin(a) * l * .6, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.max(W, H) * .75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(60,40,20,.18)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+// Marble: soft cloudy veins
+function marble(g, W, H, c1, c2, r) {
+  paper(g, W, H, c1, c2, r);
+  const u = Math.min(W, H) / 1080;
+  for (let k = 0; k < 14; k++) {
+    let x = r() * W, y = r() * H, a = r() * TAU;
+    g.strokeStyle = hexA(c2, .06 + r() * .1); g.lineWidth = (1 + r() * 4) * u; g.beginPath(); g.moveTo(x, y);
+    for (let i = 0; i < 40; i++) { a += (r() - .5) * .7; x += Math.cos(a) * 30 * u; y += Math.sin(a) * 30 * u; g.lineTo(x, y); }
+    g.stroke();
+  }
+}
+// Diagonal bands in the second colour
+function stripes(g, W, H, c1, c2) {
+  g.fillStyle = c1; g.fillRect(0, 0, W, H);
+  const u = Math.min(W, H) / 1080;
+  g.save(); g.translate(W * .7, H * .78); g.rotate(-.5);
+  for (let i = 0; i < 6; i++) { g.fillStyle = hexA(c2, i % 2 ? .55 : .85); g.fillRect(-W * 1.5, i * 95 * u, W * 3, 48 * u); }
+  g.restore();
+  g.save(); g.translate(W * .06, H * .4); g.rotate(-.5); g.fillStyle = hexA(c2, .35);
+  for (let i = 0; i < 4; i++) g.fillRect(i * 26 * u, -120 * u, 9 * u, 240 * u);
+  g.restore();
+  const v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(0,0,0,.18)'); v.addColorStop(.5, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.2)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+// Black with gold sparkle, like an awards night
+function glitter(g, W, H, c1, c2, r) {
+  g.fillStyle = mix(c1, '#000000', .85); g.fillRect(0, 0, W, H);
+  const u = Math.min(W, H) / 1080;
+  for (let i = 0; i < 1800; i++) {
+    const x = r() * W, y = r() * H, s = Math.pow(r(), 4) * 7 * u + .6 * u;
+    g.fillStyle = hexA(r() < .8 ? c2 : '#ffffff', .15 + r() * .6);
+    g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill();
+  }
+  for (let i = 0; i < 40; i++) { const x = r() * W, y = r() * H, rad = (30 + r() * 90) * u, bg = g.createRadialGradient(x, y, 0, x, y, rad); bg.addColorStop(0, hexA(c2, .18)); bg.addColorStop(1, hexA(c2, 0)); g.fillStyle = bg; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+  const v = g.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.max(W, H) * .7);
+  v.addColorStop(0, hexA(c2, .14)); v.addColorStop(1, 'rgba(0,0,0,.65)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+// Cream paper inside a woven border
+function ornament(g, W, H, c1, c2, r) {
+  paper(g, W, H, c1, c2, r);
+  const u = Math.min(W, H) / 1080, b = 46 * u, t = 23 * u;
+  g.save();
+  const band = (x, y, w, h) => { g.fillStyle = c2; g.fillRect(x, y, w, h); };
+  band(0, 0, W, b); band(0, H - b, W, b); band(0, 0, b, H); band(W - b, 0, b, H);
+  g.fillStyle = mix(c1, '#ffffff', .2);
+  for (let x = 0; x < W; x += t * 2) for (const y of [0, H - b]) { g.beginPath(); g.moveTo(x, y + b / 2); g.lineTo(x + t, y + 6 * u); g.lineTo(x + t * 2, y + b / 2); g.lineTo(x + t, y + b - 6 * u); g.closePath(); g.fill(); }
+  for (let y = 0; y < H; y += t * 2) for (const x of [0, W - b]) { g.beginPath(); g.moveTo(x + b / 2, y); g.lineTo(x + b - 6 * u, y + t); g.lineTo(x + b / 2, y + t * 2); g.lineTo(x + 6 * u, y + t); g.closePath(); g.fill(); }
+  g.strokeStyle = c2; g.lineWidth = 3 * u; g.strokeRect(b + 12 * u, b + 12 * u, W - 2 * b - 24 * u, H - 2 * b - 24 * u);
+  g.restore();
+}
+
 const BG = {
+  paper: ['נייר', paper], marble: ['שיש', marble], stripes: ['פסים אלכסוניים', stripes], glitter: ['נצנצים', glitter], ornament: ['מסגרת מעוטרת', ornament],
   stadium: ['אצטדיון', stadium], smoke: ['עשן', smoke], pitch: ['מגרש', pitchBg], lightning: ['ברקים', lightningBg],
   rays: ['קרניים', rays], grid: ['רשת', grid], gradient: ['מעבר צבע', gradient], solid: ['צבע אחד', (g, W, H, c1) => { g.fillStyle = c1; g.fillRect(0, 0, W, H); }],
   image: ['תמונה', null],
@@ -263,7 +325,8 @@ function drawFx(g, L, W, H, t) {
 // ---------- text ----------
 const FONTS = {
   karantina: ['Karantina', 700, 'קרנטינה (כותרות)'], rubik: ['Rubik', 900, 'רוביק שחור'], rubikm: ['Rubik', 500, 'רוביק'],
-  assistant: ['Assistant', 700, 'אסיסטנט'], bebas: ['Bebas Neue', 400, 'Bebas Neue'], anton: ['Anton', 400, 'Anton'], oswald: ['Oswald', 700, 'Oswald'],
+  assistant: ['Assistant', 700, 'אסיסטנט'], secular: ['Secular One', 400, 'סקולר (עברית מודגשת)'], suez: ['Suez One', 400, 'סואץ (עברית עם סריפים)'], amatic: ['Amatic SC', 700, 'אמטיק (כתב יד)'],
+  bebas: ['Bebas Neue', 400, 'Bebas Neue'], anton: ['Anton', 400, 'Anton'], oswald: ['Oswald', 700, 'Oswald'], marker: ['Permanent Marker', 400, 'מכחול (Marker)'], serif: ['DM Serif Display', 400, 'סריף אלגנטי'], playfair: ['Playfair Display', 900, 'סריף שחור'],
 };
 const fontOf = (L, u) => { const f = FONTS[L.font] || FONTS.karantina; return `${L.italic ? 'italic ' : ''}${f[1]} ${L.size * u}px "${f[0]}"`; };
 function textLines(g, L, u) {
@@ -308,6 +371,7 @@ function drawText(g, L, u) {
       for (const ch of chars) { fn(ch, cx, y); cx += g.measureText(ch).width + L.spacing * u; }
       g.textAlign = ta;
     };
+    if (L.depth) { g.save(); g.shadowColor = 'transparent'; g.fillStyle = L.dc || '#000000'; for (let d = L.depth; d > 0; d--) { g.save(); g.translate(d * u * .9, d * u * .9); put((s, a, b) => g.fillText(s, a, b)); g.restore(); } g.restore(); }
     if (L.stroke) { g.lineJoin = 'round'; g.strokeStyle = L.sc || '#000'; g.lineWidth = L.stroke * u * 2; put((s, a, b) => g.strokeText(s, a, b)); }
     if (L.outline) { g.save(); g.shadowColor = 'transparent'; g.lineJoin = 'round'; g.strokeStyle = L.c1; g.lineWidth = 3 * u; put((s, a, b) => g.strokeText(s, a, b)); g.restore(); }
     else { g.fillStyle = fillFor(g, L, y, lh); put((s, a, b) => g.fillText(s, a, b)); }
@@ -419,7 +483,7 @@ function drawSil(g, L, u) {
 }
 
 // ---------- shapes ----------
-const SHAPES = { panel: 'לוח', round: 'לוח מעוגל', ribbon: 'סרט', circle: 'עיגול', line: 'קו', slash: 'פס אלכסוני', frame: 'מסגרת' };
+const SHAPES = { panel: 'לוח', round: 'לוח מעוגל', ribbon: 'סרט', circle: 'עיגול', line: 'קו', slash: 'פס אלכסוני', frame: 'מסגרת', bars: 'פסים מקבילים', box: 'תיבה עם מסגרת' };
 function drawShape(g, L, u) {
   const w = L.w * u, h = L.h * u;
   const fill = L.c2 && L.c2 !== L.c1 ? (() => { const gr = g.createLinearGradient(-w / 2, 0, w / 2, 0); gr.addColorStop(0, L.c1); gr.addColorStop(1, L.c2); return gr; })() : L.c1;
@@ -431,6 +495,8 @@ function drawShape(g, L, u) {
   if (L.kind === 'ribbon') { const k = h * .45; g.moveTo(-w / 2, -h / 2); g.lineTo(w / 2, -h / 2); g.lineTo(w / 2 - k, 0); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.lineTo(-w / 2 + k, 0); g.closePath(); }
   if (L.kind === 'slash') { const k = h * .6; g.moveTo(-w / 2 + k, -h / 2); g.lineTo(w / 2, -h / 2); g.lineTo(w / 2 - k, h / 2); g.lineTo(-w / 2, h / 2); g.closePath(); }
   if (L.kind === 'line') { g.rect(-w / 2, -h / 2, w, h); }
+  if (L.kind === 'bars') { const n = 5, bw = w / (n * 2 - 1); for (let i = 0; i < n; i++) g.rect(-w / 2 + i * bw * 2, -h / 2, bw, h); }
+  if (L.kind === 'box') { g.fillStyle = L.c1; g.roundRect(-w / 2, -h / 2, w, h, 10 * u); g.fill(); g.lineWidth = (L.bw || 4) * u; g.strokeStyle = L.c2 || L.c1; g.stroke(); return { w, h }; }
   if (L.kind === 'frame') { g.rect(-w / 2, -h / 2, w, h); g.lineWidth = (L.bw || 8) * u; g.stroke(); return { w, h }; }
   g.fill();
   return { w, h };
@@ -473,11 +539,20 @@ function drawImage(g, L, u) {
     if (L.frame === 'circle') g.ellipse(0, 0, w / 2, h / 2, 0, 0, TAU); else g.roundRect(-w / 2, -h / 2, w, h, w * .08);
     g.clip();
   }
+  let src = img;
+  if (L.fade) {
+    // Fades the bottom of the picture into the background
+    const k = Math.min(1, 1200 / Math.max(iw, ih)), c = document.createElement('canvas'); c.width = Math.round(iw * k); c.height = Math.round(ih * k);
+    const cg = c.getContext('2d'); cg.drawImage(img, 0, 0, c.width, c.height); cg.globalCompositeOperation = 'destination-out';
+    const fg = cg.createLinearGradient(0, c.height * (1 - L.fade), 0, c.height); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(1, 'rgba(0,0,0,1)');
+    cg.fillStyle = fg; cg.fillRect(0, 0, c.width, c.height); src = c;
+  }
+  if (L.shadow) { g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 40 * u; g.shadowOffsetX = L.shadow * u; g.shadowOffsetY = L.shadow * u * .6; g.drawImage(src, -w / 2, -h / 2, w, h); g.restore(); }
   if (L.glow) { g.shadowColor = L.glow; g.shadowBlur = 50 * u; }
-  g.drawImage(img, -w / 2, -h / 2, w, h);
+  g.drawImage(src, -w / 2, -h / 2, w, h);
   if (L.glow && !L.frame) {
     // A second pass makes the outline glow stronger on cut out players
-    g.globalAlpha = .6; g.drawImage(img, -w / 2, -h / 2, w, h);
+    g.globalAlpha = .6; g.drawImage(src, -w / 2, -h / 2, w, h);
   }
   g.restore();
   if (L.duo) { // Colour wash in the team colour

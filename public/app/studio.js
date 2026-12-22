@@ -46,82 +46,245 @@ const when = () => {
 };
 const initials = (t) => { const w = t.trim().split(/\s+/); return (w.length > 1 ? w.map((x) => x[0]).join('') : t.slice(0, 3)).slice(0, 3); };
 
-// ---------- templates ----------
-// Each one builds its layers for the chosen size. a = height / width
-const TPL = {
-  matchday: ['MATCH DAY', (a) => {
-    const wide = a < 1, tall = a > 1.5;
-    return [
-      make.bg({ kind: 'stadium', c1: '#3b1478', c2: '#c9a2ff' }),
-      make.fx({ kind: 'beams', c1: '#c9a2ff', amt: .9 }),
-      make.fx({ kind: 'smoke', c1: '#7c3aed', amt: .8 }),
-      make.text({ text: tall ? 'MATCH\nDAY' : 'MATCH DAY', font: 'anton', size: tall ? 230 : wide ? 190 : 170, fill: 'chrome', lh: .92, x: wide ? .3 : .5, y: tall ? .2 : wide ? .32 : .17, glowC: '#7c3aed', glowB: 40, anim: 'zoom' }),
-      make.text({ text: 'PRO CLUBS · 11V11', font: 'oswald', size: 44, c1: BRAND.gold, spacing: 10, x: wide ? .3 : .5, y: tall ? .335 : wide ? .55 : .3, anim: 'fade' }),
-      make.image({ img: 'logo', x: wide ? .6 : .27, y: tall ? .52 : wide ? .48 : .55, s: tall ? .6 : wide ? .55 : .5, glowC: '#7c3aed', glowB: 50, anim: 'left' }),
-      make.text({ text: 'VS', font: 'anton', size: 130, fill: 'gold', x: wide ? .75 : .5, y: tall ? .53 : wide ? .48 : .55, glowC: '#000000', glowB: 30, anim: 'zoom' }),
-      make.badge({ text: initials(opp()), x: wide ? .9 : .73, y: tall ? .52 : wide ? .48 : .55, s: tall ? .62 : wide ? .55 : .5, anim: 'right' }),
-      make.text({ text: 'NIGHTMARECAMP', font: 'oswald', size: 40, x: wide ? .6 : .27, y: tall ? .63 : wide ? .78 : .75, anim: 'up' }),
-      make.text({ text: opp(), font: 'rubik', size: 46, x: wide ? .9 : .73, y: tall ? .63 : wide ? .78 : .75, upper: true, anim: 'up' }),
-      make.shape({ kind: 'ribbon', w: wide ? 760 : 820, h: 120, c1: BRAND.gold, x: wide ? .3 : .5, y: tall ? .8 : wide ? .74 : .88 }),
-      make.text({ text: when(), font: 'rubik', size: 64, c1: '#1a0b33', x: wide ? .3 : .5, y: tall ? .8 : wide ? .74 : .88 }),
-      make.fx({ kind: 'particles', c1: '#e9d5ff', amt: .7 }),
-      make.fx({ kind: 'grain', amt: .8 }),
-      make.fx({ kind: 'vignette', amt: .8 }),
-    ];
-  }],
-  motm: ['MAN OF THE MATCH', (a) => {
-    const wide = a < 1, tall = a > 1.5;
-    const star = Object.values(lineup(formKey())).find(Boolean) || 'שם השחקן';
-    return [
-      make.bg({ kind: 'rays', c1: '#2a0f55', c2: BRAND.gold }),
-      make.fx({ kind: 'glow', c1: '#7c3aed', amt: 1 }),
-      make.text({ text: tall ? 'MAN OF\nTHE MATCH' : 'MAN OF THE MATCH', font: 'anton', size: tall ? 170 : wide ? 130 : 120, fill: 'gold', lh: .95, x: wide ? .3 : .5, y: tall ? .14 : wide ? .3 : .1, glowC: '#000000', glowB: 40, anim: 'zoom' }),
-      make.shirt({ name: /[a-z]/i.test(star) ? star : 'NIGHTMARE', num: '10', c1: '#1a0b33', c2: '#3b1478', c3: BRAND.gold, tc: BRAND.gold, x: wide ? .72 : .5, y: tall ? .5 : wide ? .6 : .52, s: tall ? 1.3 : wide ? 1.05 : .9, rot: -4, glowC: BRAND.gold, glowB: 60 }),
-      make.fx({ kind: 'flare', c1: BRAND.gold, x: wide ? .86 : .78, y: tall ? .32 : wide ? .28 : .3, s: .7, amt: .8, locked: false }),
-      make.shape({ kind: 'slash', w: wide ? 820 : 900, h: 150, c1: '#120a24', c2: '#3b1478', x: wide ? .3 : .5, y: tall ? .82 : wide ? .55 : .83, op: .92 }),
-      make.text({ text: star, font: 'rubik', size: 96, x: wide ? .3 : .5, y: tall ? .82 : wide ? .55 : .83, upper: true, glowC: '#7c3aed', glowB: 30 }),
-      make.shape({ kind: 'circle', w: 190, h: 190, c1: BRAND.gold, x: wide ? .53 : .82, y: tall ? .72 : wide ? .3 : .68, anim: 'zoom' }),
-      make.text({ text: '9.5', font: 'anton', size: 90, c1: '#1a0b33', x: wide ? .53 : .82, y: tall ? .72 : wide ? .3 : .68, anim: 'zoom' }),
-      make.text({ text: '2 גולים · בישול', font: 'rubikm', size: 52, c1: BRAND.lav, x: wide ? .3 : .5, y: tall ? .89 : wide ? .7 : .93 }),
-      make.image({ img: 'logo', x: wide ? .08 : .12, y: wide ? .12 : tall ? .06 : .08, s: .22, anim: 'fade' }),
-      make.fx({ kind: 'particles', c1: BRAND.gold, amt: .8 }),
-      make.fx({ kind: 'grain', amt: .7 }),
-      make.fx({ kind: 'vignette', amt: .7 }),
-    ];
-  }],
-  lineup: ['LINEUP', (a) => {
-    const wide = a < 1, tall = a > 1.5, sq = a === 1, f = formKey();
-    return [
-      make.bg({ kind: 'grid', c1: '#2a0f55', c2: '#c9a2ff' }),
-      make.fx({ kind: 'beams', c1: '#a78bfa', amt: .5 }),
-      make.text({ text: 'STARTING XI', font: 'anton', size: tall ? 150 : wide ? 150 : sq ? 96 : 110, fill: 'chrome', x: wide ? .22 : .5, y: tall ? .09 : wide ? .3 : .07, glowC: '#7c3aed', glowB: 30, anim: 'zoom' }),
-      make.text({ text: `${f} · נגד ${opp()}`, font: 'rubik', size: wide ? 56 : sq ? 42 : 50, c1: BRAND.gold, x: wide ? .22 : .5, y: tall ? .155 : wide ? .45 : sq ? .125 : .135, anim: 'fade' }),
-      make.formation({ form: f, names: lineup(f), wide, x: wide ? .66 : .5, y: tall ? .58 : wide ? .5 : sq ? .585 : .57, s: tall ? 1.05 : wide ? .62 : sq ? .66 : .87 }),
-      make.image({ img: 'logo', x: wide ? .22 : .88, y: wide ? .72 : tall ? .06 : .07, s: wide ? .45 : .18, anim: 'fade' }),
-      make.text({ text: when(), font: 'rubikm', size: 44, c1: '#e9d5ff', x: wide ? .22 : .5, y: tall ? .965 : wide ? .9 : .975, anim: 'fade' }),
-      make.fx({ kind: 'grain', amt: .6 }),
-      make.fx({ kind: 'vignette', amt: .6 }),
-    ];
-  }],
-  result: ['FULL TIME', (a) => {
-    const wide = a < 1, tall = a > 1.5;
-    return [
-      make.bg({ kind: 'lightning', c1: '#2a0f55', c2: '#c4b5fd' }),
-      make.fx({ kind: 'confetti', c1: BRAND.gold, c2: '#a78bfa', amt: .6 }),
-      make.text({ text: 'FULL TIME', font: 'anton', size: tall ? 200 : 160, fill: 'chrome', x: .5, y: tall ? .16 : wide ? .17 : .14, glowC: '#7c3aed', glowB: 40, anim: 'zoom' }),
-      make.image({ img: 'logo', x: wide ? .2 : .17, y: tall ? .45 : .48, s: tall ? .42 : .4, anim: 'left' }),
-      make.badge({ text: initials(opp()), x: wide ? .8 : .83, y: tall ? .45 : .48, s: tall ? .42 : .4, anim: 'right' }),
-      make.text({ text: '3 : 1', font: 'anton', size: tall ? 200 : 190, fill: 'gold', x: .5, y: tall ? .45 : .48, glowC: '#000000', glowB: 40, anim: 'zoom' }),
-      make.text({ text: 'NIGHTMARECAMP', font: 'oswald', size: 34, x: wide ? .2 : .17, y: tall ? .55 : .69, anim: 'up' }),
-      make.text({ text: opp(), font: 'rubik', size: 40, upper: true, x: wide ? .8 : .83, y: tall ? .55 : .69, anim: 'up' }),
-      make.shape({ kind: 'round', w: 860, h: 230, c1: '#120a24', op: .75, x: .5, y: tall ? .76 : .86, anim: 'fade' }),
-      make.text({ text: '⚽ שם 12׳  ⚽ שם 54׳\n⚽ שם 88׳', font: 'rubikm', size: 50, lh: 1.25, x: .5, y: tall ? .76 : .86 }),
-      make.fx({ kind: 'grain', amt: .7 }),
-      make.fx({ kind: 'vignette', amt: .7 }),
-    ];
-  }],
-  blank: ['ריק', () => [make.bg({ kind: 'smoke', c1: '#2a0f55', c2: '#7c3aed' }), make.fx({ kind: 'grain', amt: .6 })]],
+// ---------- quick design: details + style + colours -> a finished design ----------
+// The manager fills in only what changes. Each style lays the same details out in its own way.
+const THEMES = {
+  night: { n: 'נייטמר', p: '#2a0f55', s: '#7c3aed', a: '#fbbf24', ink: '#ffffff' },
+  villa: { n: 'בורדו ותכלת', p: '#6b1d3a', s: '#9fd0f0', a: '#ffffff', ink: '#ffffff' },
+  cream: { n: 'קרם ובורדו', p: '#efe8dc', s: '#6e1a26', a: '#b8924a', ink: '#6e1a26', light: true },
+  red: { n: 'אדום', p: '#b3122e', s: '#ffffff', a: '#ffd166', ink: '#ffffff' },
+  gold: { n: 'שחור וזהב', p: '#120d05', s: '#d4a73c', a: '#ffe08a', ink: '#ffffff' },
+  green: { n: 'ירוק', p: '#0b3d2a', s: '#4ade80', a: '#ffffff', ink: '#ffffff' },
+  blue: { n: 'כחול', p: '#0b1f4d', s: '#38bdf8', a: '#ffffff', ink: '#ffffff' },
+  mono: { n: 'שחור לבן', p: '#0a0a0a', s: '#ffffff', a: '#a3a3a3', ink: '#ffffff' },
 };
+const KINDS = { matchday: 'יום משחק', result: 'תוצאה', motm: 'שחקן המשחק', lineup: 'הרכב', fixtures: 'כמה משחקים' };
+const TITLES = { matchday: ['MATCH', 'DAY'], result: ['FULL', 'TIME'], motm: ['MAN OF', 'THE MATCH'], lineup: ['STARTING', 'XI'], fixtures: ['MATCH', 'DAY'] };
+const C = { kind: 'matchday', opp: '', oppLogo: '', comp: 'IPL', date: '', time: '', venue: '', sa: '3', sb: '1', scorers: '', player: '', pname: '', pnum: '10', rating: '9.5', stats: '2 גולים · בישול', fixtures: [] };
+let theme = 'night', style = 'brush';
+const T = () => THEMES[theme];
+const isHe = (t) => /[\u0590-\u05FF]/.test(t);
+
+// English poster date: SAT 15 JAN
+function posterDate() {
+  const m = match(); if (!m.date) return '';
+  const d = new Date(m.date + 'T12:00');
+  return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '').toUpperCase();
+}
+function fillFromBoard() {
+  C.opp = match().opp || ''; C.date = posterDate(); C.time = match().time || '';
+  const st = Object.values(lineup(formKey())).find(Boolean); if (st && !C.pname) C.pname = st;
+  const lg = assets.find((x) => x.kind === 'logo' && x.name.trim() === C.opp.trim()); if (lg) C.oppLogo = lg.img;
+}
+
+// Sizes in design units (1080 = the short side). Pictures are fitted by their real shape
+const U = () => Math.min(dims()[0], dims()[1]) / 1080;
+function imgSize(id) { const im = Art.IMG[id]; return Art.ready(im) ? [im.naturalWidth || im.width, im.naturalHeight || im.height] : [1, 1]; }
+// Scale for a picture so it fits in a box of w x h design units
+function fitImg(id, w, h) { const [iw, ih] = imgSize(id); return Math.min(w / 600, h / (600 * ih / iw)); }
+const logoL = (o) => make.image({ img: 'logo', ...o });
+// The opponent: their logo if we have it, otherwise a badge with their initials
+function oppMark(box, o) {
+  if (C.oppLogo && Art.IMG[C.oppLogo]) return make.image({ img: C.oppLogo, s: fitImg(C.oppLogo, box, box), ...o });
+  return make.badge({ text: initials(C.opp || 'יריבה'), c1: '#1f2937', c2: '#f3f4f6', s: box / 500, ...o });
+}
+// Our player: the photo if there is one, otherwise our shirt with his name and number
+function playerL(x, y, h, o = {}) {
+  const t = T();
+  if (C.player && Art.IMG[C.player]) {
+    const [iw, ih] = imgSize(C.player), s = h / (600 * ih / iw);
+    // Anchored at the feet: y is the bottom of the picture
+    return make.image({ img: C.player, x, y: y - (h / 2) * U() / dims()[1], s, shadow: 26, anim: 'zoom', ...o });
+  }
+  return make.shirt({ name: C.pname && !isHe(C.pname) ? C.pname : 'NIGHTMARE', num: C.pnum || '10', c1: t.light ? t.s : t.p, c2: t.light ? t.s : t.s, c3: t.a, tc: t.light ? '#ffffff' : t.a, pattern: 'plain', x: x + (x < .5 ? .06 : x > .5 ? -.06 : 0), y: y - (h * .42) * U() / dims()[1], s: Math.min(h * .5 / 640, 1.45), rot: -3, anim: 'zoom', ...o });
+}
+// Text helper; Hebrew text gets a Hebrew font of the same feeling
+const tx = (text, font, size, c1, o = {}) => make.text({ text, font: isHe(text) && ['anton', 'bebas', 'oswald', 'marker', 'serif', 'playfair'].includes(font) ? ({ marker: 'amatic', serif: 'suez', playfair: 'suez' }[font] || 'secular') : font, size, c1, ...o });
+
+// Info blocks, placed around (x, y) in fractions of the picture; w is the width in design units
+function infoBlock(x, y, w, look) {
+  const t = T(), ink = look.ink ?? t.ink, acc = look.acc ?? t.a, out = [], H = dims()[1], u = U();
+  const fy = (d) => y + d * u / H; // d design units below the block's top
+  const fx = (d) => x + d * u / dims()[0];
+  const big = look.big || 'oswald', small = look.small || 'oswald';
+  if (C.kind === 'matchday' || C.kind === 'result') {
+    const lb = Math.min(240, w * .36);
+    const res = C.kind === 'result';
+    out.push(logoL({ x: fx(-w * .3), y: fy(lb / 2), s: lb / 600 * 1.05, anim: 'left' }));
+    out.push(oppMark(lb, { x: fx(w * .3), y: fy(lb / 2), anim: 'right' }));
+    out.push(res ? tx(`${C.sa} : ${C.sb}`, 'anton', lb * .72, acc, { x, y: fy(lb / 2), fill: look.metal ? 'gold' : 'solid', anim: 'zoom' }) : tx(look.vs || 'V', look.vsFont || big, lb * .34, acc, { x, y: fy(lb / 2), anim: 'zoom' }));
+    let yy = lb + 60;
+    if (res && C.scorers) { out.push(tx(C.scorers, 'rubikm', 40, ink, { x, y: fy(yy + 30), lh: 1.3 })); yy += 70 + 46 * C.scorers.split('\n').length; }
+    else if (!res) {
+      const line = [C.date, C.time].filter(Boolean).join('  /  ');
+      if (line) { out.push(tx(line, big, look.dateSize || 62, ink, { x, y: fy(yy), anim: 'up' })); yy += 70; }
+    }
+    if (C.venue) { out.push(tx(C.venue.toUpperCase(), small, 34, look.muted ?? ink, { x, y: fy(yy), spacing: isHe(C.venue) ? 0 : 8, op: .85, anim: 'up' })); yy += 50; }
+    if (C.comp) out.push(tx(C.comp, small, 32, acc, { x, y: fy(yy + 10), spacing: isHe(C.comp) ? 0 : 6, anim: 'up' }));
+  }
+  if (C.kind === 'motm') {
+    out.push(tx(C.pname || 'שם השחקן', isHe(C.pname || 'ש') ? 'secular' : big, 92, ink, { x, y: fy(50), upper: true, anim: 'up' }));
+    out.push(make.shape({ kind: 'circle', w: 170, h: 170, c1: acc, x: fx(-w * .28), y: fy(190), anim: 'zoom' }));
+    out.push(tx(C.rating, 'anton', 82, t.light ? '#ffffff' : t.p, { x: fx(-w * .28), y: fy(190), anim: 'zoom' }));
+    out.push(tx(C.stats, 'rubikm', 46, ink, { x: fx(w * .12), y: fy(190), anim: 'up' }));
+    if (C.opp) out.push(tx(`NIGHTMARECAMP ${C.sa}-${C.sb} ${C.opp}`, small, 32, look.muted ?? ink, { x, y: fy(300), op: .8, anim: 'up' }));
+  }
+  if (C.kind === 'fixtures') {
+    const rows = C.fixtures.length ? C.fixtures : [{ comp: C.comp || 'IPL', time: C.time || '21:00', opp: C.opp, logo: C.oppLogo }];
+    rows.slice(0, 4).forEach((r, i) => {
+      const ry = i * 190 + 80;
+      out.push(tx(r.comp || '', small, 40, ink, { x: fx(-w * .22), y: fy(ry - 32), anim: 'left' }));
+      out.push(tx(r.time || '', big, 80, ink, { x: fx(-w * .22), y: fy(ry + 28), anim: 'left' }));
+      out.push(make.shape({ kind: 'line', w: 6, h: 150, c1: ink, x: fx(w * .06), y: fy(ry), anim: 'fade' }));
+      const o = { x: fx(w * .3), y: fy(ry), anim: 'right' };
+      out.push(r.logo && Art.IMG[r.logo] ? make.image({ img: r.logo, s: fitImg(r.logo, 150, 150), ...o }) : make.badge({ text: initials(r.opp || '?'), c1: '#1f2937', c2: '#f3f4f6', s: 150 / 500, ...o }));
+    });
+  }
+  return out;
+}
+
+const STYLES = {
+  // Big brush title, diagonal stripes, player on the side (like Premier League clubs)
+  brush: ['מכחול ופסים', (a) => {
+    const t = T(), wide = a < 1, tall = a > 1.5, light = t.light, bgc = light ? t.s : t.p, acc = light ? t.p : t.s;
+    const [w1, w2] = TITLES[C.kind], title = C.kind === 'motm' ? 'MOTM' : C.kind === 'lineup' ? 'LINEUP' : C.kind === 'result' ? 'FULLTIME' : 'MATCHDAY';
+    const L = [make.bg({ kind: 'stripes', c1: bgc, c2: acc })];
+    if (C.kind === 'lineup') {
+      const f = formKey();
+      L.push(tx(title, 'marker', wide ? 220 : tall ? 210 : 200, acc, { x: wide ? .28 : .5, y: wide ? .2 : .09, rot: -5, anim: 'left' }));
+      L.push(make.formation({ form: f, names: lineup(f), wide, x: wide ? .64 : .5, y: wide ? .55 : .57, s: wide ? .6 : tall ? 1.02 : a === 1 ? .68 : .85, c1: acc, c2: '#ffffff', tc: bgc, pitch: true, pc: '#000000' }));
+      L.push(logoL({ x: wide ? .12 : .88, y: wide ? .8 : .93, s: .22 }));
+      return [...L, make.fx({ kind: 'grain', amt: .6 })];
+    }
+    void w1; void w2;
+    L.push(tx(title, 'marker', wide ? 190 : title.length > 8 ? 150 : 175, acc, { x: wide ? .68 : .5, y: wide ? .13 : tall ? .075 : .09, rot: -4, op: .97, anim: 'left' }));
+    L.push(playerL(wide ? .27 : .32, 1.02, wide ? 960 : tall ? 1400 : a === 1 ? 860 : 1080, { glowC: '', glowB: 0 }));
+    L.push(...infoBlock(wide ? .72 : .74, wide ? .32 : tall ? .3 : .26, wide ? 760 : 560, { big: 'oswald', vs: C.kind === 'matchday' ? 'v' : 'VS', ink: light ? t.p : '#ffffff', acc: light ? t.p : '#ffffff' }));
+    L.push(make.shape({ kind: 'bars', w: 120, h: 90, c1: acc, x: .93, y: wide ? .1 : .2, rot: -30, op: .8, anim: 'fade' }));
+    return [...L, make.fx({ kind: 'grain', amt: .5 })];
+  }],
+  // Elegant poster on paper, two colour serif title, list of matches (like top Pro Clubs teams)
+  paper: ['פוסטר נייר', (a) => {
+    const t = T(), wide = a < 1, tall = a > 1.5;
+    const paperC = t.light ? t.p : '#ede7dd', main = t.light ? t.s : t.p === '#0a0a0a' ? '#111111' : t.p, acc = t.light ? t.a : t.s;
+    const ink = mixC(main, '#000000', .2);
+    const [w1, w2] = TITLES[C.kind];
+    const L = [make.bg({ kind: 'marble', c1: paperC, c2: '#9d9384' })];
+    const lx = wide ? .28 : .35;
+    L.push(logoL({ x: lx, y: wide ? .14 : .1, s: .3, anim: 'zoom' }));
+    L.push(tx(w1, 'playfair', wide ? 170 : tall ? 150 : 150, main, { x: lx, y: wide ? .33 : tall ? .22 : .25, anim: 'left' }));
+    L.push(tx(w2, 'playfair', wide ? 170 : tall ? 150 : 150, acc, { x: lx, y: wide ? .5 : tall ? .3 : .37, anim: 'left' }));
+    if (C.date) L.push(tx(C.date, 'oswald', 34, ink, { x: .88, y: .04, anim: 'fade' }));
+    if (C.kind === 'lineup') { const f = formKey(); L.push(make.formation({ form: f, names: lineup(f), wide: false, x: wide ? .72 : .68, y: .58, s: wide ? .68 : tall ? .78 : .62, c1: main, c2: acc, tc: '#ffffff', nc: '#ffffff', pitch: true, pc: main })); }
+    else {
+      L.push(playerL(wide ? .74 : .72, 1.0, wide ? 1020 : tall ? 1450 : a === 1 ? 880 : 1120, { shadow: 30 }));
+      L.push(...infoBlock(lx, wide ? .62 : tall ? .42 : .5, wide ? 640 : 560, { big: 'oswald', small: 'oswald', ink, acc: main, vs: 'VS', vsFont: 'serif', muted: ink }));
+    }
+    return [...L, make.fx({ kind: 'vignette', amt: .35 })];
+  }],
+  // Black and gold awards night with a metallic title (like esports leagues)
+  gold: ['זהב ונצנצים', (a) => {
+    const t = T(), wide = a < 1, tall = a > 1.5;
+    const gold = t.a !== '#ffffff' ? t.a : t.s !== '#ffffff' ? t.s : '#d4a73c';
+    const [w1, w2] = TITLES[C.kind];
+    const L = [make.bg({ kind: 'glitter', c1: '#0b0905', c2: gold }), make.fx({ kind: 'beams', c1: gold, amt: .45 })];
+    if (C.kind === 'lineup') {
+      const f = formKey(); L.push(make.formation({ form: f, names: lineup(f), wide, x: wide ? .65 : .5, y: wide ? .55 : .6, s: wide ? .6 : tall ? 1 : a === 1 ? .64 : .82, c1: '#1a1408', c2: gold, tc: gold, pitch: true, pc: '#000000' }));
+    } else L.push(playerL(wide ? .5 : .5, wide ? .86 : tall ? .78 : .74, wide ? 860 : tall ? 1250 : a === 1 ? 720 : 930, { glowC: gold, glowB: 30 }));
+    const ty = C.kind === 'lineup' ? (wide ? .2 : .1) : wide ? .66 : tall ? .62 : .63;
+    L.push(tx(C.kind === 'lineup' || wide ? `${w1} ${w2}` : w1, 'anton', wide ? 150 : 150, '#ffffff', { x: wide && C.kind === 'lineup' ? .25 : .5, y: ty - (wide || C.kind === 'lineup' ? 0 : .06), fill: 'chrome', skew: .12, glowC: '#000000', glowB: 30, anim: 'zoom' }));
+    if (!(C.kind === 'lineup' || wide)) L.push(tx(w2, 'anton', 210, gold, { x: .5, y: ty + .05, fill: 'gold', skew: .12, glowC: '#000000', glowB: 30, anim: 'zoom' }));
+    if (C.kind !== 'lineup') {
+      const by = wide ? .9 : tall ? .86 : .9, bw = wide ? 1500 : 980;
+      L.push(make.shape({ kind: 'box', w: bw, h: wide ? 220 : 260, c1: '#0a0805', c2: gold, bw: 4, x: .5, y: by, op: .92, anim: 'up' }));
+      const sub = { ...C };
+      L.push(...infoBlockGold(by, bw, gold, sub));
+    }
+    return [...L, make.fx({ kind: 'particles', c1: gold, amt: .6 }), make.fx({ kind: 'vignette', amt: .6 })];
+  }],
+  // Cream poster with a woven border and a hand-drawn title (like cup tournaments)
+  frame: ['מסגרת וכתב יד', (a) => {
+    const t = T(), wide = a < 1, tall = a > 1.5;
+    const cream = t.light ? t.p : '#f1ebe0', main = t.light ? t.s : (t.p === '#0a0a0a' ? '#222222' : t.p), acc = t.light ? t.a : t.s;
+    const L = [make.bg({ kind: 'ornament', c1: cream, c2: main })];
+    const ttl = { matchday: 'Match Day', result: 'Full Time', motm: 'Man of the Match', lineup: 'Line Up', fixtures: 'Match Day' }[C.kind];
+    const lx = wide ? .3 : .5;
+    L.push(logoL({ x: lx, y: wide ? .15 : .1, s: .2, anim: 'zoom' }));
+    L.push(tx(ttl, 'marker', wide ? 140 : C.kind === 'motm' ? 110 : 150, main, { x: lx, y: wide ? .32 : tall ? .2 : .23, rot: -3, depth: 6, dc: mixC(main, '#000000', .45), anim: 'zoom' }));
+    if (C.comp) L.push(tx(C.comp, 'serif', 52, acc === '#ffffff' ? main : acc, { x: wide ? lx : .3, y: wide ? .45 : tall ? .29 : .34, anim: 'fade' }));
+    if (C.kind === 'lineup') { const f = formKey(); L.push(make.formation({ form: f, names: lineup(f), wide: false, x: wide ? .72 : .5, y: wide ? .55 : .62, s: wide ? .66 : tall ? .9 : a === 1 ? .5 : .62, c1: main, c2: acc, tc: '#ffffff', pitch: true, pc: main })); }
+    else {
+      L.push(playerL(wide ? .76 : .7, .965, wide ? 940 : tall ? 1250 : a === 1 ? 650 : 860, { shadow: 24 }));
+      L.push(...infoBlock(wide ? lx : .3, wide ? .55 : tall ? .36 : .42, wide ? 620 : 470, { big: 'oswald', vs: 'X', vsFont: 'serif', ink: mixC(main, '#000000', .25), acc: main, muted: mixC(main, '#000000', .25) }));
+    }
+    return [...L];
+  }],
+  // Solid club colour, giant faded crest, stacked outline title (like English clubs)
+  bold: ['צבע אחד וכותרת ענקית', (a) => {
+    const t = T(), wide = a < 1, tall = a > 1.5;
+    const bgc = t.light ? t.s : t.p, ink = '#ffffff';
+    const [w1, w2] = TITLES[C.kind];
+    const L = [make.bg({ kind: 'solid', c1: bgc }), make.fx({ kind: 'glow', c1: mixC(bgc, '#ffffff', .25), amt: .8 })];
+    L.push(logoL({ x: wide ? .78 : .78, y: .5, s: 2.2, op: .09, rot: -12, anim: 'none', locked: true, blend: 'luminosity' }));
+    if (C.date) { L.push(make.shape({ kind: 'panel', w: 420, h: 84, c1: '#111111', x: .5, y: .03 * (wide ? 1.2 : 1) })); L.push(tx(C.date, 'oswald', 46, ink, { x: .5, y: .03 * (wide ? 1.2 : 1) })); }
+    const lx = wide ? .3 : .3;
+    L.push(tx(w1, 'anton', wide ? 210 : tall ? 220 : 200, ink, { x: lx, y: wide ? .3 : tall ? .2 : .22, anim: 'left' }));
+    L.push(tx(w2, 'anton', wide ? 210 : tall ? 220 : 200, ink, { x: lx, y: wide ? .49 : tall ? .31 : .38, outline: true, anim: 'left' }));
+    if (C.kind === 'lineup') { const f = formKey(); L.push(make.formation({ form: f, names: lineup(f), wide: false, x: wide ? .72 : .7, y: .6, s: wide ? .68 : tall ? .82 : a === 1 ? .55 : .66, c1: '#ffffff', c2: bgc, tc: bgc, pitch: false })); }
+    else {
+      L.push(playerL(wide ? .74 : .72, 1.0, wide ? 1000 : tall ? 1500 : a === 1 ? 900 : 1150, { shadow: 0, fade: .18 }));
+      L.push(...infoBlock(lx, wide ? .62 : tall ? .42 : .55, wide ? 620 : 520, { big: 'oswald', ink, acc: ink, vs: 'V' }));
+    }
+    return [...L, make.fx({ kind: 'grain', amt: .5 })];
+  }],
+  // Our own look: stadium at night, purple and gold
+  night: ['נייטמר באצטדיון', (a) => {
+    const t = T(), wide = a < 1, tall = a > 1.5;
+    const [w1, w2] = TITLES[C.kind];
+    const L = [make.bg({ kind: 'stadium', c1: t.light ? t.s : t.p, c2: mixC(t.light ? t.s : t.s, '#ffffff', .4) }), make.fx({ kind: 'beams', c1: mixC(t.s, '#ffffff', .4), amt: .9 }), make.fx({ kind: 'smoke', c1: t.s, amt: .7 })];
+    L.push(tx(tall ? `${w1}\n${w2}` : `${w1} ${w2}`, 'anton', tall ? 180 : wide ? 170 : 130, '#ffffff', { fill: 'chrome', lh: .92, x: wide ? .3 : .5, y: tall ? .11 : wide ? .2 : .08, glowC: t.s, glowB: 40, anim: 'zoom' }));
+    if (C.kind === 'lineup') { const f = formKey(); L.push(make.formation({ form: f, names: lineup(f), wide, x: wide ? .66 : .5, y: wide ? .55 : .6, s: wide ? .6 : tall ? 1 : a === 1 ? .64 : .82, c1: t.s, c2: t.a, pitch: true })); }
+    else {
+      L.push(playerL(wide ? .74 : .5, wide ? 1.0 : tall ? .72 : .66, wide ? 1000 : tall ? 900 : a === 1 ? 520 : 680, { glowC: t.s, glowB: 50 }));
+      L.push(...infoBlock(wide ? .3 : .5, wide ? .38 : tall ? .7 : .68, wide ? 720 : 700, { big: 'oswald', acc: t.a, vs: 'VS', vsFont: 'anton', metal: true }));
+    }
+    return [...L, make.fx({ kind: 'particles', c1: '#e9d5ff', amt: .6 }), make.fx({ kind: 'grain', amt: .7 }), make.fx({ kind: 'vignette', amt: .7 })];
+  }],
+};
+const mixC = (a, b, t) => Art.mix(a, b, t);
+// The gold style puts the match details in a framed bar at the bottom
+function infoBlockGold(by, bw, gold) {
+  const H = dims()[1], W = dims()[0], u = U(), out = [], X = (d) => .5 + d * u / W, Y = (d) => by + d * u / H;
+  if (C.kind === 'motm') {
+    out.push(tx(C.pname || 'שם השחקן', isHe(C.pname || 'ש') ? 'secular' : 'oswald', 80, '#ffffff', { x: X(-bw * .18), y: Y(-20), upper: true }));
+    out.push(tx(C.stats, 'rubikm', 40, gold, { x: X(-bw * .18), y: Y(50) }));
+    out.push(make.shape({ kind: 'box', w: 190, h: 150, c1: '#000000', c2: gold, bw: 3, x: X(bw * .32), y: by }));
+    out.push(tx(C.rating, 'anton', 96, gold, { x: X(bw * .32), y: by, fill: 'gold' }));
+    return out;
+  }
+  if (C.kind === 'fixtures') {
+    const rows = (C.fixtures.length ? C.fixtures : [{ comp: C.comp, time: C.time, opp: C.opp, logo: C.oppLogo }]).slice(0, 3), cw = bw / rows.length;
+    rows.forEach((r, i) => { const cx = -bw / 2 + cw * (i + .5); out.push(tx(r.time || '', 'anton', 64, '#ffffff', { x: X(cx), y: Y(-30) })); out.push(tx(r.opp || '', isHe(r.opp || '') ? 'secular' : 'oswald', 36, gold, { x: X(cx), y: Y(40), upper: true })); });
+    return out;
+  }
+  // Three columns: us, the time or score in a framed box, them; names under the logos
+  const lb = 140, side = bw * .33;
+  out.push(logoL({ x: X(-side), y: Y(-28), s: lb / 600 * 1.1 }));
+  out.push(oppMark(lb, { x: X(side), y: Y(-28) }));
+  out.push(tx('NIGHTMARECAMP', 'oswald', 28, '#ffffff', { x: X(-side), y: Y(78) }));
+  out.push(tx(C.opp || 'OPPONENT', isHe(C.opp || '') ? 'secular' : 'oswald', 30, '#ffffff', { x: X(side), y: Y(78), upper: true }));
+  out.push(make.shape({ kind: 'box', w: 280, h: 130, c1: '#000000', c2: gold, bw: 3, x: .5, y: Y(-22) }));
+  out.push(C.kind === 'result' ? tx(`${C.sa} - ${C.sb}`, 'anton', 96, gold, { x: .5, y: Y(-22), fill: 'gold' }) : tx(C.time || 'VS', 'anton', 78, '#ffffff', { x: .5, y: Y(-22) }));
+  const sub = [C.date, C.comp].filter(Boolean).join(' · ');
+  if (sub) out.push(tx(sub, isHe(sub) ? 'secular' : 'oswald', 28, gold, { x: .5, y: Y(78), spacing: isHe(sub) ? 0 : 3 }));
+  return out;
+}
+
+// ---------- asset library: players and logos, saved once and reused ----------
+let assets = [];
+async function loadAssets() {
+  try { assets = await NC.studio.assets(); } catch (e) { assets = []; console.error(e); }
+}
 
 // ---------- drawing ----------
 const ease = (p, k) => k === 'zoom' ? 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2) : 1 - Math.pow(1 - p, 3);
@@ -288,7 +451,7 @@ function tab(name) {
   document.body.dataset.tab = name;
   if (name === 'layers') layersList();
   if (name === 'edit') props();
-  if (name === 'tpl') thumbs();
+  if (name === 'tpl') gallery();
 }
 $('tabs').onclick = (e) => {
   const b = e.target.closest('[data-t]'); if (!b) return;
@@ -461,6 +624,7 @@ let picking = null;
 function pickImage(mode, L, person) {
   picking = { mode, L, person };
   $('cutq').hidden = !(person ?? (mode === 'swap' && L?.type === 'sil'));
+  $('pick').querySelector('h2').textContent = person === false || mode === 'qlogo' ? 'תמונה' : 'תמונה של שחקן';
   $('cutq').querySelector('input').checked = true;
   $('file').value = '';
   if ($('cutq').hidden) $('file').click(); else $('pick').showModal();
@@ -474,7 +638,14 @@ $('file').onchange = async () => {
     let c = await toCanvas(file, mode === 'bg' ? 1920 : 1400);
     if (cut) { busy('מסיר את הרקע… בפעם הראשונה זה לוקח כחצי דקה'); c = await (await ai()).cutout(c); }
     const id = await store(c, cut);
-    mark();
+    if (!mode.startsWith('q')) mark();
+    if (mode === 'qplayer' || mode === 'qlogo') {
+      const kind = mode === 'qplayer' ? 'player' : 'logo', name = (kind === 'player' ? C.pname : C.opp) || (kind === 'player' ? 'שחקן' : 'יריבה');
+      const a = { id: uid() + uid(), kind, name, img: id, thumb: thumbOf(Art.IMG[id]) };
+      assets.unshift(a); NC.studio.saveAsset(a.id, a).catch((er) => { console.error(er); toast('הספרייה לא נשמרה בענן'); });
+      if (kind === 'player') C.player = id; else C.oppLogo = id;
+      busy(''); quick(); apply(); gallery(); return;
+    }
     if (mode === 'bg') { L.kind = 'image'; L.img = id; props(); }
     else if (mode === 'replace') L.img = id;
     else if (mode === 'swap') swap(L, make.image({ img: id, glowC: L.c2 || BRAND.pur, glowB: 40 }));
@@ -483,6 +654,11 @@ $('file').onchange = async () => {
   } catch (err) { toast(err.shown ? err.message : 'לא הצלחנו לטעון את התמונה'); console.error(err); }
   busy('');
 };
+function thumbOf(img) {
+  const c = document.createElement('canvas'), w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = 140 / Math.max(w, h);
+  c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/webp', .8);
+}
 async function toCanvas(file, max) {
   const bmp = await createImageBitmap(file);
   const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
@@ -539,34 +715,72 @@ $('sizes').onclick = (e) => {
   // Keeps every layer where it was relative to the picture
   for (const L of S.layers) if (L.type === 'shape' && L.kind === 'frame') { L.w = Math.round(W / (u1 / 1080)) - 80; L.h = Math.round(H / (u1 / 1080)) - 80; }
   void u0;
-  sizes(); fit(); thumbs(true);
+  sizes(); fit(); apply(true); gallery();
 };
-function useTemplate(k) {
-  mark();
+// The quick tab: what kind of post, the details, the player, the opponent, colours and style
+function apply(keepUndo) {
+  if (!keepUndo) mark();
   const [W, H] = dims();
-  S.tpl = k; S.layers = TPL[k][1](H / W); S.sel = null; S.id = null; S.name = '';
-  draw(); layersList(); props(); $('dname').textContent = TPL[k][0];
+  S.layers = STYLES[style][1](H / W); S.sel = null;
+  $('dname').textContent = `${KINDS[C.kind]} · ${STYLES[style][0]}`;
+  draw(); layersList(); props();
 }
-let thumbsFor = '';
-function thumbs(force) {
-  const [W, H] = dims(), key = S.size;
-  if (!force && thumbsFor === key && $('tg').children.length) return;
-  thumbsFor = key;
-  const keep = S.layers;
-  $('tg').innerHTML = Object.entries(TPL).map(([k, v]) => `<button data-tpl="${k}"><canvas width="${Math.round(240 * Math.min(1, W / H))}" height="${Math.round(240 * Math.min(1, H / W))}"></canvas><span>${v[0]}</span></button>`).join('');
+const FIELDS = {
+  matchday: [['opp', 'היריבה'], ['date', 'תאריך'], ['time', 'שעה'], ['comp', 'ליגה / מחזור'], ['venue', 'שורה נוספת (מגרש, שידור)']],
+  result: [['opp', 'היריבה'], ['sa', 'אנחנו'], ['sb', 'הם'], ['scorers', 'כובשים (שורה לכל אחד)', 1], ['comp', 'ליגה / מחזור'], ['date', 'תאריך']],
+  motm: [['pname', 'שם השחקן'], ['pnum', 'מספר'], ['rating', 'ציון'], ['stats', 'נתונים'], ['opp', 'היריבה'], ['sa', 'אנחנו'], ['sb', 'הם']],
+  lineup: [['opp', 'היריבה'], ['date', 'תאריך'], ['time', 'שעה']],
+  fixtures: [['date', 'תאריך'], ['comp', 'ליגה']],
+};
+function quick() {
+  const el = $('quick'), t = T();
+  const f = FIELDS[C.kind].map(([k, n, big]) => `<label class="tx${['sa', 'sb', 'pnum', 'rating', 'time'].includes(k) ? ' sm' : ''}"><span>${n}</span>${big ? `<textarea data-c="${k}" rows="2">${esc(C[k])}</textarea>` : `<input data-c="${k}" value="${esc(C[k])}">`}</label>`).join('');
+  const fx = C.kind === 'fixtures' ? `<div class="fxr">${[0, 1, 2].map((i) => { const r = C.fixtures[i] || {}; return `<div class="row3"><input data-fx="${i}" data-f="comp" placeholder="ליגה" value="${esc(r.comp || '')}"><input data-fx="${i}" data-f="time" placeholder="שעה" value="${esc(r.time || '')}"><input data-fx="${i}" data-f="opp" placeholder="יריבה" value="${esc(r.opp || '')}"></div>`; }).join('')}</div><p class="hint">הלוגו של כל יריבה נלקח מספריית הלוגואים לפי השם.</p>` : '';
+  const players = assets.filter((x) => x.kind === 'player'), logos = assets.filter((x) => x.kind === 'logo');
+  const lib = (list, kind, cur) => `<div class="lib">${list.map((x) => `<button data-asset="${x.id}" aria-pressed="${x.img === cur}" title="${esc(x.name)}"><img src="${x.thumb}" alt=""><span>${esc(x.name)}</span></button>`).join('')}<button class="up" data-up="${kind}">＋<span>${kind === 'player' ? 'תמונה חדשה' : 'לוגו חדש'}</span></button>${cur ? `<button class="up" data-none="${kind}">✕<span>${kind === 'player' ? 'בלי תמונה' : 'בלי לוגו'}</span></button>` : ''}</div>`;
+  el.innerHTML = `<div class="chips kinds">${Object.entries(KINDS).map(([k, v]) => `<button data-kind="${k}" aria-pressed="${k === C.kind}">${v}</button>`).join('')}</div>
+<div class="form">${f}</div>${fx}
+${C.kind !== 'lineup' ? `<h3>השחקן</h3><p class="hint">צילום מסך של הפרו מהמשחק. הרקע יוסר אוטומטית. בלי תמונה תופיע החולצה שלנו.</p>${lib(players, 'player', C.player)}` : ''}
+${['matchday', 'result', 'motm'].includes(C.kind) ? `<h3>הלוגו של היריבה</h3>${lib(logos, 'logo', C.oppLogo)}` : ''}
+<h3>צבעים</h3><div class="themes">${Object.entries(THEMES).map(([k, v]) => `<button data-theme="${k}" aria-pressed="${k === theme}" title="${v.n}"><i style="background:linear-gradient(135deg,${v.p} 50%,${v.s} 50%)"></i><span>${v.n}</span></button>`).join('')}</div>
+<h3>סגנון</h3>`;
+  void t;
+}
+let regen = 0;
+function changed() { clearTimeout(regen); regen = setTimeout(() => { apply(); gallery(); }, 250); }
+$('quick').addEventListener('input', (e) => {
+  const i = e.target;
+  if (i.dataset.c) C[i.dataset.c] = i.value;
+  if (i.dataset.fx) { const n = +i.dataset.fx; C.fixtures[n] = { ...(C.fixtures[n] || {}), [i.dataset.f]: i.value }; const lg = assets.find((x) => x.kind === 'logo' && x.name.trim() === (C.fixtures[n].opp || '').trim()); C.fixtures[n].logo = lg?.img || ''; C.fixtures = C.fixtures.filter((r, k) => k <= n || r); }
+  if (i.dataset.c === 'opp') { const lg = assets.find((x) => x.kind === 'logo' && x.name.trim() === C.opp.trim()); if (lg) { C.oppLogo = lg.img; useAsset(lg).then(changed); } }
+  changed();
+});
+$('quick').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.kind) { C.kind = b.dataset.kind; quick(); apply(); gallery(); }
+  if (b.dataset.theme) { theme = b.dataset.theme; for (const x of $('quick').querySelectorAll('[data-theme]')) x.setAttribute('aria-pressed', x === b); apply(); gallery(); }
+  if (b.dataset.asset) { const x = assets.find((a) => a.id === b.dataset.asset); busy('טוען…'); await useAsset(x); busy(''); if (x.kind === 'player') C.player = x.img; else C.oppLogo = x.img; quick(); apply(); gallery(); }
+  if (b.dataset.none) { if (b.dataset.none === 'player') C.player = ''; else C.oppLogo = ''; quick(); apply(); gallery(); }
+  if (b.dataset.up) pickImage(b.dataset.up === 'player' ? 'qplayer' : 'qlogo', null, b.dataset.up === 'player');
+});
+async function useAsset(x) { if (!Art.IMG[x.img]) await loadImages([{ img: x.img }]); }
+function gallery() {
+  const [W, H] = dims(), keep = S.layers;
+  const tw = Math.round(200 * Math.min(1, W / H)), th = Math.round(200 * Math.min(1, H / W));
+  if ($('tg').children.length !== Object.keys(STYLES).length || $('tg').dataset.size !== S.size) {
+    $('tg').dataset.size = S.size;
+    $('tg').innerHTML = Object.entries(STYLES).map(([k, v]) => `<button data-style="${k}" aria-pressed="${k === style}"><canvas width="${tw * 2}" height="${th * 2}"></canvas><span>${v[0]}</span></button>`).join('');
+  }
   for (const b of $('tg').children) {
+    b.setAttribute('aria-pressed', b.dataset.style === style);
     const c = b.querySelector('canvas'), cg = c.getContext('2d');
-    S.layers = TPL[b.dataset.tpl][1](H / W);
-    cg.setTransform(c.width / W, 0, 0, c.width / W, 0, 0); render(cg, W, H, null, null);
+    S.layers = STYLES[b.dataset.style][1](H / W);
+    cg.setTransform(c.width / W, 0, 0, c.width / W, 0, 0); cg.clearRect(0, 0, W, H); render(cg, W, H, null, null);
   }
   S.layers = keep;
 }
-$('tg').onclick = (e) => {
-  const b = e.target.closest('[data-tpl]'); if (!b) return;
-  const had = isDirty && S.layers.length > 2;
-  useTemplate(b.dataset.tpl);
-  if (had) toast('העיצוב הקודם הוחלף. אפשר להחזיר אותו עם כפתור הביטול');
-};
+$('tg').onclick = (e) => { const b = e.target.closest('[data-style]'); if (!b) return; style = b.dataset.style; for (const x of $('tg').children) x.setAttribute('aria-pressed', x === b); apply(); };
+
 async function savedList() {
   const el = $('saved');
   try {
@@ -601,7 +815,7 @@ $('save').onclick = async () => {
 };
 
 // ---------- export ----------
-const fileName = (ext) => `nightmarecamp-${(S.name || TPL[S.tpl]?.[0] || 'design').toLowerCase().replace(/[^a-z0-9א-ת]+/g, '-')}-${S.size}.${ext}`;
+const fileName = (ext) => `nightmarecamp-${(S.name || C.kind || 'design').toLowerCase().replace(/[^a-z0-9א-ת]+/g, '-')}-${S.size}.${ext}`;
 async function deliver(blob, name) {
   const file = new File([blob], name, { type: blob.type });
   last = file;
@@ -660,10 +874,11 @@ async function start() {
   const result = await gate();
   if (!result.admin) { location.replace('/'); return; }
   NC = await NCP; S.board = result.data || {};
-  await Promise.all([['700 40px Karantina', 'אב'], ['900 40px Rubik', 'אבAB'], ['500 40px Rubik', 'אבAB'], ['400 40px Anton', 'AB'], ['400 40px "Bebas Neue"', 'AB'], ['700 40px Oswald', 'AB'], ['700 40px Assistant', 'אבAB']].map(([f, t]) => document.fonts.load(f, t).catch(() => {})));
+  await Promise.all([['700 40px Karantina', 'אב'], ['900 40px Rubik', 'אבAB'], ['500 40px Rubik', 'אבAB'], ['400 40px Anton', 'AB'], ['400 40px "Bebas Neue"', 'AB'], ['700 40px Oswald', 'AB'], ['700 40px Assistant', 'אבAB'], ['400 40px "Permanent Marker"', 'AB'], ['400 40px "DM Serif Display"', 'AB'], ['900 40px "Playfair Display"', 'AB'], ['400 40px "Suez One"', 'אבAB'], ['400 40px "Secular One"', 'אבAB'], ['700 40px "Amatic SC"', 'אבAB']].map(([f, t]) => document.fonts.load(f, t).catch(() => {})));
   await Art.IMG.logo.decode().catch(() => {});
-  sizes(); addPane(); useTemplate('matchday'); S.undo = []; tools(); dirty(false);
-  fit(); tab('tpl'); savedList();
+  await loadAssets(); fillFromBoard();
+  sizes(); addPane(); quick(); apply(true); S.undo = []; tools(); dirty(false);
+  fit(); tab('tpl'); gallery(); savedList();
 }
 start();
 }
