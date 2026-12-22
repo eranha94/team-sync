@@ -1,0 +1,49 @@
+# Deploys the website. Every push to "firebase" goes to the test site.
+# The live site only goes up when you press "Run workflow" in Actions and choose "live".
+name: Deploy
+on:
+  push:
+    branches: [firebase]
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Which site
+        type: choice
+        options: [test, live]
+        default: test
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: deploy-${{ inputs.site || 'test' }}
+env:
+  PROJECT: nightmarecamp-fc
+  SITE: ${{ inputs.site || 'test' }}
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.site || 'test' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/728565305992/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deploy@nightmarecamp-fc.iam.gserviceaccount.com
+      - name: Deploy
+        run: |
+          FB="npx -y firebase-tools@16"
+          F="--project $PROJECT --non-interactive"
+          printf '{"projects":{"default":"%s"},"targets":{"%s":{"hosting":{"live":["%s"],"test":["%s-test"]}}}}' "$PROJECT" "$PROJECT" "$PROJECT" "$PROJECT" > .firebaserc
+          APP="$($FB apps:list WEB $F --json | node -pe 'JSON.parse(require("fs").readFileSync(0)).result[0].appId')"
+          $FB apps:sdkconfig WEB "$APP" $F --json | node -e '
+          const c=JSON.parse(require("fs").readFileSync(0)).result.sdkConfig;
+          require("fs").writeFileSync("public/app/config.js","window.NC_CONFIG="+JSON.stringify(c)+";\n")'
+          $FB deploy --only "hosting:$SITE" $F
+      - name: Check
+        run: |
+          URL="https://$PROJECT$([ "$SITE" = test ] && echo -test).web.app/login"
+          curl -fsS "$URL" | grep -q 'NightmareCamp' && echo "OK: $URL"
