@@ -1,7 +1,7 @@
 // All access to Firebase. The security rules decide what each person may do.
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, EmailAuthProvider, getAuth, GoogleAuthProvider, linkWithCredential, onAuthStateChanged, signInAnonymously, signInWithCredential, signInWithEmailAndPassword, signInWithPopup, signOut, updatePassword } from "firebase/auth";
-import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, setDoc, Timestamp, writeBatch } from "firebase/firestore/lite";
+import { collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, setDoc, Timestamp, writeBatch } from "firebase/firestore/lite";
 
 const local = location.hostname === "localhost";
 const app = initializeApp(window.NC_CONFIG);
@@ -181,6 +181,22 @@ const NC = {
   },
 
   logout: () => signOut(auth),
+
+  // Design studio, manager only
+  studio: {
+    designs: async () => (await all("studio_designs")).sort((a, b) => (b.at?.toMillis() ?? 0) - (a.at?.toMillis() ?? 0)),
+    async saveDesign(id, design) {
+      const json = JSON.stringify(design.layers);
+      if (json.length > 480000) throw say("העיצוב גדול מדי לשמירה. מחק כמה שכבות ונסה שוב");
+      await setDoc(at("studio_designs", id), { name: String(design.name).slice(0, 60), size: design.size, json, thumb: design.thumb ?? "", at: serverTimestamp() });
+    },
+    deleteDesign: (id) => deleteDoc(at("studio_designs", id)),
+    async putImage(id, data, w, h) {
+      if (data.length > 1000000) throw say("התמונה גדולה מדי");
+      await setDoc(at("studio_images", id), { data, w, h, at: serverTimestamp() });
+    },
+    image: async (id) => (await getDoc(at("studio_images", id))).data() ?? null,
+  },
 };
 
 window.ncReady(NC);

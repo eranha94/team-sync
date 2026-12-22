@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NightmareCamp | סטודיו עיצוב</title><meta name="description" content="סטודיו העיצוב של NightmareCamp"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0812">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
+<link rel="stylesheet" href="/app/fx.css">
+<style>
+@font-face{font-family:"Rubik";font-weight:900;font-display:swap;src:url(/fonts/rubik-hebrew-900-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}@font-face{font-family:"Rubik";font-weight:900;font-display:swap;src:url(/fonts/rubik-latin-900-normal.woff2) format("woff2")}@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(/fonts/rubik-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(/fonts/rubik-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Anton";font-weight:400;font-display:swap;src:url(/fonts/anton-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Bebas Neue";font-weight:400;font-display:swap;src:url(/fonts/bebas-neue-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Oswald";font-weight:700;font-display:swap;src:url(/fonts/oswald-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0b0812;--pan:#140d22;--card:#1d1430;--line:#2f2447;--ink:#f3effa;--mut:#b4a9c8;--pur:#8b3df0;--hot:#fbbf24}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Assistant,Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;overflow:hidden}
+h3{font:700 24px/1 Karantina,Arial,sans-serif;margin:18px 0 8px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;background:var(--card);min-height:44px;padding:6px 12px;font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#top{display:flex;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:#120a20;border-bottom:1px solid var(--line)}
+#top a.bk{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:var(--ink);background:var(--card)}
+#top .ttl{flex:1;display:flex;flex-direction:column;line-height:1.1;padding-inline:6px}
+#top .ttl b{font:700 28px/1 Karantina,Arial,sans-serif}
+#top .ttl span{color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .ib{width:44px;padding:0;display:grid;place-items:center}
+#save.on{box-shadow:inset 0 0 0 2px var(--hot)}
+#export{background:var(--hot);color:#000;display:flex;gap:6px;align-items:center;padding-inline:14px}
+#stage{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1f1336,#08060d 70%)}
+#cv{display:block;box-shadow:0 10px 50px #000c,0 0 0 1px #ffffff1a;touch-action:none;border-radius:4px;background:#000}
+#side{display:flex;flex-direction:column;background:var(--pan);border-top:1px solid var(--line);min-height:0}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 8px 0;border-bottom:1px solid var(--line)}
+#tabs button{background:none;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;padding:6px 2px 8px;color:var(--mut)}
+#tabs [aria-selected=true]{color:var(--ink);background:var(--card);box-shadow:inset 0 -3px 0 var(--hot)}
+.pane{overflow:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.hint,.empty{color:var(--mut);font-size:15px;margin:6px 0}
+.empty{padding:20px 0;text-align:center}
+#sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#sizes button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;font-size:14px}
+#sizes [aria-pressed=true]{background:var(--pur)}
+.r{display:block;border:2px solid currentColor;border-radius:3px}.r-story{width:14px;height:24px}.r-post{width:18px;height:22px}.r-square{width:20px;height:20px}.r-wide{width:28px;height:16px}
+#tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+#tg button{padding:6px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:14px;background:var(--card)}
+#tg canvas{width:100%;height:auto;border-radius:6px;background:#000;display:block}
+#saved{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#saved li{display:flex;gap:6px}
+#saved [data-a=open]{flex:1;display:flex;gap:10px;align-items:center;text-align:start;padding:6px}
+#saved img{width:46px;height:58px;object-fit:cover;border-radius:5px}
+#saved small{display:block;color:var(--mut);font-weight:400}
+.ll{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ll li{display:flex;gap:4px;align-items:center;background:var(--card);border-radius:10px;padding:3px}
+.ll li.on{box-shadow:inset 0 0 0 2px var(--hot)}
+.ll li.off .nm{opacity:.45}
+.ll .nm{flex:1;background:none;text-align:start;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ll .ty{font-size:12px;color:var(--mut);background:#0b0812;border-radius:6px;padding:2px 6px;flex:none}
+.ic{width:40px;min-height:40px;padding:0;background:#0b0812;font-size:15px}
+.danger{color:#fca5a5}
+.eh{display:flex;flex-direction:column;gap:8px;position:sticky;top:-12px;background:var(--pan);padding:2px 0 10px;z-index:1;border-bottom:1px solid var(--line)}
+.eh b{font:700 26px/1 Karantina,Arial,sans-serif}
+.acts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.acts button{flex:none;font-size:14px;min-height:38px;padding:4px 12px}
+.pane label{display:block;margin-top:12px}
+.pane label>span{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:4px}
+.pane output{color:var(--hot);font-variant-numeric:tabular-nums}
+.pane input:not([type]),.pane input[type=text],.pane textarea,.pane select{width:100%;background:#0b0812;color:inherit;border:1px solid #4a3a6a;border-radius:10px;padding:10px 12px;font:16px Assistant,Arial,sans-serif;min-height:46px}
+.pane textarea{resize:vertical;font:20px/1.3 Assistant,Arial}
+input[type=range]{width:100%;accent-color:var(--hot);height:32px;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 130px}
+label.cl{display:flex!important;align-items:center;gap:10px;background:var(--card);border-radius:10px;padding:6px 8px;min-height:48px}
+label.cl span{margin:0!important;font-weight:600!important}
+input[type=color]{width:40px;height:34px;border:0;padding:0;background:none;border-radius:8px;cursor:pointer;flex:none}
+label.ck{display:flex!important;align-items:center;gap:8px;min-height:44px}
+label.ck span{margin:0!important}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips button{min-height:40px;padding:4px 12px;font-size:15px}
+.chips [aria-pressed=true]{background:var(--pur)}
+button.wide{width:100%;margin-top:12px;background:#2c1f47}
+details{margin-top:14px;background:var(--card);border-radius:10px;padding:8px 12px}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;font-size:14px;line-height:1.2;min-height:64px}
+.pv{display:grid;place-items:center;height:40px;width:100%;border-radius:8px;background:#0b0812;overflow:hidden;white-space:nowrap}
+.pv.t1{font:400 26px Anton,Impact,sans-serif;background:linear-gradient(#fff,#8f8aa6);-webkit-background-clip:text;background-clip:text;color:transparent;background-color:transparent}
+.pv.t2{font:700 30px Karantina,sans-serif}.pv.t3{font:500 15px Rubik,Assistant,sans-serif;color:var(--hot)}
+.pv.ic{font-size:24px}.pv.lg img{height:36px}
+.pv.sh::after{content:"";display:block;background:var(--pur);width:60%;height:40%}
+.sh-round::after{border-radius:8px}.sh-circle::after{width:26px!important;height:26px!important;border-radius:50%}.sh-line::after{height:4px!important}.sh-ribbon::after{clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%,12% 50%)}.sh-slash::after{clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}.sh-frame::after{background:none!important;border:3px solid var(--hot)}
+dialog{border:0;border-radius:16px;background:#160e27;color:var(--ink);padding:20px;width:min(440px,calc(100vw - 24px))}
+dialog::backdrop{background:#000b}
+dialog h2{font:700 34px/1 Karantina,Arial;margin:0 0 10px}
+dialog .btns{display:grid;gap:8px;margin-top:14px}
+.gold{background:var(--hot)!important;color:#000!important}
+#xd a{display:grid;place-items:center;min-height:46px;border-radius:10px;background:#2c1f47;color:var(--ink);font-weight:700;text-decoration:none}
+#xo{min-height:24px;color:var(--mut);margin-top:10px}
+progress{width:100%;accent-color:var(--hot);height:10px}
+#xlenl{display:flex;align-items:center;gap:10px;margin-top:8px}
+#xlenl select{background:#0b0812;color:inherit;border:1px solid #4a3a6a;border-radius:8px;padding:6px;min-height:40px;font:inherit}
+#busy{position:fixed;inset:0;z-index:50;background:#000a;display:grid;place-items:center;text-align:center;padding:30px}
+#busy div{background:#160e27;border-radius:16px;padding:22px 26px;max-width:340px}
+#busy i{display:block;width:36px;height:36px;margin:0 auto 12px;border-radius:50%;border:4px solid #ffffff22;border-top-color:var(--hot);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;background:#f3effa;color:#000;font-weight:700;border-radius:12px;padding:12px 16px;text-align:center;max-width:420px;margin:auto}
+[hidden]{display:none!important}
+/* Phone: picture on top, tools below */
+@media(max-width:899px){
+#side{height:min(46dvh,430px)}
+#top{gap:4px;padding-inline:8px}
+#top .ib{width:40px}
+#export span{display:none}#export{padding-inline:10px}
+#top .ttl b{font-size:24px}
+.pane{flex:1}
+body[data-tab=edit] #side{height:min(52dvh,500px)}
+}
+/* Computer: tools on the side */
+@media(min-width:900px){
+body{grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#top{grid-column:1/-1}
+#side{grid-row:2;grid-column:1;border-top:0;border-inline-end:1px solid var(--line)}
+#stage{grid-row:2;grid-column:2}
+.pane{flex:1}
+}
+@media(max-height:500px) and (orientation:landscape){
+body{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr)}
+#top{grid-column:1/-1;padding-block:4px}
+#side{grid-row:2;grid-column:2;height:auto;border-top:0}
+#stage{grid-row:2;grid-column:1}
+#tabs button span{display:none}
+}
+</style><style>.wait body>*:not(#intro){visibility:hidden}</style><script src="/app/config.js"></script><script src="/app/boot.js"></script><script type="module" src="/app/fb.js"></script>
+</head><body data-tab="tpl">
+<header id="top"><a class="bk" href="/" aria-label="חזרה ללוח"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><div class="ttl"><b>סטודיו</b><span id="dname">MATCH DAY</span></div>
+<button class="ib" id="undo" aria-label="ביטול"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="ib" id="redo" aria-label="חזרה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button class="ib" id="play" aria-label="תצוגה של הסרטון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></button><button class="ib" id="save" aria-label="שמירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></button><button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 9l5-5 5 5"/><path d="M5 14v6h14v-6"/></svg><span>ייצוא</span></button></header>
+<main id="stage"><canvas id="cv" aria-label="העיצוב"></canvas></main>
+<aside id="side"><div id="tabs" role="tablist">
+<button data-t="tpl" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>תבניות</span></button><button data-t="bg" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span>רקע</span></button><button data-t="add" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>הוספה</span></button><button data-t="layers" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>שכבות</span></button><button data-t="edit" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span>עריכה</span></button></div>
+<section class="pane" id="p-tpl"><div id="sizes" role="group" aria-label="גודל"></div><h3>תבניות</h3><p class="hint">השמות, היריבה, התאריך וההרכב נלקחים מהלוח.</p><div id="tg"></div><h3>עיצובים שמורים</h3><ul id="saved"><li class="hint">טוען…</li></ul></section>
+<section class="pane" id="p-add" hidden></section>
+<section class="pane" id="p-layers" hidden></section>
+<section class="pane" id="p-edit" hidden></section>
+</aside>
+<input type="file" id="file" accept="image/*" hidden>
+<dialog id="pick"><h2>תמונה של שחקן</h2><p class="hint">אפשר צילום מסך של הפרו מהמשחק, או תמונה אמיתית.</p><label class="ck" id="cutq"><input type="checkbox" checked><span>להסיר את הרקע אוטומטית</span></label><div class="btns"><button class="gold" id="pickgo">בחירת תמונה</button><button onclick="this.closest('dialog').close()">ביטול</button></div></dialog>
+<dialog id="xd"><h2>ייצוא</h2><p class="hint">בגודל שבחרת. הסרטון מראה את השכבות נכנסות אחת אחרי השנייה, עם האפקטים בתנועה.</p><div class="btns"><button class="gold" id="xpng">תמונה (PNG)</button><button id="xvid">סרטון קצר</button></div>
+<label id="xlenl"><span>אורך הסרטון</span><select id="xlen"><option value="5">5 שניות</option><option value="6" selected>6 שניות</option><option value="8">8 שניות</option><option value="10">10 שניות</option></select></label>
+<progress id="xp" max="1" value="0" hidden></progress><p id="xo" role="status"></p><div class="btns"><button class="gold" id="share" hidden>שיתוף לוואטסאפ / אינסטגרם</button><a id="dl" hidden>שמירה למכשיר</a><button id="xx">סגירה</button></div></dialog>
+<div id="busy" hidden><div><i></i><p id="busyt"></p></div></div><div id="toast" role="status" hidden></div>
+<script src="/app/data.js"></script><script src="/app/studio-art.js"></script><script src="/app/studio.js"></script>
+</body></html>

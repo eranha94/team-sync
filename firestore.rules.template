@@ -58,6 +58,20 @@ service cloud.firestore {
           && request.resource.data.key.matches('[a-z0-9]{20}');
       }
 
+      // Design studio: saved designs and their pictures, manager only
+      match /studio_designs/{id} {
+        allow read, delete: if isAdmin();
+        allow create, update: if isAdmin()
+          && request.resource.data.json is string
+          && request.resource.data.json.size() < 500000;
+      }
+      match /studio_images/{id} {
+        allow read, delete: if isAdmin();
+        allow create, update: if isAdmin()
+          && request.resource.data.data is string
+          && request.resource.data.data.size() < 1000000;
+      }
+
       match /members/{uid} {
         allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
         allow delete: if isAdmin();
