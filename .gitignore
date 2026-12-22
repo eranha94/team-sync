@@ -6,3 +6,4 @@ node_modules/
 .firebaserc
 firestore.rules
 public/app/config.js
+dist/
