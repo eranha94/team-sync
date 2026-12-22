@@ -14,7 +14,12 @@ gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.goog
 echo "== Deploy account (website only)"
 q gcloud iam service-accounts describe "$SA" --project "$P" || gcloud iam service-accounts create github-deploy --display-name "GitHub deploy - hosting only" --project "$P"
 for role in roles/firebasehosting.admin roles/firebase.viewer roles/serviceusage.serviceUsageConsumer; do
-  gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$SA" --role "$role" --condition=None --quiet >/dev/null
+  # A new account takes a little while to become visible to permissions
+  for try in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    q gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$SA" --role "$role" --condition=None --quiet && break
+    [ "$try" = 12 ] && { echo "Could not add $role. Wait a minute and run this again."; exit 1; }
+    echo "   waiting for the new account..."; sleep 10
+  done
 done
 
 echo "== GitHub trust"
